@@ -63,7 +63,7 @@ function createDemo() {
 }
 
 // ---------- data ----------
-const FILES = { site: {}, logos: [], offers: [], journey: [], talks: [], gallery: [], paths: [], posts: [], testimonials: [] };
+const FILES = { site: {}, logos: [], moments: [], offers: [], journey: [], talks: [], gallery: [], paths: [], posts: [], testimonials: [] };
 async function loadAll() {
   await Promise.all(Object.entries(FILES).map(async ([name, fallback]) => {
     store[name] = await gh.readJson(`content/${name}.json`, fallback);
@@ -303,6 +303,18 @@ const COLLECTIONS = {
       { k: 'alt', t: 'text', label: 'Describe the photo in a few words', ph: 'e.g. Nereus speaking at TEDxKNUST', note: 'Read aloud to visitors who cannot see the image.' },
     ],
   },
+  moments: {
+    name: 'moments', label: 'Photo grid', one: 'photo',
+    hint: 'The “Moments” grid of photos. Mix sizes for a lively grid: one big, a few wide, the rest normal.',
+    title: (i) => i.caption || i.alt || (i.image || '').split('/').pop(), sub: (i) => i.size || 'normal', thumb: (i) => i.image,
+    blank: () => ({ image: '', alt: '', caption: '', size: '' }),
+    fields: [
+      { k: 'image', t: 'image', label: 'Photo', req: 1 },
+      { k: 'caption', t: 'text', label: 'Short label on the photo (optional)', ph: 'e.g. TEDxKNUST' },
+      { k: 'alt', t: 'text', label: 'Describe the photo in a few words', note: 'Read aloud to visitors who cannot see the image.' },
+      { k: 'size', t: 'select', label: 'Size in the grid', options: [['', 'Normal (1 × 1)'], ['wide', 'Wide (2 × 1), for landscape photos'], ['tall', 'Tall (1 × 2), for portrait photos'], ['big', 'Big (2 × 2), the feature photo']] },
+    ],
+  },
   paths: {
     name: 'paths', label: 'Start here', one: 'path',
     hint: 'The three “Where do you begin?” rows near the bottom of the page.',
@@ -531,6 +543,7 @@ const PROFILE_GROUPS = [
   { title: 'Speaking and coaching', hint: 'Headings and buttons. The lists themselves are in the Talks, Speaking photos and Coaching tabs.', fields: [
     { k: 'speakingHeading', t: 'textarea', label: 'Speaking heading', rows: 2 },
     { k: 'speakingCtaLabel', t: 'text', label: 'Speaking button text' },
+    { k: 'momentsHeading', t: 'text', label: 'Photo grid heading' },
     { k: 'manifesto', t: 'textarea', label: 'Big statement after Speaking', rows: 2 },
     { k: 'coachingHeading', t: 'textarea', label: 'Coaching heading', rows: 2 },
     { k: 'coachingText', t: 'textarea', label: 'Coaching text', rows: 3 },
@@ -602,7 +615,7 @@ function profileView() {
 }
 
 // ---------- shell ----------
-const TABS = [['profile', 'Profile and text'], ['logos', 'Trusted by'], ['offers', 'Coaching'], ['journey', 'Story'], ['talks', 'Talks'], ['gallery', 'Speaking photos'], ['posts', 'Blog'], ['testimonials', 'Testimonials'], ['paths', 'Start here']];
+const TABS = [['profile', 'Profile and text'], ['logos', 'Trusted by'], ['offers', 'Coaching'], ['journey', 'Story'], ['talks', 'Talks'], ['gallery', 'Speaking photos'], ['moments', 'Photo grid'], ['posts', 'Blog'], ['testimonials', 'Testimonials'], ['paths', 'Start here']];
 
 function render() {
   const main = h('div', { class: 'main' });

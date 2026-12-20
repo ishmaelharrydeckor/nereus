@@ -1,0 +1,62 @@
+[
+  {
+    "image": "assets/photos/moment-outreach.jpg",
+    "alt": "Nereus holding a young child at a community outreach",
+    "caption": "Community outreach",
+    "size": "big"
+  },
+  {
+    "image": "assets/photos/moment-geneva-team.jpg",
+    "alt": "Nereus with fellow delegates holding the Ghana flag",
+    "caption": "Representing Ghana",
+    "size": "wide"
+  },
+  {
+    "image": "assets/photos/moment-tedx-limits.jpg",
+    "alt": "Nereus on the TEDxKNUST stage",
+    "caption": "TEDxKNUST",
+    "size": "wide"
+  },
+  {
+    "image": "assets/photos/speaking-geneva.jpg",
+    "alt": "Nereus speaking with a microphone",
+    "caption": "Speaking",
+    "size": ""
+  },
+  {
+    "image": "assets/photos/geneva-award.jpg",
+    "alt": "Nereus receiving a special recognition at the Sustainability Olympiad Global Finals",
+    "caption": "Sustainability Olympiad Global Finals",
+    "size": "wide"
+  },
+  {
+    "image": "assets/photos/moment-panel-green-suit.jpg",
+    "alt": "Nereus in a green suit on a panel",
+    "caption": "Panel conversation",
+    "size": "tall"
+  },
+  {
+    "image": "assets/photos/moment-youth-panel.jpg",
+    "alt": "Nereus speaking among young people at a workshop",
+    "caption": "With young leaders",
+    "size": "wide"
+  },
+  {
+    "image": "assets/photos/moment-award.jpg",
+    "alt": "Nereus receiving an award certificate",
+    "caption": "Excellence award",
+    "size": ""
+  },
+  {
+    "image": "assets/photos/moment-pitch.jpg",
+    "alt": "Nereus pitching student-led solutions",
+    "caption": "Pitching student-led solutions",
+    "size": "wide"
+  },
+  {
+    "image": "assets/photos/moment-tedx-team.jpg",
+    "alt": "Nereus with the TEDxKNUST team",
+    "caption": "With the TEDxKNUST team",
+    "size": "wide"
+  }
+]

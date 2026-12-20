@@ -142,6 +142,11 @@ if (window.gsap && window.ScrollTrigger && !matchMedia('(prefers-reduced-motion:
     }));
   }
 
+  /* photo grid: tiles rise in as the grid comes into view */
+  if (has('.bento')) {
+    gsap.from('.bento-item', { y: 50, opacity: 0, duration: .9, stagger: .07, ease: 'power3.out', scrollTrigger: { trigger: '.bento', start: 'top 80%' } });
+  }
+
   /* coaching offers */
   $$('.phases li').forEach(li => ScrollTrigger.create({ trigger: li, start: 'top 60%', end: 'bottom 40%', toggleClass: 'on' }));
 

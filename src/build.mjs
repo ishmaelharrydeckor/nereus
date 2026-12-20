@@ -25,6 +25,7 @@ const offers = readJson('offers.json', []);
 const talks = readJson('talks.json', []);
 const gallery = readJson('gallery.json', []).filter((g) => g && g.image);
 const paths = readJson('paths.json', []);
+const moments = readJson('moments.json', []).filter((m) => m && m.image);
 const logos = readJson('logos.json', []).filter((l) => l && (l.name || l.logo));
 const testimonials = readJson('testimonials.json', []);
 const allPosts = readJson('posts.json', []);
@@ -218,6 +219,18 @@ ${shots}
 ${list}`;
 }
 
+function momentsSection(base) {
+  if (!moments.length) return '';
+  const sizes = ['big', 'wide', 'tall'];
+  return `<section class="moments wrap" id="moments">
+  <p class="tag">[${esc(site.momentsTag || 'moments')}]</p>
+  <h2 class="rise">${rich(site.momentsHeading || 'Moments from the journey.')}</h2>
+  <div class="bento">
+${moments.map((m) => `    <figure class="bento-item${sizes.includes(m.size) ? ` is-${m.size}` : ''}"><img src="${esc(asset(m.image, base))}" alt="${esc(m.alt || m.caption || '')}" loading="lazy">${m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : ''}</figure>`).join('\n')}
+  </div>
+</section>`;
+}
+
 function manifesto() {
   if (!site.manifesto) return '';
   return `<section class="pull wrap">
@@ -368,7 +381,7 @@ function homePage() {
   const body = `${header(base)}
 
 <main id="top">
-${[hero(base), trusted(base), problem(base), journeySection(base), split(base), stats(), speaking(base), manifesto(),
+${[hero(base), trusted(base), problem(base), journeySection(base), split(base), stats(), speaking(base), momentsSection(base), manifesto(),
     coaching(), voices(base), book(base), start(), blog(base), close()].filter(Boolean).join('\n\n')}
 </main>
 
