@@ -50,16 +50,15 @@ h2{font-size:clamp(2.6rem,6vw,5.6rem)}
 .giant,.voices-word{font-family:var(--sans);font-weight:800;text-transform:uppercase;line-height:.78;letter-spacing:-.05em;white-space:nowrap;font-variation-settings:"opsz" 96}
 [data-fit] span{display:inline-block;font-size:12vw}
 
-/* hero: the person in the middle, name across the photo, words either side */
+/* hero: Nereus cut out and standing in the middle, his name across the bottom, words either side */
 .hero{position:relative;height:100svh;min-height:640px;overflow:hidden;isolation:isolate;background:var(--bg);
-  --pw:min(calc((100svh - 84px) * .6664), 36vw)}
+  --ph:calc(100svh - 118px);--pw:min(calc(var(--ph) * .509), 38vw)}
 .hero-stage{position:absolute;inset:0;pointer-events:none}
-.hero-img,.hero-shade{position:absolute;left:50%;bottom:0;translate:-50% 0;width:var(--pw);aspect-ratio:853/1280;border-radius:10px 10px 0 0}
-.hero-img{height:auto;object-fit:cover;object-position:50% 0}
-.hero-shade{background:linear-gradient(transparent 62%,rgba(16,16,16,.55))}
+.hero-img{position:absolute;left:50%;bottom:0;translate:-50% 0;width:var(--pw);height:auto;max-width:none}
+/* the name sits in front of him: dark on the page, and a white copy shows only inside his outline (script.js lines it up) */
 .hero .giant{position:absolute;left:var(--pad);right:var(--pad);bottom:16px;overflow:hidden;padding-top:.05em;z-index:2}
-/* dark on the page, white where the name crosses the photo (edges set by script.js) */
-.hero .giant span{background:linear-gradient(90deg,var(--ink) var(--l,0px),#fff var(--l,0px),#fff var(--r,0px),var(--ink) var(--r,0px));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-mask{position:absolute;z-index:3;overflow:hidden;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.hero-mask span{position:absolute;white-space:nowrap;color:#fff;font-family:var(--sans);font-weight:800;text-transform:uppercase;line-height:.78;letter-spacing:-.05em;font-variation-settings:"opsz" 96}
 .hero-copy,.hero-side{position:absolute;top:50%;translate:0 -62%;width:calc(50vw - var(--pw) / 2 - var(--pad) - 32px)}
 .hero-copy{left:var(--pad);max-width:440px}
 .hero-side{right:var(--pad);max-width:300px;text-align:right}
@@ -282,10 +281,9 @@ h2{font-size:clamp(2.6rem,6vw,5.6rem)}
   .roles,.nav-cta{display:none}
   .menu-btn{padding:11px 15px;font-size:.82rem}
   .hero{height:auto;min-height:0;display:flex;flex-direction:column;padding-top:76px}
-  .hero-stage{position:relative;inset:auto;width:calc(100% - 2*var(--pad));height:min(62svh,125vw);margin-inline:auto;border-radius:10px;overflow:hidden}
-  .hero-img,.hero-shade{inset:0;translate:none;width:100%;height:100%;aspect-ratio:auto;border-radius:0}
-  .hero-img{object-position:50% 8%}
-  .hero .giant{left:14px;right:14px;bottom:12px}
+  .hero-stage{position:relative;inset:auto;height:min(60svh,118vw);margin-inline:var(--pad);isolation:isolate;background:var(--bg)}
+  .hero-img{height:100%;width:auto}
+  .hero .giant{left:0;right:0;bottom:6px}
   .hero-copy{position:static;translate:none;width:auto;max-width:none;padding:26px var(--pad) 30px}
   .hero-line{font-size:clamp(1.9rem,8.4vw,2.6rem);margin-bottom:24px}
   .hero-copy .tag{margin-bottom:14px}

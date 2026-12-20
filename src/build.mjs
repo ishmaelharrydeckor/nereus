@@ -117,9 +117,9 @@ function hero(base) {
   const side = lines(site.credentials).slice(0, 3);
   return `<section class="hero">
   <div class="hero-stage">
-    <img class="hero-img" src="${esc(asset(site.portrait, base))}" alt="Portrait of ${esc(site.name)}" width="853" height="1280" fetchpriority="high">
-    <span class="hero-shade" aria-hidden="true"></span>
+    <img class="hero-img" src="${esc(asset(site.portrait, base))}" alt="Portrait of ${esc(site.name)}" fetchpriority="high">
     <h1 class="giant" data-fit><span>${esc(site.giantName || site.name)}</span></h1>
+    <div class="hero-mask" aria-hidden="true"><span>${esc(site.giantName || site.name)}</span></div>
   </div>
   <div class="hero-copy">
     <p class="tag">[${esc(site.heroTag)}]</p>

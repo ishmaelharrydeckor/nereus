@@ -14,12 +14,21 @@ function fit() {
     size *= room / span.getBoundingClientRect().width;
     span.style.fontSize = Math.floor(size * 100) / 100 + 'px';
   });
-  /* hero name: tell the gradient where the photo starts and ends under the letters */
-  const name = $('.hero .giant span'), photo = $('.hero-img');
-  if (name && photo) {
-    const n = name.getBoundingClientRect(), p = photo.getBoundingClientRect();
-    name.style.setProperty('--l', Math.max(0, p.left - n.left) + 'px');
-    name.style.setProperty('--r', Math.max(0, p.right - n.left) + 'px');
+  /* hero: put the white copy of the name exactly over the dark one, inside a box shaped like his photo */
+  const name = $('.hero .giant span'), photo = $('.hero-img'), mask = $('.hero-mask'), stage = $('.hero-stage');
+  if (name && photo && mask && stage) {
+    const s = stage.getBoundingClientRect(), p = photo.getBoundingClientRect(), g = name.parentElement.getBoundingClientRect();
+    /* layout position of the name, ignoring its entrance animation */
+    const n = { left: g.left + name.offsetLeft, top: g.top + name.offsetTop };
+    Object.assign(mask.style, {
+      left: p.left - s.left + 'px', top: p.top - s.top + 'px', width: p.width + 'px', height: p.height + 'px',
+      webkitMaskImage: `url("${photo.currentSrc || photo.src}")`, maskImage: `url("${photo.currentSrc || photo.src}")`
+    });
+    const copy = mask.firstElementChild;
+    const cs = getComputedStyle(name);
+    Object.assign(copy.style, { fontSize: cs.fontSize, letterSpacing: cs.letterSpacing, fontWeight: cs.fontWeight, lineHeight: cs.lineHeight, fontVariationSettings: cs.fontVariationSettings });
+    copy.style.left = n.left - p.left + 'px';
+    copy.style.top = n.top - p.top + 'px';
   }
 }
 fit();
@@ -93,8 +102,8 @@ if (window.gsap && window.ScrollTrigger && !matchMedia('(prefers-reduced-motion:
   /* hero: entrance, then parallax */
   if (has('.hero')) {
     gsap.timeline({ defaults: { ease: 'power4.out' } })
-      .from('.hero .giant span', { yPercent: 105, duration: 1.3 })
-      .from('.hero-img, .hero-shade', { opacity: 0, duration: 1.6 }, 0)
+      .from('.hero .giant span, .hero-mask span', { yPercent: 105, duration: 1.3 })
+      .from('.hero-img, .hero-mask', { opacity: 0, duration: 1.6 }, 0)
       .from('.hero-copy > *, .hero-side > *', { y: 34, opacity: 0, stagger: .1, duration: .9 }, .35);
     /* parallax only on wide screens: on phones the copy sits below the photo and must stay readable */
     gsap.matchMedia().add('(min-width: 861px)', () => {
