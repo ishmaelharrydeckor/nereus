@@ -4,3 +4,5 @@ node_modules/
 # private working notes (client details, open questions)
 memory/
 .no-project-memory
+# private business plans (offers, pricing)
+plans/
