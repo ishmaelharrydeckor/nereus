@@ -293,7 +293,7 @@ const COLLECTIONS = {
   },
   gallery: {
     name: 'gallery', label: 'Speaking photos', one: 'photo',
-    hint: 'Up to five photos that fan out around the Speaking heading. Stage and TEDx photos work best.',
+    hint: 'The first four photos fan out around the Speaking heading, one in each corner. Stage and TEDx photos work best.',
     title: (i) => i.alt || (i.image || '').split('/').pop(), sub: () => '', thumb: (i) => i.image,
     blank: () => ({ image: '', alt: '' }),
     fields: [

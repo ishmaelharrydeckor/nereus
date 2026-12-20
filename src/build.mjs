@@ -192,7 +192,7 @@ ${s.map((x) => `  <div><b data-count="${esc(String(x.value).replace(/\D/g, ''))}
 }
 
 function speaking(base) {
-  const shots = gallery.slice(0, 5).map((g, i) =>
+  const shots = gallery.slice(0, 4).map((g, i) =>
     `    <img class="shot s${i + 1}" src="${esc(asset(g.image, base))}" alt="${esc(g.alt || '')}" loading="lazy">`).join('\n');
   const list = talks.length
     ? `<div class="talks wrap">
