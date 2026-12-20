@@ -113,11 +113,19 @@ ${scripts}<script src="${base}script.js?v=${ver}"></script>
 }
 
 // ---------- home sections ----------
+// a cutout portrait can have a matching *-mask.png (gaps filled) so the white name stays solid over him
+function heroMask(base) {
+  const p = String(site.portrait || '');
+  if (!/\.png$/i.test(p)) return '';
+  const m = p.replace(/\.png$/i, '-mask.png');
+  return fs.existsSync(path.join(root, m)) ? ` data-mask="${esc(asset(m, base))}"` : '';
+}
+
 function hero(base) {
   const side = lines(site.credentials).slice(0, 3);
   return `<section class="hero">
   <div class="hero-stage">
-    <img class="hero-img" src="${esc(asset(site.portrait, base))}" alt="Portrait of ${esc(site.name)}" fetchpriority="high">
+    <img class="hero-img" src="${esc(asset(site.portrait, base))}"${heroMask(base)} alt="Portrait of ${esc(site.name)}" fetchpriority="high">
     <h1 class="giant" data-fit><span>${esc(site.giantName || site.name)}</span></h1>
     <div class="hero-mask" aria-hidden="true"><span>${esc(site.giantName || site.name)}</span></div>
   </div>

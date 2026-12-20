@@ -22,7 +22,7 @@ function fit() {
     const n = { left: g.left + name.offsetLeft, top: g.top + name.offsetTop };
     Object.assign(mask.style, {
       left: p.left - s.left + 'px', top: p.top - s.top + 'px', width: p.width + 'px', height: p.height + 'px',
-      webkitMaskImage: `url("${photo.currentSrc || photo.src}")`, maskImage: `url("${photo.currentSrc || photo.src}")`
+      webkitMaskImage: `url("${photo.dataset.mask || photo.currentSrc || photo.src}")`, maskImage: `url("${photo.dataset.mask || photo.currentSrc || photo.src}")`
     });
     const copy = mask.firstElementChild;
     const cs = getComputedStyle(name);
