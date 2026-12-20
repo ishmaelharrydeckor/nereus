@@ -320,6 +320,27 @@ h2{font-size:clamp(2.6rem,6vw,5.6rem)}
   .posts a>b:last-child{display:none}
   .pull,.book{padding-block:90px}
   .prose{font-size:17px}
+  /* phone polish */
+  .nav{padding-block:14px;align-items:center}
+  .nav::before{inset:0;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .menu-btn{min-height:44px;padding-inline:18px}
+  .mark{padding-block:8px}
+  .line-link{padding-block:12px 6px;background-position:left calc(100% - 4px)}
+  .trusted-tag{font-size:.85rem}
+  .problem{padding-block:72px 56px;gap:28px}
+  .layers{padding-block:40px 72px}
+  .stats{padding-block:56px;gap:28px}
+  .talks{padding-block:40px 24px}
+  .moments{padding-block:64px 16px}
+  .pull{padding-block:64px}
+  .csot{padding-block:64px}
+  .phases li{grid-template-columns:40px 1fr;padding-block:30px}
+  .book{padding-block:64px}
+  .start{padding-block:40px 80px}
+  .start h2{margin-bottom:32px}
+  .close{padding-block:88px 80px}
+  .foot{padding-top:72px}
+  .contact{padding-bottom:64px}
 }
 
 @media (prefers-reduced-motion:reduce){
