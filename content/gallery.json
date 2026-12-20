@@ -1,6 +1,26 @@
 [
-  { "image": "assets/photos/portrait-green-nsn.jpg", "alt": "Nereus at a Nereus Support Network event" },
-  { "image": "assets/photos/portrait-navy-walk.jpg", "alt": "Nereus in a navy suit, walking outdoors" },
-  { "image": "assets/photos/portrait-blue-smile.jpg", "alt": "Nereus smiling with his arms crossed" },
-  { "image": "assets/photos/portrait-blue-think.jpg", "alt": "Nereus with a finger to his temple" }
+  {
+    "image": "assets/photos/tedx-speaking-1.jpg",
+    "alt": "Nereus speaking at TEDxKNUST"
+  },
+  {
+    "image": "assets/photos/speaking-student-event.jpg",
+    "alt": "Nereus speaking to students, pointing to a slide"
+  },
+  {
+    "image": "assets/photos/tedx-speaking-3.jpg",
+    "alt": "Nereus on the TEDxKNUST stage"
+  },
+  {
+    "image": "assets/photos/speaking-podium.jpg",
+    "alt": "Nereus speaking at a podium"
+  },
+  {
+    "image": "assets/photos/tedx-speaking-2.jpg",
+    "alt": "Nereus in front of the TEDx letters"
+  },
+  {
+    "image": "assets/photos/geneva-award.jpg",
+    "alt": "Nereus receiving a special recognition at the Sustainability Olympiad Global Finals"
+  }
 ]

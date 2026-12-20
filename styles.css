@@ -291,6 +291,7 @@ h2{font-size:clamp(2.6rem,6vw,5.6rem)}
   .split-stick{height:auto;padding-block:90px}
   .split-name{flex-direction:column;font-size:15vw;gap:.15em}
   .window{width:calc(100vw - 2*var(--pad));height:80vw}
+  .shot.s5{grid-column:1/-1;aspect-ratio:4/3;object-position:50% 30%}
   .talks li>*{grid-template-columns:1fr 24px;gap:6px}
   .talks time,.talks strong,.talks span{grid-column:1}
   .talks li>* b{grid-column:2;grid-row:1}
