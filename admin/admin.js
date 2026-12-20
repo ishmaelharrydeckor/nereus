@@ -272,11 +272,13 @@ const COLLECTIONS = {
     name: 'journey', label: 'Story', one: 'step',
     hint: 'The “journey so far” timeline. Oldest first; each step lights up as visitors scroll.',
     title: (i) => `${i.year} · ${i.title}`, sub: (i) => (i.text || '').slice(0, 80),
-    blank: () => ({ year: '', title: '', text: '' }),
+    blank: () => ({ year: '', title: '', text: '', image: '', imageAlt: '' }),
     fields: [
       { k: 'year', t: 'text', label: 'Year', req: 1, ph: '2026' },
       { k: 'title', t: 'text', label: 'Short title', req: 1, ph: 'e.g. Global stage' },
       { k: 'text', t: 'textarea', label: 'What happened', req: 1, rows: 3 },
+      { k: 'image', t: 'image', label: 'Photo (optional)', hint: 'A landscape photo of that moment.' },
+      { k: 'imageAlt', t: 'text', label: 'Describe the photo in a few words' },
     ],
   },
   talks: {

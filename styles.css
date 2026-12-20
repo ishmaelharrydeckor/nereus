@@ -92,6 +92,7 @@ h2{font-size:clamp(2.6rem,6vw,5.6rem)}
 .track small{display:block;color:var(--purple);font-weight:500;margin-bottom:6px}
 .track strong{display:block;font:600 clamp(2.2rem,4vw,3.6rem)/1 var(--serif);margin-bottom:10px}
 .track span{color:var(--muted);display:block;max-width:46ch}
+.track-img{display:block;width:min(100%,420px);aspect-ratio:3/2;object-fit:cover;border-radius:8px;margin-top:22px}
 .js .track li{opacity:.25}
 .js .track li.on{opacity:1}
 

@@ -156,7 +156,7 @@ ${ls.map((l) => `    <p class="scrub">${esc(l)}</p>`).join('\n')}
 </section>`;
 }
 
-function journeySection() {
+function journeySection(base) {
   if (!journey.length) return '';
   return `<section class="layers wrap" id="journey">
   <div class="layers-head">
@@ -164,7 +164,7 @@ function journeySection() {
     <h2 class="rise">${rich(site.journeyHeading)}</h2>
   </div>
   <ol class="track">
-${journey.map((j) => `    <li><small>${esc(j.year)}</small><strong>${esc(j.title)}</strong><span>${esc(j.text)}</span></li>`).join('\n')}
+${journey.map((j) => `    <li><small>${esc(j.year)}</small><strong>${esc(j.title)}</strong><span>${esc(j.text)}</span>${j.image ? `<img class="track-img" src="${esc(asset(j.image, base))}" alt="${esc(j.imageAlt || '')}" loading="lazy">` : ''}</li>`).join('\n')}
   </ol>
 </section>`;
 }
@@ -368,7 +368,7 @@ function homePage() {
   const body = `${header(base)}
 
 <main id="top">
-${[hero(base), trusted(base), problem(base), journeySection(), split(base), stats(), speaking(base), manifesto(),
+${[hero(base), trusted(base), problem(base), journeySection(base), split(base), stats(), speaking(base), manifesto(),
     coaching(), voices(base), book(base), start(), blog(base), close()].filter(Boolean).join('\n\n')}
 </main>
 
