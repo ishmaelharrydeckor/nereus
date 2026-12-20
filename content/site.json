@@ -1,0 +1,77 @@
+{
+  "name": "Nereus Mensah Gyasi",
+  "shortName": "Nereus",
+  "giantName": "Nereus Gyasi",
+  "roles": "Coach\nSpeaker\nAuthor",
+  "portrait": "assets/photos/portrait-navy-walk.jpg",
+  "heroTag": "mindset & leadership coach",
+  "heroLine": "Smiling but drowning? What you carry can become *the strength you lead from.*",
+  "ctaLabel": "Book a coaching call",
+  "ctaUrl": "#contact",
+  "credentials": "TEDx speaker\nAuthor, Scars to Strength\nValedictorian, KNUST College of Health Sciences\nFounder, Nereus Support Network\nMSc Global Mental Health, KNUST",
+  "problemTag": "why coaching",
+  "problemLines": "You are the one people lean on: the leader, the top student, the strong friend.\nBut nobody sees the pressure, the fear of falling behind, or the old pain you carry into every decision.",
+  "problemLinkLabel": "There is a better way to carry it",
+  "problemImage": "assets/photos/portrait-blue-think.jpg",
+  "journeyTag": "the journey so far",
+  "journeyHeading": "He has carried it too.",
+  "splitOver": "The idea behind his book, his talks and his coaching.",
+  "splitLeft": "Scars to",
+  "splitRight": "Strength",
+  "splitImage": "assets/photos/portrait-blue-smile.jpg",
+  "stats": [
+    {
+      "value": "100",
+      "suffix": "+",
+      "label": "talks on mindset, leadership and wellbeing"
+    },
+    {
+      "value": "30",
+      "suffix": "+",
+      "label": "leadership roles on campus, nationally and internationally"
+    },
+    {
+      "value": "1000",
+      "suffix": "+",
+      "label": "young people reached through Nereus Support Network"
+    }
+  ],
+  "speakingTag": "speaking",
+  "speakingHeading": "From TEDxKNUST to Geneva, he gets young people talking about what they rarely say out loud.",
+  "speakingCtaLabel": "Invite Nereus to speak",
+  "manifesto": "Your scars don’t disqualify you from leading. Worked through, they become your strength.",
+  "coachingTag": "coaching",
+  "coachingHeading": "Coaching for young leaders who carry *more than they show.*",
+  "coachingText": "Nereus brings training in disability, rehabilitation and global mental health, years as a peer counsellor, and more than 30 leadership roles of his own. Coaching is not therapy and does not replace clinical care.",
+  "coachingCtaLabel": "Book a coaching call",
+  "bookTag": "the book",
+  "bookTitle": "Scars to *Strength*",
+  "bookSubtitle": "A journey of pain, healing and resilience. A motivational book on resilience, purpose and personal growth through adversity.",
+  "bookCover": "assets/photos/book-scars-to-strength.jpg",
+  "bookCtaLabel": "Get the book",
+  "bookCtaUrl": "#contact",
+  "startTag": "start here",
+  "startHeading": "Where do you begin?",
+  "closeLine": "You can lead from your scars, not in spite of them.",
+  "closeCtaLabel": "Book a coaching call",
+  "closeCtaUrl": "#contact",
+  "contactHeading": "Let’s talk.",
+  "contactText": "Tell Nereus what you are carrying, or what your event needs. For coaching, speaking and partnerships.",
+  "email": "",
+  "socials": [
+    {
+      "type": "linkedin",
+      "url": "https://www.linkedin.com/in/nereus-mensah-gyasi"
+    }
+  ],
+  "blogIntro": "Notes on mindset, leadership and wellbeing.",
+  "seo": {
+    "title": "Nereus Mensah Gyasi | Mindset & Leadership Coach, Kumasi",
+    "description": "Nereus Mensah Gyasi is a mindset and leadership coach, TEDx speaker and author of Scars to Strength, helping young leaders in Ghana and beyond.",
+    "image": ""
+  },
+  "problemLinkUrl": "#coaching",
+  "logosTag": "Trusted by",
+  "location": "Kumasi, Ghana",
+  "draft": true
+}

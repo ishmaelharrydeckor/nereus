@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Font options for Nereus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Manrope:wght@400;500;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#e8eaed;color:#101010;font:400 15px/1.5 Geist,system-ui,sans-serif;padding:32px clamp(12px,3vw,40px) 80px}
+  h1{font:500 1.6rem/1.2 Geist,sans-serif;margin-bottom:6px}
+  .intro{color:#5d6469;margin-bottom:32px;max-width:60ch}
+  .opt{background:#fff;border-radius:14px;overflow:hidden;margin-bottom:36px}
+  .opt header{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;padding:16px 24px;border-bottom:1px solid #dadee3;font-family:Geist,sans-serif}
+  .opt header b{font-size:1.05rem}
+  .opt header span{color:#5d6469;font-size:.9rem}
+  .hero{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:32px;padding:40px 32px 0;align-items:center}
+  .tag{color:#885fa8;font-size:.85rem;font-weight:500;margin-bottom:16px}
+  .line{font-size:clamp(2rem,3.6vw,3.4rem);line-height:1.04;margin-bottom:26px}
+  .line em{color:#885fa8}
+  .btn{display:inline-flex;gap:12px;padding:14px 22px;border-radius:99px;background:#101010;color:#fff;font-weight:500;font-size:.95rem}
+  .hero img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 15%;border-radius:8px}
+  .giant{padding:18px 28px 14px;text-transform:uppercase;line-height:.8;white-space:nowrap;font-size:11.4vw;letter-spacing:-.03em;overflow:hidden}
+  .body{padding:0 32px 30px;color:#3b3b3b;max-width:62ch}
+  /* 1 current */
+  .o1 .line{font-family:"Instrument Serif",serif}
+  .o1 .line em{font-style:italic}
+  .o1 .giant,.o1 .tag,.o1 .btn,.o1 .body{font-family:Geist,sans-serif}
+  .o1 .giant{font-weight:700}
+  /* 2 warm editorial */
+  .o2 .line{font-family:Fraunces,serif;font-weight:400;font-variation-settings:"opsz" 144,"SOFT" 100;letter-spacing:-.02em}
+  .o2 .line em{font-style:italic;font-weight:300}
+  .o2 .giant{font-family:Fraunces,serif;font-weight:600;font-variation-settings:"opsz" 144,"SOFT" 50;text-transform:none;letter-spacing:-.04em}
+  .o2 .tag,.o2 .btn,.o2 .body{font-family:Manrope,sans-serif}
+  /* 3 bold modern */
+  .o3 *{font-family:"Bricolage Grotesque",sans-serif}
+  .o3 .line{font-weight:600;letter-spacing:-.035em;font-variation-settings:"opsz" 96}
+  .o3 .line em{font-style:normal;font-weight:800}
+  .o3 .giant{font-weight:800;letter-spacing:-.05em;font-variation-settings:"opsz" 96}
+  /* 4 confident classic */
+  .o4 .line,.o4 .giant{font-family:"DM Serif Display",serif}
+  .o4 .line em{font-style:italic}
+  .o4 .giant{text-transform:none;letter-spacing:-.03em}
+  .o4 .tag,.o4 .btn,.o4 .body{font-family:"DM Sans",sans-serif}
+  /* 5 clean friendly */
+  .o5 *{font-family:"Plus Jakarta Sans",sans-serif}
+  .o5 .line{font-weight:700;letter-spacing:-.04em}
+  .o5 .line em{font-weight:500;font-style:italic}
+  .o5 .giant{font-weight:800;letter-spacing:-.05em}
+  @media (max-width:760px){
+    .hero{grid-template-columns:1fr;padding:24px 20px 0}
+    .hero img{order:-1;aspect-ratio:1}
+    .body{padding:0 20px 24px}
+  }
+</style>
+</head>
+<body>
+<h1>Font options for Nereus’s site</h1>
+<p class="intro">Each option shows the same hero with a different font pairing. All are free Google Fonts. Pick the one that gives you the feel you want, or mix (for example the headline font from one and the big name from another).</p>
+
+<section class="opt o1"><header><b>1. Current</b><span>Instrument Serif + Geist · literary, quiet</span></header>
+  <div class="hero"><div><p class="tag">[mindset &amp; leadership coach]</p><p class="line">Smiling but drowning? What you carry can become <em>the strength you lead from.</em></p><span class="btn">Book a coaching call ↗</span></div><img src="assets/photos/portrait-blue-smile.jpg" alt=""></div>
+  <p class="giant">Nereus Gyasi</p><p class="body">You are the one people lean on: the leader, the top student, the strong friend.</p></section>
+
+<section class="opt o2"><header><b>2. Warm editorial</b><span>Fraunces + Manrope · human, warm, premium</span></header>
+  <div class="hero"><div><p class="tag">[mindset &amp; leadership coach]</p><p class="line">Smiling but drowning? What you carry can become <em>the strength you lead from.</em></p><span class="btn">Book a coaching call ↗</span></div><img src="assets/photos/portrait-blue-smile.jpg" alt=""></div>
+  <p class="giant">Nereus Gyasi</p><p class="body">You are the one people lean on: the leader, the top student, the strong friend.</p></section>
+
+<section class="opt o3"><header><b>3. Bold modern</b><span>Bricolage Grotesque · energetic, youthful, confident</span></header>
+  <div class="hero"><div><p class="tag">[mindset &amp; leadership coach]</p><p class="line">Smiling but drowning? What you carry can become <em>the strength you lead from.</em></p><span class="btn">Book a coaching call ↗</span></div><img src="assets/photos/portrait-blue-smile.jpg" alt=""></div>
+  <p class="giant">Nereus Gyasi</p><p class="body">You are the one people lean on: the leader, the top student, the strong friend.</p></section>
+
+<section class="opt o4"><header><b>4. Confident classic</b><span>DM Serif Display + DM Sans · authoritative, speaker-like</span></header>
+  <div class="hero"><div><p class="tag">[mindset &amp; leadership coach]</p><p class="line">Smiling but drowning? What you carry can become <em>the strength you lead from.</em></p><span class="btn">Book a coaching call ↗</span></div><img src="assets/photos/portrait-blue-smile.jpg" alt=""></div>
+  <p class="giant">Nereus Gyasi</p><p class="body">You are the one people lean on: the leader, the top student, the strong friend.</p></section>
+
+<section class="opt o5"><header><b>5. Clean friendly</b><span>Plus Jakarta Sans · approachable, modern, coach-app feel</span></header>
+  <div class="hero"><div><p class="tag">[mindset &amp; leadership coach]</p><p class="line">Smiling but drowning? What you carry can become <em>the strength you lead from.</em></p><span class="btn">Book a coaching call ↗</span></div><img src="assets/photos/portrait-blue-smile.jpg" alt=""></div>
+  <p class="giant">Nereus Gyasi</p><p class="body">You are the one people lean on: the leader, the top student, the strong friend.</p></section>
+</body>
+</html>
