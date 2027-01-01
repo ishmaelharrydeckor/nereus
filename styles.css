@@ -289,6 +289,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--forest);outline-
 .hint{font-size:.92rem;color:var(--soft)}
 .agree{display:flex;gap:12px;align-items:flex-start;font-weight:400}.agree input{width:22px;min-height:22px;height:22px;flex:none;margin:0;accent-color:var(--forest)}.agree a{text-decoration:underline}
 .trap{position:absolute;left:-9999px}[hidden]{display:none!important}
+.sent{align-self:start;padding:clamp(28px,4vw,52px);border-radius:4px;background:#fff;outline:0}.sent h2{font-size:clamp(1.9rem,3vw,2.7rem);margin:20px 0 14px}.reachme>.sent p{margin-bottom:14px;max-width:42ch}.sent b{overflow-wrap:anywhere}.sent .btn{margin-top:12px}
 .status{margin-top:14px;font-weight:600}.status.bad{color:#9c2b1f}
 button.btn{border:0;cursor:pointer;font:600 1rem var(--coach)}button[disabled]{opacity:.6}
 .legal{padding-bottom:clamp(80px,13vh,150px)}.legal h1{font-size:clamp(2.7rem,6vw,5.2rem);margin-bottom:44px}

@@ -644,6 +644,7 @@ const PROFILE_GROUPS = [
     { k: 'contact.heading', t: 'text', label: 'Heading' },
     { k: 'contact.intro', t: 'textarea', label: 'Introduction', rows: 2 },
     { k: 'email', t: 'text', label: 'Contact email', req: 1 },
+    { k: 'contact.sentText', t: 'textarea', label: 'Message shown after sending', rows: 2 },
     { k: 'contact.endpoint', t: 'url', label: 'Form delivery address', note: "From a form service such as Formspree. While this is empty, the form opens the visitor’s own email app instead." },
     { k: 'cv', t: 'pdf', label: 'CV' },
     { k: 'speakerProfile', t: 'pdf', label: 'Speaker profile' },

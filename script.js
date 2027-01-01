@@ -67,7 +67,9 @@ if(form){
       try{
         d.delete('website'); d.set('type',subject); d.set('_subject',`Website enquiry: ${subject}`);
         const r=await fetch(form.dataset.endpoint,{method:'POST',body:d,headers:{Accept:'application/json'}}); if(!r.ok) throw 0;
-        form.reset(); show(); status.textContent='Thank you for reaching out. Your enquiry has been received.';
+        const done=$('#sent').content.firstElementChild.cloneNode(true); $('b',done).textContent=d.get('email');
+        $('button',done).onclick=()=>{ done.replaceWith(form); form.elements.name.focus(); };
+        form.reset(); show(); form.replaceWith(done); done.focus({preventScroll:true}); done.scrollIntoView({block:'center'});
       }catch{ status.classList.add('bad'); status.textContent=`Your enquiry could not be sent. Please try again, or write to ${form.dataset.email}.`; }
       send.disabled=false; send.textContent='Send enquiry';
     }else{

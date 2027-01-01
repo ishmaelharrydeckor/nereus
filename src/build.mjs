@@ -376,6 +376,13 @@ function contact(base) {
     <div class="full"><button class="btn" type="submit">Send enquiry</button><p class="status" role="status"></p></div>
     <p class="full hint">Your enquiry will be reviewed before any appointment or booking is confirmed.</p>
   </form>
+  <template id="sent"><div class="sent" role="status" tabindex="-1">
+    <svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#132f2a"/><path d="M14 25l7 7 13-15" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2 class="cut">Message sent</h2>
+    <p>${esc(c.sentText)}</p>
+    <p>We’ll reply to <b></b>. If you don’t see it, please check your spam folder.</p>
+    <button class="btn" type="button">Send another message</button>
+  </div></template>
 </section>`;
 }
 

@@ -96,6 +96,7 @@
     "gallery": "Speaking, academic achievements, conferences, outreach and media coverage."
   },
   "contact": {
+    "sentText": "Thank you for reaching out. My team will get back to you within 2 to 3 business days.",
     "heading": "Let’s connect",
     "intro": "I welcome opportunities to collaborate, inspire, educate and create meaningful change.",
     "endpoint": "/api/enquiry"
