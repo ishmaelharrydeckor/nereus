@@ -10,3 +10,5 @@ plans/
 private/
 # Cloudflare build output
 .cloudflare/
+# where enquiries are sent
+enquiry/inbox.txt

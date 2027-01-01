@@ -68,7 +68,7 @@ if(form){
         d.delete('website'); d.set('type',subject); d.set('_subject',`Website enquiry: ${subject}`);
         const r=await fetch(form.dataset.endpoint,{method:'POST',body:d,headers:{Accept:'application/json'}}); if(!r.ok) throw 0;
         form.reset(); show(); status.textContent='Thank you for reaching out. Your enquiry has been received.';
-      }catch{ status.classList.add('bad'); status.textContent='Your enquiry could not be sent. Please check your information and try again.'; }
+      }catch{ status.classList.add('bad'); status.textContent=`Your enquiry could not be sent. Please try again, or write to ${form.dataset.email}.`; }
       send.disabled=false; send.textContent='Send enquiry';
     }else{
       const body=`${d.get('message')}\n\n${d.get('event')?`Event: ${d.get('event')}\n`:''}From: ${d.get('name')}${d.get('organisation')?`, ${d.get('organisation')}`:''}\nEmail: ${d.get('email')}`;

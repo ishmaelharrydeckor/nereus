@@ -380,7 +380,7 @@ function contact(base) {
 
 function privacy() {
   const how = site.contact.endpoint
-    ? 'When you send the enquiry form, a form service delivers what you typed to my email inbox.'
+    ? 'When you send the enquiry form, it is emailed to my booking inbox, which I and the person who manages this website can read. The website does not keep a copy.'
     : 'When you send the enquiry form, this website opens your own email app with your message filled in. Nothing is sent or stored by the website itself.';
   return `<section class="top legal wrap"><h1>Privacy notice</h1><div class="text">
 <h2>What I collect</h2><p>Your name, email address, organisation if you give one, and your message. ${how}</p>

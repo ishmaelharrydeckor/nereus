@@ -96,9 +96,9 @@
   "contact": {
     "heading": "Let’s connect",
     "intro": "I welcome opportunities to collaborate, inspire, educate and create meaningful change.",
-    "endpoint": ""
+    "endpoint": "/api/enquiry"
   },
-  "email": "gyasinereusmensah@gmail.com",
+  "email": "hello@nereusmensahgyasi.com",
   "cv": "assets/files/nereus-mensah-gyasi-cv.pdf",
   "speakerProfile": "assets/files/nereus-mensah-gyasi-speaker-profile.pdf",
   "socials": [
