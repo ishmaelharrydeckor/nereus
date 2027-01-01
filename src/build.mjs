@@ -27,7 +27,13 @@ const isUrl = (u) => /^(https?:|mailto:)/.test(u || '');
 const to = (p, base) => (!p ? '' : isUrl(p) || p.startsWith('#') ? p : base + p.replace(/^\//, ''));
 const ext = (u) => (/^https?:/.test(u || '') ? ' target="_blank" rel="noopener"' : '');
 const exists = (p) => p && !isUrl(p) && fs.existsSync(path.join(root, p));
-const img = (src, alt, base, attr = '') => (src ? `<img src="${esc(to(src, base))}" alt="${esc(alt)}" loading="lazy"${attr}>` : '');
+// where the face is in each photo, so cropping never cuts a head off (content/focus.json)
+const focus = read('focus', {});
+const img = (src, alt, base, attr = '') => {
+  if (!src) return '';
+  const at = focus[src.split('/').pop()];
+  return `<img src="${esc(to(src, base))}" alt="${esc(alt)}" loading="lazy"${at ? ` style="object-position:${esc(at)}"` : ''}${attr}>`;
+};
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const fmtDate = (d = '') => { const m = String(d).match(/^(\d{4})-(\d{2})(?:-(\d{2}))?$/); return m ? `${m[3] ? `${+m[3]} ` : ''}${MONTHS[m[2] - 1]} ${m[1]}` : esc(d); };
 const ver = crypto.createHash('md5').update(['styles.css', 'script.js'].map((f) => fs.readFileSync(path.join(root, f))).join('')).digest('hex').slice(0, 8);

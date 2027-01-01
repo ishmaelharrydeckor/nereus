@@ -8,7 +8,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--white);color:var(--ink);font:400 17px/1.55 var(--coach);overflow-x:clip;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;object-position:50% 22%}
 a{color:inherit;text-decoration:none}
 ul,ol{list-style:none}
 h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
@@ -298,7 +298,7 @@ button.btn{border:0;cursor:pointer;font:600 1rem var(--coach)}button[disabled]{o
   .years{grid-template-columns:1fr;gap:0}
   .years li{display:grid;grid-template-columns:96px 1fr;gap:14px;padding-block:16px;align-items:baseline}.years b{margin:0}
   .stage{display:none}
-  .rows img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px;margin-bottom:18px}
+  .rows img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;margin-bottom:18px}
   .split .pin{height:auto;padding-block:80px}
   .split h2{flex-direction:column;font-size:19vw;gap:.14em}
   .window{width:calc(100vw - 2*var(--pad));height:64vw}
@@ -316,6 +316,7 @@ button.btn{border:0;cursor:pointer;font:600 1rem var(--coach)}button[disabled]{o
   .ledger li{grid-template-columns:1fr}.ledger span{grid-row:auto}
   .folds p{padding-right:0}
   .orcid .btn{margin-left:0}
+  .far img{height:auto;aspect-ratio:1}
   .bento{grid-template-columns:1fr 1fr;grid-auto-rows:42vw;gap:8px}.bento .tall{grid-column:span 2}
   .shelf article>img{min-height:0}
   form{grid-template-columns:minmax(0,1fr)}
