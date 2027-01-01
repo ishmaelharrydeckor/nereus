@@ -24,8 +24,30 @@ if(name){ fit(); document.fonts.ready.then(fit); addEventListener('load',fit); p
 
 /* what I do: the picture follows the row */
 const rows=$$('.rows li'), pics=$$('.stage img');
-const pick=i=>{rows.forEach((x,n)=>x.classList.toggle('on',n===i));pics.forEach((x,n)=>x.classList.toggle('on',n===i))};
-rows.forEach((li,i)=>['mouseenter','focusin'].forEach(e=>li.addEventListener(e,()=>pick(i))));
+let cur=0;
+const pick=i=>{ if(i===cur||!rows[i])return; const old=cur; cur=i;
+  rows.forEach((x,n)=>x.classList.toggle('on',n===i));
+  /* the old picture stays put underneath while the new one wipes over it, so there is never a gap */
+  pics.forEach((x,n)=>{ x.classList.toggle('on',n===i); x.classList.toggle('was',n===old); });
+  if(pics[i]&&!matchMedia('(prefers-reduced-motion: reduce)').matches) pics[i].animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0)'}],{duration:320,easing:'cubic-bezier(.22,1,.36,1)'});
+};
+if(rows.length){
+  /* mouse and scroll share one position. A mouse that really moved onto the list leads, and keeps leading as
+     rows slide under it. Otherwise the scroll leads, and only ever moves the way the page is moving. */
+  const deep=matchMedia('(min-width:861px)'), rowAt=y=>rows.findIndex(li=>{const b=li.getBoundingClientRect(); return y>=b.top&&y<b.bottom});
+  let held=false, mx=-1, my=-1, last=scrollY, due=false;
+  addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse'||(e.clientX===mx&&e.clientY===my))return; mx=e.clientX; my=e.clientY;
+    const li=e.target.closest?.('.rows li'); held=!!li; if(li) pick(rows.indexOf(li)); },{passive:true});
+  document.documentElement.addEventListener('mouseleave',()=>held=false);
+  rows.forEach((li,i)=>li.addEventListener('focusin',()=>{ held=false; pick(i); }));
+  addEventListener('scroll',()=>{ if(due||!deep.matches)return; due=true; requestAnimationFrame(()=>{ due=false;
+    const d=scrollY-last; last=scrollY; if(!d)return;
+    if(held){ const i=rowAt(my); if(i>=0) return pick(i); held=false; }
+    const i=rowAt(innerHeight*.58); if(i>=0&&(d>0?i>cur:i<cur)) pick(i); }); },{passive:true});
+  /* fetch and decode the pictures early, so a change never waits for the network */
+  const ready=()=>{ if(deep.matches) pics.forEach(p=>{ p.loading='eager'; p.decode().catch(()=>{}); }); };
+  document.readyState==='complete'?ready():addEventListener('load',ready);
+}
 const menu=$('.nav details');
 addEventListener('keydown',e=>{ if(e.key==='Escape'&&menu.open){ menu.open=false; $('summary',menu).focus(); } });
 
@@ -96,8 +118,6 @@ if(moving&&window.gsap&&window.ScrollTrigger){
   /* home: he sinks behind the page as the next section climbs over him */
   if($('.hero')){ gsap.to('.stand',{y:()=>innerHeight*.16,ease:'none',scrollTrigger:scrub('.hero','top top','bottom top')}); if(wide) gsap.to('.say,.who',{y:-130,opacity:0,ease:'none',scrollTrigger:scrub('.hero','top top','70% top')}); }
   const q=$('.read'); if(q) gsap.fromTo(cut(q),{opacity:.16},{opacity:1,stagger:.1,ease:'none',scrollTrigger:scrub(q,'top 80%','bottom 58%')});
-  /* what I do: on desktop the picture follows the scroll too, not only the mouse */
-  if(wide) rows.forEach((li,i)=>ScrollTrigger.create({trigger:li,start:'top 58%',end:'bottom 58%',onToggle:s=>{ if(s.isActive) pick(i); }}));
   /* scars to strength: the picture opens between the words */
   if($('.split')) wide
     ? gsap.timeline({scrollTrigger:scrub('.split','top top','bottom bottom')}).fromTo('.window',{width:'0em'},{width:'3em',ease:'none'}).to({}, {duration:.25})
