@@ -308,7 +308,7 @@ button.btn{border:0;cursor:pointer;font:600 1rem var(--coach)}button[disabled]{o
   .stand{position:relative;inset:auto;height:min(64svh,124vw);margin-top:72px}
   .him{height:100%;width:auto}
   .name{bottom:46px}.braille{bottom:14px;height:22px}
-  .say,.who{position:static;width:auto;max-width:none;padding-inline:var(--pad);background:#fff}
+  .say,.who{position:relative;z-index:5;inset:auto;width:auto;max-width:none;padding-inline:var(--pad);background:#fff}
   .say{padding-top:32px}.hero .say h1{font-size:clamp(1.9rem,9.6vw,3.4rem)}
   .who{padding-block:18px 52px}
   .after,.work,.reach .wrap,.book,.ask{grid-template-columns:minmax(0,1fr)}
