@@ -386,7 +386,7 @@ function privacy() {
 <h2>What I collect</h2><p>Your name, email address, organisation if you give one, and your message. ${how}</p>
 <h2>How I use it</h2><p>Only to read and answer your enquiry. I do not sell it or add you to a mailing list.</p>
 <h2>What to leave out</h2><p>Please do not send medical details or other sensitive information. ${esc(site.care)}</p>
-<h2>Other services this site uses</h2><p>Fonts come from Google, two small display scripts come from public code libraries, and the site is hosted on GitHub. They can see your IP address when your browser loads those files. This site sets no advertising or tracking cookies.</p>
+<h2>Other services this site uses</h2><p>This website runs on Cloudflare, which also delivers the enquiry form to my inbox on Gmail. The lettering comes from Google Fonts, and the code for the scrolling effects comes from a public library. Like any website you visit, these services can see your internet (IP) address when the page loads. This site sets no advertising or tracking cookies.</p>
 <h2>Your choices</h2><p>To see, correct or delete what you sent me, email <a href="mailto:${esc(site.email)}">${esc(site.email)}</a>.</p>
 </div></section>`;
 }
