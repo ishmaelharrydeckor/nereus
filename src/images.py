@@ -15,7 +15,7 @@ for src in sorted(glob.glob('assets/photos/*.jpg') + glob.glob('assets/logos/*.p
     logo = '/logos/' in src
     files = []
     if logo:
-        im.thumbnail((480, 200), Image.LANCZOS)
+        im.thumbnail((480, 186), Image.LANCZOS)
         sizes = [im.width]
     else:
         im = im.convert('RGB')
@@ -23,7 +23,7 @@ for src in sorted(glob.glob('assets/photos/*.jpg') + glob.glob('assets/logos/*.p
     for w in sizes:
         out = f'{OUT}/{"logo-" if logo else ""}{name}-{w}.webp'
         pic = im if w == im.width else im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
-        pic.save(out, 'WEBP', method=6, **({'lossless': True} if logo else {'quality': 84}))
+        pic.save(out, 'WEBP', method=6, **({'quality': 86, 'alpha_quality': 95} if logo else {'quality': 84}))
         if os.path.getsize(out) < len(raw):
             files.append([out, w])
         else:

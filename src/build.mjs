@@ -67,7 +67,7 @@ const SOCIAL = { linkedin: 'LinkedIn', instagram: 'Instagram', youtube: 'YouTube
 const socialLinks = () => (site.socials || []).filter((s) => SOCIAL[s.type] && s.url).map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${SOCIAL[s.type]}</a>`).join('');
 const TYPES = [['speaking', 'Speaking & Training'], ['coaching', 'Coaching & Mentorship'], ['research', 'Research Collaboration'], ['partnership', 'Partnership'], ['media', 'Media & Interviews'], ['other', 'Other']];
 
-// the two main font files, as named in styles.css, fetched early so the big name never waits
+// the heading font, marked in styles.css, fetched early so the big name never waits
 const FONTS = [...fs.readFileSync(path.join(root, 'styles.css'), 'utf8').matchAll(/\/\* preload \*\/[^}]*?url\(([^)]+)\)/g)].map((m) => m[1]);
 
 // ---------- facts for search engines and AI tools (schema.org), all from content/*.json ----------
