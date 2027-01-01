@@ -60,7 +60,7 @@ const enquire = (base, type) => `${base}contact/${type ? `?type=${type}` : ''}`;
 const youtube = (site.socials || []).find((s) => s.type === 'youtube')?.url;
 const SOCIAL = { linkedin: 'LinkedIn', instagram: 'Instagram', youtube: 'YouTube', tiktok: 'TikTok', x: 'X', facebook: 'Facebook' };
 const socialLinks = () => (site.socials || []).filter((s) => SOCIAL[s.type] && s.url).map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${SOCIAL[s.type]}</a>`).join('');
-const TYPES = [['speaking', 'Speaking & Training'], ['coaching', 'Coaching & Mentorship'], ['research', 'Research Collaboration'], ['partnership', 'Partnership'], ['media', 'Media'], ['other', 'Other']];
+const TYPES = [['speaking', 'Speaking & Training'], ['coaching', 'Coaching & Mentorship'], ['research', 'Research Collaboration'], ['partnership', 'Partnership'], ['media', 'Media & Interviews'], ['other', 'Other']];
 
 // ---------- frame ----------
 const NAV = [['', 'Home'], ['about', 'About'], ['coaching-speaking', 'Coaching & Speaking'], ['research', 'Research'], ['impact', 'Impact'], ['resources', 'Resources'], ['contact', 'Contact']];

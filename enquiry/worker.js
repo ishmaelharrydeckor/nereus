@@ -1,7 +1,7 @@
 // Receives the contact form on nereusmensahgyasi.com and emails it to the booking inbox. Nothing is stored.
 const SITE = 'https://nereusmensahgyasi.com', FROM = 'website@nereusmensahgyasi.com';
 // must match TYPES in ../src/build.mjs
-const SUBJECTS = ['Speaking & Training', 'Coaching & Mentorship', 'Research Collaboration', 'Partnership', 'Media', 'Other'];
+const SUBJECTS = ['Speaking & Training', 'Coaching & Mentorship', 'Research Collaboration', 'Partnership', 'Media & Interviews', 'Other'];
 
 const reply = (status, ok) => new Response(JSON.stringify({ ok }), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 const line = (v, max) => String(v ?? '').replace(/[\r\n\t\0]+/g, ' ').trim().slice(0, max);
