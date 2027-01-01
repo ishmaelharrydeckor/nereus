@@ -27,12 +27,31 @@ const isUrl = (u) => /^(https?:|mailto:)/.test(u || '');
 const to = (p, base) => (!p ? '' : isUrl(p) || p.startsWith('#') ? p : base + p.replace(/^\//, ''));
 const ext = (u) => (/^https?:/.test(u || '') ? ' target="_blank" rel="noopener"' : '');
 const exists = (p) => p && !isUrl(p) && fs.existsSync(path.join(root, p));
+function size(p) {
+  try {
+    const f = fs.readFileSync(path.join(root, p));
+    if (f.readUInt32BE(0) === 0x89504e47) return [f.readUInt32BE(16), f.readUInt32BE(20)];
+    if (f.toString('latin1', 8, 12) === 'WEBP') {
+      const k = f.toString('latin1', 12, 16);
+      if (k === 'VP8X') return [f.readUIntLE(24, 3) + 1, f.readUIntLE(27, 3) + 1];
+      if (k === 'VP8 ') return [f.readUInt16LE(26) & 0x3fff, f.readUInt16LE(28) & 0x3fff];
+      const n = f.readUInt32LE(21); return [(n & 0x3fff) + 1, ((n >> 14) & 0x3fff) + 1];
+    }
+    for (let i = 2; i < f.length - 9;) { // jpeg
+      const m = f[i + 1];
+      if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return [f.readUInt16BE(i + 7), f.readUInt16BE(i + 5)];
+      i += 2 + f.readUInt16BE(i + 2);
+    }
+  } catch { /* unknown format or remote file */ }
+  return null;
+}
+const dims = (src) => { const d = src && !isUrl(src) ? size(src) : null; return d ? ` width="${d[0]}" height="${d[1]}"` : ''; };
 // where the face is in each photo, so cropping never cuts a head off (content/focus.json)
 const focus = read('focus', {});
 const img = (src, alt, base, attr = '') => {
   if (!src) return '';
   const at = focus[src.split('/').pop()];
-  return `<img src="${esc(to(src, base))}" alt="${esc(alt)}" loading="lazy"${at ? ` style="object-position:${esc(at)}"` : ''}${attr}>`;
+  return `<img src="${esc(to(src, base))}" alt="${esc(alt)}" loading="lazy"${dims(src)}${at ? ` style="object-position:${esc(at)}"` : ''}${attr}>`;
 };
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const fmtDate = (d = '') => { const m = String(d).match(/^(\d{4})-(\d{2})(?:-(\d{2}))?$/); return m ? `${m[3] ? `${+m[3]} ` : ''}${MONTHS[m[2] - 1]} ${m[1]}` : esc(d); };
@@ -90,6 +109,7 @@ ${noindex || site.draft ? '<meta name="robots" content="noindex, nofollow">\n' :
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('anim');setTimeout(function(){window.motionReady||document.documentElement.classList.remove('anim')},3500)}</script>
 <link rel="stylesheet" href="${base}styles.css?v=${ver}">
 </head>
 <body class="${slug ? `p-${slug.split('/')[0]}` : 'p-home'}">
@@ -127,7 +147,7 @@ function home(base) {
   const [lead, ...rest] = site.stats || [];
   return `<section class="hero">
   <div class="stand">
-    <img class="him" src="${esc(to(site.portrait, base))}"${exists(mask) ? ` data-mask="${esc(to(mask, base))}"` : ''} alt="Portrait of ${esc(site.name)}" fetchpriority="high">
+    <img class="him" src="${esc(to(site.portrait, base))}"${exists(mask) ? ` data-mask="${esc(to(mask, base))}"` : ''} alt="Portrait of ${esc(site.name)}"${dims(site.portrait)} fetchpriority="high">
     <p class="name" aria-hidden="true"><span>${esc(site.giantName)}</span></p>
     <div class="over" aria-hidden="true"><span>${esc(site.giantName)}</span></div>
     <div class="braille" aria-hidden="true"></div>

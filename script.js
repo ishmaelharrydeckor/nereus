@@ -9,14 +9,14 @@ function fit(){
   name.style.fontSize='100px';
   let s=100*box.clientWidth/name.getBoundingClientRect().width; name.style.fontSize=s+'px';
   s*=box.clientWidth/name.getBoundingClientRect().width; name.style.fontSize=s+'px';
-  const o=stand.getBoundingClientRect(), p=photo.getBoundingClientRect(), b=box.getBoundingClientRect(), cs=getComputedStyle(name), c=over.firstElementChild;
+  const o=stand.getBoundingClientRect(), w=photo.offsetWidth, p={left:o.left+photo.offsetLeft-w/2,top:o.top+photo.offsetTop,width:w,height:photo.offsetHeight}, b=box.getBoundingClientRect(), cs=getComputedStyle(name), c=over.firstElementChild;
   const url=`url("${photo.dataset.mask||photo.src}")`;
   Object.assign(over.style,{left:p.left-o.left+'px',top:p.top-o.top+'px',width:p.width+'px',height:p.height+'px',maskImage:url,webkitMaskImage:url});
   Object.assign(c.style,{left:b.left+name.offsetLeft-p.left+'px',top:b.top+name.offsetTop-p.top+'px',fontSize:cs.fontSize,fontWeight:cs.fontWeight,letterSpacing:cs.letterSpacing,lineHeight:cs.lineHeight});
   const t=name.firstChild, r=document.createRange(); br.innerHTML='';
   const bl=br.getBoundingClientRect().left;
   [...t.data].forEach((ch,i)=>{ if(!DOTS[ch.toLowerCase()])return; r.setStart(t,i); r.setEnd(t,i+1); const q=r.getBoundingClientRect(), x=(q.left+q.right)/2;
-    br.insertAdjacentHTML('beforeend',cell(ch.toLowerCase())); const g=br.lastElementChild; g.style.left=x-bl+'px';
+    br.insertAdjacentHTML('beforeend',cell(ch.toLowerCase())); const g=br.lastElementChild; g.style.left=x-bl+'px'; g.style.setProperty('--n',i);
     /* his body is solid between these fractions of the photo at this height */
     if(x>p.left+p.width*.06&&x<p.left+p.width*.84) g.classList.add('over-him'); });
 }
@@ -24,7 +24,8 @@ if(name){ fit(); document.fonts.ready.then(fit); addEventListener('load',fit); p
 
 /* what I do: the picture follows the row */
 const rows=$$('.rows li'), pics=$$('.stage img');
-rows.forEach((li,i)=>['mouseenter','focusin'].forEach(e=>li.addEventListener(e,()=>{rows.forEach((x,n)=>x.classList.toggle('on',n===i));pics.forEach((x,n)=>x.classList.toggle('on',n===i))})));
+const pick=i=>{rows.forEach((x,n)=>x.classList.toggle('on',n===i));pics.forEach((x,n)=>x.classList.toggle('on',n===i))};
+rows.forEach((li,i)=>['mouseenter','focusin'].forEach(e=>li.addEventListener(e,()=>pick(i))));
 const menu=$('.nav details');
 addEventListener('keydown',e=>{ if(e.key==='Escape'&&menu.open){ menu.open=false; $('summary',menu).focus(); } });
 
@@ -55,11 +56,61 @@ if(form){
   });
 }
 
-if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  document.documentElement.classList.add('js'); gsap.registerPlugin(ScrollTrigger);
+/* ---------- motion ---------- */
+const root=document.documentElement, moving=root.classList.contains('anim');
+if(moving){
+  /* headings: each word rises out of its own mask */
+  $$('h1,h2').forEach(h=>{
+    if(h.closest('.split')){ h.classList.add('cut'); return; }
+    h.setAttribute('aria-label',h.textContent.trim()); let n=0;
+    const walk=document.createTreeWalker(h,NodeFilter.SHOW_TEXT), nodes=[]; while(walk.nextNode()) nodes.push(walk.currentNode);
+    nodes.forEach(t=>{ const f=document.createDocumentFragment();
+      t.data.split(/(\s+)/).forEach(w=>{ if(!w.trim()){ f.append(w); return; }
+        const m=document.createElement('span'), i=document.createElement('i'); m.className='m'; m.ariaHidden='true'; i.textContent=w; i.style.setProperty('--i',n++); m.append(i); f.append(m); });
+      t.replaceWith(f); });
+    h.classList.add('cut'); h.dataset.see='';
+  });
+  /* photos unveil, lists arrive one after another */
+  $$('main img').forEach(i=>{ if(!i.matches('.him,.far img,.window img,.stage img,.with img')){ i.classList.add('ph'); i.dataset.see=''; } });
+  $$('.years,.rows,.reach ul,.ledger,.folds,.speak ul,.vals ul,.ask ul,.vids').forEach(l=>[...l.children].forEach((x,n)=>{ x.classList.add('up'); x.style.setProperty('--i',n%8); x.dataset.see=''; }));
+  $$('.after figcaption,.dots,.words .link,.work p,.reach .lead p,.book>div>*,.scholar>div>*,.about-top .intro>*,.mission .large,.wide-top p,.coach .side>:not(h2),.speak .head p,.formats,.speak .btn,.bio p,.bio .btn,.scholar-top .body p,.orcid>*,.impact-top p,.inits p,.others p,.others .btn,.res-top p,.shelf article>div>:not(h2),.watch p,.watch .btn,.moments .sub,.invite>*,.ask>p,form>:not(h2),.reachme>div>:not(h1)').forEach(x=>{ if(x.closest('.up')||x.classList.contains('trap')) return; x.classList.add('up'); x.style.setProperty('--i',0); x.dataset.see=''; });
+  $$('.bento figure').forEach((f,n)=>$('img',f)?.style.setProperty('--i',n%3));
+  /* numbers count up */
+  const count=b=>{ const m=b.textContent.match(/^(\D*)([\d,]+)(.*)$/); if(!m) return; const end=+m[2].replace(/,/g,''), t0=performance.now(), d=1700; b.setAttribute('aria-label',b.textContent);
+    b.style.minWidth=b.offsetWidth+'px';
+    const step=t=>{ const k=Math.min(1,(t-t0)/d), e=1-Math.pow(1-k,4); b.textContent=m[1]+Math.round(end*e).toLocaleString('en-GB')+m[3]; if(k<1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+  const seen=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; const x=e.target; seen.unobserve(x);
+    (x._show||[x]).forEach(y=>y.classList.add('in')); if(x.matches('.reach b')) count(x); }),{rootMargin:'0px 0px -9% 0px',threshold:.01});
+  $$('[data-see],.reach b').forEach(x=>{ if(x.classList.contains('ph')){ const p=x.parentElement; (p._show??=[]).push(x); seen.observe(p); } else seen.observe(x); });
+}
+window.motionReady=true;
+
+if(moving&&window.gsap&&window.ScrollTrigger){
+  root.classList.add('js'); gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ignoreMobileResize:true});
   if(window.Lenis){const l=new Lenis({anchors:true}); l.on('scroll',ScrollTrigger.update); gsap.ticker.add(t=>l.raf(t*1000)); gsap.ticker.lagSmoothing(0)}
-  /* his words light up as they are read */
-  const q=$('.read'); if(q){ q.setAttribute('aria-label',q.textContent); q.innerHTML=q.textContent.split(' ').map(w=>`<span class="w" aria-hidden="true">${w}</span>`).join(' ');
-  gsap.fromTo('.words .w',{opacity:.2},{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:q,start:'top 78%',end:'bottom 62%',scrub:true}}); }
-  if($('.split')) gsap.matchMedia().add('(min-width:861px)',()=>{gsap.timeline({scrollTrigger:{trigger:'.split',start:'top top',end:'bottom bottom',scrub:true}}).fromTo('.window',{width:'0em'},{width:'3em',ease:'none'}).to({}, {duration:.25})});
+  const scrub=(t,start,end)=>({trigger:t,start,end,scrub:true});
+  const wide=matchMedia('(min-width:861px)').matches;
+  /* split text into words or letters that light up with the scroll */
+  const cut=(el,by)=>{ const s=el.textContent; el.setAttribute('aria-label',s); el.innerHTML=s.split(' ').map(w=>`<span aria-hidden="true" style="display:inline-block">${by==='letters'?[...w].map(c=>`<span class="w">${c}</span>`).join(''):`<span class="w">${w}</span>`}</span>`).join(' '); return $$('.w',el); };
+
+  /* home: he sinks behind the page as the next section climbs over him */
+  if($('.hero')){ gsap.to('.stand',{y:()=>innerHeight*.16,ease:'none',scrollTrigger:scrub('.hero','top top','bottom top')}); if(wide) gsap.to('.say,.who',{y:-130,opacity:0,ease:'none',scrollTrigger:scrub('.hero','top top','70% top')}); }
+  const q=$('.read'); if(q) gsap.fromTo(cut(q),{opacity:.16},{opacity:1,stagger:.1,ease:'none',scrollTrigger:scrub(q,'top 80%','bottom 58%')});
+  /* what I do: on desktop the picture follows the scroll too, not only the mouse */
+  if(wide) rows.forEach((li,i)=>ScrollTrigger.create({trigger:li,start:'top 58%',end:'bottom 58%',onToggle:s=>{ if(s.isActive) pick(i); }}));
+  /* scars to strength: the picture opens between the words */
+  if($('.split')) wide
+    ? gsap.timeline({scrollTrigger:scrub('.split','top top','bottom bottom')}).fromTo('.window',{width:'0em'},{width:'3em',ease:'none'}).to({}, {duration:.25})
+    : gsap.fromTo('.window img',{clipPath:'inset(50% 50% 50% 50%)',scale:1.5},{clipPath:'inset(0% 0% 0% 0%)',scale:1,ease:'none',scrollTrigger:scrub('.window','top 92%','top 30%')});
+  /* his story lights up paragraph by paragraph, and the last line writes itself */
+  $$('.essay .text p:not(.mark):not(.first)').forEach(p=>gsap.fromTo(p,{opacity:.2},{opacity:1,ease:'none',scrollTrigger:scrub(p,'top 86%','top 56%')}));
+  const first=$('.essay .first'); if(first) gsap.fromTo(cut(first),{opacity:.16},{opacity:1,stagger:.1,ease:'none',scrollTrigger:scrub(first,'top 82%','bottom 55%')});
+  const mark=$('.mark'); if(mark) gsap.fromTo(cut(mark,'letters'),{opacity:0,x:-6},{opacity:1,x:0,stagger:.12,ease:'none',scrollTrigger:scrub(mark,'top 84%','top 44%')});
+  /* research interests come into focus one by one */
+  $$('.topics li').forEach(li=>gsap.fromTo(li,{opacity:.14,x:wide?46:20},{opacity:1,x:0,ease:'none',scrollTrigger:scrub(li,'top 90%','top 62%')}));
+  /* impact: the Geneva photo opens out to the full width */
+  if($('.far')) gsap.fromTo('.far img',{clipPath:`inset(12% ${wide?26:14}% 12% ${wide?26:14}% round 6px)`,scale:1.18},{clipPath:'inset(0% 0% 0% 0% round 0px)',scale:1,ease:'none',scrollTrigger:scrub('.far','top 88%','top 12%')});
+  /* big photos drift slightly slower than the page */
+  $$('.shelf article>img,.book>img').forEach(i=>gsap.fromTo(i,{y:-26},{y:26,ease:'none',scrollTrigger:scrub(i.parentElement,'top bottom','bottom top')}));
+  addEventListener('load',()=>ScrollTrigger.refresh());
 }
