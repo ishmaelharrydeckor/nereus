@@ -258,7 +258,7 @@ function coaching(base) {
 </section>
 
 <section class="coach wrap" id="coaching">
-  <div class="side"><h2>Coaching &amp; mentorship</h2><p>${esc(c.coachingIntro)}</p><a class="btn" href="${enquire(base, 'coaching')}">Request coaching</a></div>
+  <div class="side"><h2>Coaching &amp; mentorship</h2><p>${esc(c.coachingIntro)}</p>${c.callLink ? `<p>${esc(c.callText)}</p><a class="btn" href="${esc(c.callLink)}" target="_blank" rel="noopener">Book a free call</a><a class="link" href="${enquire(base, 'coaching')}">Or send an enquiry</a>` : `<a class="btn" href="${enquire(base, 'coaching')}">Request coaching</a>`}</div>
   <div class="folds">${services.map((s, i) => `<details${i ? '' : ' open'}><summary><span><b>${esc(s.title)}</b>${esc(s.line)}</span></summary><p>${esc(s.text)}</p></details>`).join('')}</div>
 </section>
 

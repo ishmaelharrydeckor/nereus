@@ -611,6 +611,8 @@ const PROFILE_GROUPS = [
     { k: 'coaching.intro', t: 'textarea', label: 'Introduction', rows: 3 },
     { k: 'coaching.image', t: 'image', label: 'Top photo' },
     { k: 'coaching.coachingIntro', t: 'textarea', label: 'Coaching introduction', rows: 2 },
+    { k: 'coaching.callLink', t: 'text', label: 'Free call link (Calendly)' },
+    { k: 'coaching.callText', t: 'textarea', label: 'Free call text', rows: 2 },
     { k: 'coaching.speakingIntro', t: 'textarea', label: 'Speaking introduction', rows: 3 },
     { k: 'coaching.speakingImage', t: 'image', label: 'Speaking photo' },
     { k: 'coaching.formats', t: 'text', label: 'Formats' },

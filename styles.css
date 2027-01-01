@@ -207,6 +207,7 @@ h1{font-size:clamp(2.7rem,7vw,6.6rem);letter-spacing:-.05em;line-height:.95}
 .coach{padding-block:clamp(90px,15vh,170px);display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(36px,8vw,140px)}
 .coach .side{position:sticky;top:50px;align-self:start}.coach h2{font-size:clamp(2.2rem,4vw,3.7rem)}
 .coach .side p{margin:22px 0 28px;color:var(--soft);max-width:34ch}
+.coach .side .btn+.link{display:table;margin-top:20px}
 .folds details{border-top:1px solid var(--sage-2)}.folds details:last-child{border-bottom:1px solid var(--sage-2)}
 .folds summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:28px 0;color:var(--soft)}
 .folds summary::-webkit-details-marker{display:none}
