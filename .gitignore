@@ -12,3 +12,6 @@ private/
 .cloudflare/
 # where enquiries are sent
 enquiry/inbox.txt
+# SEO working notes
+seo/
+SEO-AEO-PROGRESS.md
