@@ -1,12 +1,12 @@
 [
   {
     "name": "Nereus Support Network",
-    "logo": "",
+    "logo": "assets/logos/nereus-support-network.png",
     "url": ""
   },
   {
     "name": "Commonwealth Youth Council",
-    "logo": "",
+    "logo": "assets/logos/commonwealth-youth-council.png",
     "url": ""
   },
   {
@@ -16,7 +16,7 @@
   },
   {
     "name": "SentraMind",
-    "logo": "",
+    "logo": "assets/logos/sentramind.png",
     "url": ""
   },
   {
@@ -51,7 +51,7 @@
   },
   {
     "name": "Youth Parliament Ghana",
-    "logo": "",
+    "logo": "assets/logos/youth-parliament-ghana.png",
     "url": ""
   }
 ]

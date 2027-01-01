@@ -315,13 +315,14 @@ const COLLECTIONS = {
     name: 'initiatives', label: 'Impact', one: 'initiative',
     hint: 'The initiatives on the Impact page.',
     title: (i) => i.name, sub: (i) => i.role, thumb: (i) => i.image,
-    blank: () => ({"name": "", "role": "", "text": "", "image": "", "alt": ""}),
+    blank: () => ({"name": "", "role": "", "text": "", "image": "", "alt": "", "logo": ""}),
     fields: [
       { k: 'name', t: 'text', label: 'Name', req: 1 },
       { k: 'role', t: 'text', label: 'Your role' },
       { k: 'text', t: 'textarea', label: 'Description', rows: 5 },
       { k: 'image', t: 'image', label: 'Photo (optional)' },
       { k: 'alt', t: 'text', label: 'Describe the photo in a few words' },
+      { k: 'logo', t: 'image', label: 'Logo (optional)' },
     ],
   },
   awards: {

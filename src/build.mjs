@@ -64,11 +64,12 @@ const TYPES = [['speaking', 'Speaking & Training'], ['coaching', 'Coaching & Men
 
 // ---------- frame ----------
 const NAV = [['', 'Home'], ['about', 'About'], ['coaching-speaking', 'Coaching & Speaking'], ['research', 'Research'], ['impact', 'Impact'], ['resources', 'Resources'], ['contact', 'Contact']];
+const MARK = '<svg class="mark-n" viewBox="0 0 181 187" aria-hidden="true"><path fill="currentColor" d="M0 0H48.5L157 107V24H131.5V55L106 30.5V0H181V143.5H157.5L37 24.5H0ZM0 43.5H24.5L144.5 163H181V187H132L25 80.5V163.5H49.5V133L76 158V187H0Z"/></svg>';
 function nav(base, here) {
   const link = ([slug, label]) => `<a href="${base}${slug ? `${slug}/` : './'}"${slug === here ? ' aria-current="page"' : ''}>${esc(label)}</a>`;
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="nav">
-  <a class="me" href="${base || './'}">${esc(site.name)}</a>
+  <a class="me" href="${base || './'}">${MARK}${esc(site.name)}</a>
   <nav aria-label="Main">${NAV.slice(1).map(link).join('')}</nav>
   <a class="btn" href="${enquire(base, 'speaking')}">Book me</a>
   <details><summary>Menu</summary><nav aria-label="Menu">${NAV.map(link).join('')}<a class="btn gold" href="${enquire(base, 'speaking')}">Book me</a></nav></details>
@@ -83,7 +84,7 @@ function foot(base, { heading, text, label, type, big } = {}) {
   <div class="wrap">
     ${heading ? `<h2${big ? ' class="big"' : ''}>${esc(heading)}</h2>` : ''}${ask}
     <div class="end">
-      <p class="sig">${esc(site.name)}</p>
+      <p class="sig">${MARK}${esc(site.name)}</p>
       <nav aria-label="Footer">${NAV.map(([s, l]) => `<a href="${base}${s ? `${s}/` : './'}">${esc(l)}</a>`).join('')}<a href="${base}privacy/">Privacy notice</a></nav>
       <nav aria-label="Social">${socialLinks()}</nav>
     </div>
@@ -310,7 +311,7 @@ ${p.image ? `<figure class="far">${img(p.image, 'Nereus at the avenue of flags o
 <section class="inits">${initiatives.map((n) => `
   <article class="wrap${n.image ? ' pic' : ''}">
     <h2>${esc(n.name)}</h2>
-    <div><p class="role">${esc(n.role)}</p><p>${esc(n.text)}</p></div>
+    <div>${n.logo ? img(n.logo, `${n.name} logo`, base).replace('<img', '<img class="logo"') : ''}<p class="role">${esc(n.role)}</p><p>${esc(n.text)}</p></div>
     ${n.image ? `<figure>${img(n.image, n.alt, base)}</figure>` : ''}
   </article>`).join('')}
 </section>

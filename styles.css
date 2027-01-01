@@ -112,11 +112,13 @@ h2{font-size:clamp(2.3rem,5vw,4.6rem)}
 .book small{margin-top:26px;color:#b9c8c1;font-size:.92rem}
 
 /* ---------- people he works with ---------- */
+.me:has(.mark-n),.sig:has(.mark-n){display:inline-flex;align-items:center;gap:10px}
+.mark-n{width:auto;height:1.5em;flex:none}
 .with{border-block:1px solid var(--sage-2);padding-block:34px;overflow:hidden;display:flex}
 .with div{display:flex;align-items:center;flex-shrink:0;animation:run 44s linear infinite}
 .with:hover div{animation-play-state:paused}
 .with span{display:flex;align-items:center;height:64px;padding-inline:clamp(24px,3vw,46px);font-weight:600;color:var(--soft);white-space:nowrap}
-.with img{height:54px;width:auto;max-width:160px;object-fit:contain;filter:grayscale(1);opacity:.8}
+.with img{height:62px;width:auto;max-width:160px;object-fit:contain;filter:grayscale(1) brightness(.72);opacity:.85}
 @keyframes run{to{transform:translateX(-100%)}}
 
 /* ---------- close ---------- */
@@ -244,6 +246,7 @@ h1{font-size:clamp(2.7rem,7vw,6.6rem);letter-spacing:-.05em;line-height:.95}
 .inits h2{font-size:clamp(2rem,3.9vw,3.6rem)}
 .inits p{font-size:1.1rem;max-width:54ch}.inits .role{font-weight:600;margin-bottom:14px}
 .inits figure{grid-column:2}.inits .pic h2{grid-row:1}
+.inits .logo{width:auto;height:84px;aspect-ratio:auto;object-fit:contain;border-radius:0;margin-bottom:26px}
 .inits img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 8%;border-radius:4px}
 .others{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(36px,7vw,120px);padding-block:clamp(60px,10vh,120px)}
 .others h2{font-size:clamp(2rem,3.9vw,3.6rem)}.others p{font-size:1.1rem;margin-bottom:26px;max-width:54ch}
@@ -363,4 +366,5 @@ button.btn{border:0;cursor:pointer;font:600 1rem var(--coach)}button[disabled]{o
 .folds details::details-content,.more::details-content{height:0;overflow:clip;transition:height .55s var(--ease),content-visibility .55s allow-discrete}
 .folds details[open]::details-content,.more[open]::details-content{height:auto}}
 
+@media (max-width:400px){.nav .me{font-size:clamp(.8rem,4.25vw,1rem);gap:8px;white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.with{overflow-x:auto}}
