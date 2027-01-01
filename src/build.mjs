@@ -237,6 +237,7 @@ function about(base) {
     <ol class="ledger">${feat.map(row).join('')}</ol>
     ${more.length ? `<details class="more"><summary>View all awards &amp; achievements</summary><ol class="ledger">${more.map(row).join('')}</ol></details>` : ''}
   </div>
+  ${a.awardsImage ? `<figure class="proof${a.awardsImage2 ? '' : ' one'}">${img(a.awardsImage, 'Nereus, in a blue and white smock, receiving a framed certificate across a table', base)}${img(a.awardsImage2, 'Nereus smiling in a Kufuor Scholars Program graduate stole and medal', base)}${a.awardsCaption ? `<figcaption>${esc(a.awardsCaption)}</figcaption>` : ''}</figure>` : ''}
 </section>
 
 <section class="mission">

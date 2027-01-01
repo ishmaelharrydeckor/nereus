@@ -181,6 +181,9 @@ h1{font-size:clamp(2.7rem,7vw,6.6rem);letter-spacing:-.05em;line-height:.95}
 .essay .first{font-size:clamp(1.7rem,2.9vw,2.7rem);line-height:1.2;letter-spacing:-.02em;color:#fff;margin-bottom:1.2em}
 .essay .mark{font-size:clamp(2.2rem,4.8vw,4.4rem);line-height:1.02;letter-spacing:-.03em;color:var(--gold);margin-block:.9em!important}
 .awards{padding-block:clamp(90px,15vh,170px);display:grid;grid-template-columns:.72fr 1.28fr;gap:clamp(36px,8vw,140px)}
+.proof{grid-column:1/-1;display:grid;grid-template-columns:1.9fr 1fr;gap:12px}.proof.one{grid-template-columns:1fr}
+.proof img{width:100%;height:clamp(300px,39vw,600px);object-fit:cover;border-radius:4px}
+.proof figcaption{grid-column:1/-1;color:var(--soft);font-size:.92rem}
 .awards h2{font-size:clamp(2.2rem,4vw,3.6rem);margin-bottom:22px}.awards>div>p{color:var(--soft);max-width:38ch}
 .ledger li{display:grid;grid-template-columns:7.2rem 1fr;gap:2px 20px;padding:20px 0;border-top:1px solid var(--sage-2)}
 .ledger span{grid-row:span 2;color:var(--soft);font-variant-numeric:tabular-nums;padding-top:3px}
@@ -366,5 +369,6 @@ button.btn{border:0;cursor:pointer;font:600 1rem var(--coach)}button[disabled]{o
 .folds details::details-content,.more::details-content{height:0;overflow:clip;transition:height .55s var(--ease),content-visibility .55s allow-discrete}
 .folds details[open]::details-content,.more[open]::details-content{height:auto}}
 
+@media (max-width:700px){.proof{grid-template-columns:1fr;gap:8px}.proof img{height:auto;aspect-ratio:10/7}.proof img+img{aspect-ratio:1}}
 @media (max-width:400px){.nav .me{font-size:clamp(.8rem,4.25vw,1rem);gap:8px;white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.with{overflow-x:auto}}
