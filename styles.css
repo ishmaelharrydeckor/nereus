@@ -188,7 +188,7 @@ h1{font-size:clamp(2.7rem,7vw,6.6rem);letter-spacing:-.05em;line-height:.95}
 .vals ul{display:flex;flex-wrap:wrap;gap:0 .45em;font-size:clamp(2.2rem,6.2vw,5.8rem);font-weight:700;letter-spacing:-.05em;line-height:1.02}
 
 /* ---------- coaching and speaking ---------- */
-.wide-top{padding-top:84px;display:grid;grid-template-columns:1fr 1fr;min-height:min(86svh,860px);background:var(--sage)}
+.wide-top{padding-top:84px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);height:clamp(600px,96svh,920px);background:var(--sage)}
 .wide-top>img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;order:2;min-height:0}
 .wide-top>div{padding:40px var(--pad) 56px;display:flex;flex-direction:column;justify-content:flex-end;gap:28px}
 .wide-top h1{font-size:clamp(2.7rem,5.9vw,5.8rem)}.wide-top p{font-size:1.15rem;max-width:44ch}
@@ -312,7 +312,7 @@ button.btn{border:0;cursor:pointer;font:600 1rem var(--coach)}button[disabled]{o
   .link{padding-block:10px}
   .about-top figure,.about-top .intro,.inits figure{grid-row:auto;grid-column:1}
   .essay aside,.coach .side{position:static}
-  .wide-top{min-height:0}.wide-top>div{padding-top:34px;padding-bottom:36px}.wide-top>img{aspect-ratio:4/5;height:auto}
+  .wide-top{height:auto;grid-template-rows:none}.wide-top>div{padding-top:34px;padding-bottom:36px}.wide-top>img{aspect-ratio:4/5;height:auto}
   .ledger li{grid-template-columns:1fr}.ledger span{grid-row:auto}
   .folds p{padding-right:0}
   .orcid .btn{margin-left:0}
