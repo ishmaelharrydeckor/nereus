@@ -9,498 +9,398 @@ import { renderMarkdown } from './markdown.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 
-const readJson = (name, fallback) => {
-  const file = path.join(root, 'content', name);
+const read = (name, fallback = []) => {
+  const file = path.join(root, 'content', `${name}.json`);
   if (!fs.existsSync(file)) return fallback;
-  try {
-    return JSON.parse(fs.readFileSync(file, 'utf8'));
-  } catch (err) {
-    throw new Error(`content/${name} is not valid JSON: ${err.message}`);
-  }
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (err) { throw new Error(`content/${name}.json is not valid JSON: ${err.message}`); }
 };
-
-const site = readJson('site.json', {});
-const journey = readJson('journey.json', []);
-const offers = readJson('offers.json', []);
-const talks = readJson('talks.json', []);
-const gallery = readJson('gallery.json', []).filter((g) => g && g.image);
-const paths = readJson('paths.json', []);
-const moments = readJson('moments.json', []).filter((m) => m && m.image);
-const logos = readJson('logos.json', []).filter((l) => l && (l.name || l.logo));
-const testimonials = readJson('testimonials.json', []);
-const allPosts = readJson('posts.json', []);
+const site = read('site', {});
+const [work, services, topics, interests, initiatives, awards, books, videos, logos, moments, testimonials] =
+  ['work', 'services', 'topics', 'interests', 'initiatives', 'awards', 'books', 'videos', 'logos', 'moments', 'testimonials'].map((n) => read(n));
+const posts = read('posts').filter((p) => p?.title && !p.draft).sort((a, b) => String(b.date).localeCompare(String(a.date)));
 
 // ---------- helpers ----------
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-// *words* in the admin becomes an accent (italic serif) on the page
-const rich = (s) => esc(s).replace(/\*([^*]+)\*/g, '<em>$1</em>');
-const plain = (s) => String(s ?? '').replace(/\*/g, '');
 const lines = (s) => String(s ?? '').split('\n').map((l) => l.trim()).filter(Boolean);
+const paras = (s) => lines(s).map((p) => `<p>${esc(p)}</p>`).join('\n');
+const isUrl = (u) => /^(https?:|mailto:)/.test(u || '');
+const to = (p, base) => (!p ? '' : isUrl(p) || p.startsWith('#') ? p : base + p.replace(/^\//, ''));
+const ext = (u) => (/^https?:/.test(u || '') ? ' target="_blank" rel="noopener"' : '');
+const exists = (p) => p && !isUrl(p) && fs.existsSync(path.join(root, p));
+const img = (src, alt, base, attr = '') => (src ? `<img src="${esc(to(src, base))}" alt="${esc(alt)}" loading="lazy"${attr}>` : '');
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const fmtDate = (d = '') => {
-  const m = String(d).match(/^(\d{4})-(\d{2})(?:-(\d{2}))?$/);
-  if (!m) return esc(d);
-  const mon = MONTHS[+m[2] - 1] || '';
-  return m[3] ? `${mon} ${+m[3]}, ${m[1]}` : `${mon} ${m[1]}`;
-};
-const asset = (p, base) => (!p ? '' : /^(https?:|data:|#|mailto:)/.test(p) ? p : base + p.replace(/^\//, ''));
-const ext = (url) => (/^https?:/.test(url || '') ? ' target="_blank" rel="noopener"' : '');
-const hash = (files) => {
-  const h = crypto.createHash('md5');
-  files.forEach((f) => h.update(fs.readFileSync(path.join(root, f))));
-  return h.digest('hex').slice(0, 8);
-};
-const ver = hash(['styles.css', 'script.js']);
-const arrow = '<b aria-hidden="true">↗</b>';
-const btn = (href, label, cls = 'btn-dark') => (label ? `<a class="btn ${cls}" href="${esc(href || '#contact')}"${ext(href)}>${esc(label)} ${arrow}</a>` : '');
+const fmtDate = (d = '') => { const m = String(d).match(/^(\d{4})-(\d{2})(?:-(\d{2}))?$/); return m ? `${m[3] ? `${+m[3]} ` : ''}${MONTHS[m[2] - 1]} ${m[1]}` : esc(d); };
+const ver = crypto.createHash('md5').update(['styles.css', 'script.js'].map((f) => fs.readFileSync(path.join(root, f))).join('')).digest('hex').slice(0, 8);
+const enquire = (base, type) => `${base}contact/${type ? `?type=${type}` : ''}`;
+const youtube = (site.socials || []).find((s) => s.type === 'youtube')?.url;
+const SOCIAL = { linkedin: 'LinkedIn', instagram: 'Instagram', youtube: 'YouTube', tiktok: 'TikTok', x: 'X', facebook: 'Facebook' };
+const socialLinks = () => (site.socials || []).filter((s) => SOCIAL[s.type] && s.url).map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${SOCIAL[s.type]}</a>`).join('');
+const TYPES = [['speaking', 'Speaking & Training'], ['coaching', 'Coaching & Mentorship'], ['research', 'Research Collaboration'], ['partnership', 'Partnership'], ['media', 'Media'], ['other', 'Other']];
 
-const SOCIAL = { linkedin: 'LinkedIn', facebook: 'Facebook', x: 'X', instagram: 'Instagram', youtube: 'YouTube' };
-const socials = (site.socials || []).filter((s) => SOCIAL[s.type] && s.url);
-
-const posts = allPosts
-  .filter((p) => p && p.title && !p.draft)
-  .sort((a, b) => String(b.date).localeCompare(String(a.date)));
-const postHref = (p, base) => (p.kind === 'link' ? p.url || '#' : `${base}blog/${p.slug}/`);
-
-// ---------- shared chrome ----------
-function header(base) {
-  const links = [
-    ['coaching', 'Coaching'], ['journey', 'Story'], ['speaking', 'Speaking'], ['book', 'The book'],
-    ...(posts.length ? [['blog', 'Blog']] : []), ['contact', 'Contact'],
-  ];
-  return `<header class="nav">
-  <a class="mark" href="${base || '#top'}" aria-label="${esc(site.name)}, home">${esc(site.shortName || site.name)}</a>
-  <p class="roles">${lines(site.roles).map(esc).join('<br>')}</p>
-  <div class="nav-actions">
-    <a class="btn btn-lime nav-cta" href="${base}#contact">${esc(site.ctaLabel || 'Get in touch')}</a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="menu"><i></i><span>Menu</span></button>
-  </div>
-</header>
-
-<nav class="menu" id="menu" inert>
-${links.map(([id, label]) => `  <a href="${base}#${id}">${label}</a>`).join('\n')}
-</nav>`;
+// ---------- frame ----------
+const NAV = [['', 'Home'], ['about', 'About'], ['coaching-speaking', 'Coaching & Speaking'], ['research', 'Research'], ['impact', 'Impact'], ['resources', 'Resources'], ['contact', 'Contact']];
+function nav(base, here) {
+  const link = ([slug, label]) => `<a href="${base}${slug ? `${slug}/` : './'}"${slug === here ? ' aria-current="page"' : ''}>${esc(label)}</a>`;
+  return `<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="me" href="${base || './'}">${esc(site.name)}</a>
+  <nav aria-label="Main">${NAV.slice(1).map(link).join('')}</nav>
+  <a class="btn" href="${enquire(base, 'speaking')}">Book me</a>
+  <details><summary>Menu</summary><nav aria-label="Menu">${NAV.map(link).join('')}<a class="btn gold" href="${enquire(base, 'speaking')}">Book me</a></nav></details>
+</header>`;
 }
-
-function shell({ title, description, base, body, ogImage, noindex, motion = true }) {
-  const og = ogImage ? `\n<meta property="og:image" content="${esc(ogImage)}">` : '';
-  const scripts = motion
-    ? `<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-`
-    : '';
+// closing band: each page ends on its own invitation
+function foot(base, { heading, text, label, type, big } = {}) {
+  const ask = big
+    ? `<div class="ask"><ul>${TYPES.slice(0, 5).map(([t, l]) => `<li><a href="${enquire(base, t)}">${esc(l)}</a></li>`).join('')}</ul><p>${esc(text)}</p></div>`
+    : heading ? `<div class="invite"><p>${esc(text)}</p><a class="btn gold" href="${enquire(base, type)}">${esc(label)}</a></div>` : '';
+  return `<footer class="close${heading ? '' : ' plain'}">
+  <div class="wrap">
+    ${heading ? `<h2${big ? ' class="big"' : ''}>${esc(heading)}</h2>` : ''}${ask}
+    <div class="end">
+      <p class="sig">${esc(site.name)}</p>
+      <nav aria-label="Footer">${NAV.map(([s, l]) => `<a href="${base}${s ? `${s}/` : './'}">${esc(l)}</a>`).join('')}<a href="${base}privacy/">Privacy notice</a></nav>
+      <nav aria-label="Social">${socialLinks()}</nav>
+    </div>
+    <p class="care">${esc(site.care)} © ${new Date().getFullYear()} ${esc(site.name)}. All rights reserved.</p>
+  </div>
+</footer>`;
+}
+function page({ slug, title, description, main, footer, hero = false, noindex = false, depth = 1 }) {
+  const base = slug ? '../'.repeat(depth) : '';
+  const share = site.seo?.image && site.url ? `\n<meta property="og:image" content="${esc(site.url.replace(/\/?$/, '/') + site.seo.image)}">\n<meta name="twitter:card" content="summary_large_image">` : '';
   return `<!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(description)}">${og}
-${noindex || site.draft ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:type" content="website">${share}
+<meta name="theme-color" content="#132f2a">
+${noindex || site.draft ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${base}styles.css?v=${ver}">
 </head>
-<body>
-${body}
-${scripts}<script src="${base}script.js?v=${ver}"></script>
+<body class="${slug ? `p-${slug.split('/')[0]}` : 'p-home'}">
+${nav(base, slug.split('/')[0])}
+<main id="main">
+${main(base)}
+</main>
+${footer(base)}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+<script src="${base}script.js?v=${ver}" defer></script>
 </body>
 </html>
 `;
 }
 
-// ---------- home sections ----------
-// a cutout portrait can have a matching *-mask.png (gaps filled) so the white name stays solid over him
-function heroMask(base) {
-  const p = String(site.portrait || '');
-  if (!/\.png$/i.test(p)) return '';
-  const m = p.replace(/\.png$/i, '-mask.png');
-  return fs.existsSync(path.join(root, m)) ? ` data-mask="${esc(asset(m, base))}"` : '';
-}
+// ---------- shared pieces ----------
+const bento = (base) => {
+  const sizes = ['big', 'wide', 'tall'];
+  return `<div class="bento">${moments.filter((m) => m?.image).map((m) => `<figure${sizes.includes(m.size) ? ` class="${m.size}"` : ''}>${img(m.image, m.alt || m.caption, base)}${m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : ''}</figure>`).join('')}</div>`;
+};
+const marquee = (base) => {
+  const row = logos.filter((l) => l?.name).map((l) => `<span>${l.logo ? `<img src="${esc(to(l.logo, base))}" alt="${esc(l.name)}">` : esc(l.name)}</span>`).join('');
+  return row ? `<section class="with" aria-label="Organisations I have worked with"><div>${row}</div><div aria-hidden="true">${row}</div></section>` : '';
+};
+const voices = (base) => {
+  const t = testimonials.filter((x) => x?.quote && x.name).slice(0, 3);
+  return t.length ? `<section class="voices wrap">${t.map((x) => `<figure><blockquote>“${esc(x.quote)}”</blockquote><figcaption>${img(x.photo, '', base)}<span><b>${esc(x.name)}</b>${esc(x.role)}</span></figcaption></figure>`).join('')}</section>` : '';
+};
 
-function hero(base) {
-  const side = lines(site.credentials).slice(0, 3);
+// ---------- home ----------
+function home(base) {
+  const mask = String(site.portrait || '').replace(/\.(png|webp)$/i, '-mask.$1');
+  const [lead, ...rest] = site.stats || [];
   return `<section class="hero">
-  <div class="hero-stage">
-    <img class="hero-img" src="${esc(asset(site.portrait, base))}"${heroMask(base)} alt="Portrait of ${esc(site.name)}" fetchpriority="high">
-    <h1 class="giant" data-fit><span>${esc(site.giantName || site.name)}</span></h1>
-    <div class="hero-mask" aria-hidden="true"><span>${esc(site.giantName || site.name)}</span></div>
+  <div class="stand">
+    <img class="him" src="${esc(to(site.portrait, base))}"${exists(mask) ? ` data-mask="${esc(to(mask, base))}"` : ''} alt="Portrait of ${esc(site.name)}" fetchpriority="high">
+    <p class="name" aria-hidden="true"><span>${esc(site.giantName)}</span></p>
+    <div class="over" aria-hidden="true"><span>${esc(site.giantName)}</span></div>
+    <div class="braille" aria-hidden="true"></div>
   </div>
-  <div class="hero-copy">
-    <p class="tag">[${esc(site.heroTag)}]</p>
-    <p class="hero-line">${rich(site.heroLine)}</p>
-    ${btn(site.ctaUrl, site.ctaLabel)}
-  </div>
-  ${side.length ? `<div class="hero-side">
-    ${site.location ? `<p class="tag">[based in ${esc(site.location)}]</p>` : ''}
-    <ul>${side.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
-  </div>` : ''}
-</section>`;
-}
-
-function credentials() {
-  const items = lines(site.credentials);
-  if (!items.length) return '';
-  return `<ul class="creds wrap" aria-label="Credentials">
-${items.map((c) => `  <li>${esc(c)}</li>`).join('\n')}
-</ul>`;
-}
-
-function problem(base) {
-  const ls = lines(site.problemLines);
-  if (!ls.length) return '';
-  const img = site.problemImage
-    ? `<figure class="offset curtain"><img src="${esc(asset(site.problemImage, base))}" alt="${esc(site.name)}" width="926" height="1280" loading="lazy"></figure>`
-    : '';
-  return `<section class="problem wrap">
-  <div>
-    <p class="tag">[${esc(site.problemTag)}]</p>
-${ls.map((l) => `    <p class="scrub">${esc(l)}</p>`).join('\n')}
-    ${site.problemLinkLabel ? `<a class="line-link" href="${esc(site.problemLinkUrl || '#coaching')}">${esc(site.problemLinkLabel)}</a>` : ''}
-  </div>
-  ${img}
-</section>`;
-}
-
-function journeySection(base) {
-  if (!journey.length) return '';
-  return `<section class="layers wrap" id="journey">
-  <div class="layers-head">
-    <p class="tag">[${esc(site.journeyTag)}]</p>
-    <h2 class="rise">${rich(site.journeyHeading)}</h2>
-  </div>
-  <ol class="track">
-${journey.map((j) => `    <li><small>${esc(j.year)}</small><strong>${esc(j.title)}</strong><span>${esc(j.text)}</span>${j.image ? `<img class="track-img" src="${esc(asset(j.image, base))}" alt="${esc(j.imageAlt || '')}" loading="lazy">` : ''}</li>`).join('\n')}
-  </ol>
-</section>`;
-}
-
-function split(base) {
-  if (!site.splitLeft && !site.splitRight) return '';
-  return `<section class="split">
-  <div class="split-stick">
-    <p class="split-over">${esc(site.splitOver)}</p>
-    <h2 class="split-name">
-      <span class="w-left">${esc(site.splitLeft)}</span>
-      <span class="window">${site.splitImage ? `<img src="${esc(asset(site.splitImage, base))}" alt="" loading="lazy">` : ''}</span>
-      <span class="w-right">${esc(site.splitRight)}</span>
-    </h2>
-  </div>
-</section>`;
-}
-
-function stats() {
-  const s = (site.stats || []).filter((x) => x.value);
-  if (!s.length) return '';
-  return `<section class="stats wrap">
-${s.map((x) => `  <div><b data-count="${esc(String(x.value).replace(/\D/g, ''))}">${esc(Number(String(x.value).replace(/\D/g, '')).toLocaleString('en-GB'))}</b><i>${esc(x.suffix)}</i><span>${esc(x.label)}</span></div>`).join('\n')}
-</section>`;
-}
-
-function speaking(base) {
-  const shots = gallery.slice(0, 4).map((g, i) =>
-    `    <img class="shot s${i + 1}" src="${esc(asset(g.image, base))}" alt="${esc(g.alt || '')}" loading="lazy">`).join('\n');
-  const list = talks.length
-    ? `<div class="talks wrap">
-  <p class="tag">[selected talks]</p>
-  <ul>
-${talks.map((t) => {
-    const inner = `<time>${fmtDate(t.date)}</time><strong>${esc(t.title)}</strong><span>${esc(t.where)}</span>`;
-    return t.link ? `    <li><a href="${esc(t.link)}"${ext(t.link)}>${inner}${arrow}</a></li>` : `    <li><div>${inner}</div></li>`;
-  }).join('\n')}
-  </ul>
-</div>`
-    : '';
-  return `<section class="rooms${shots ? '' : ' rooms--bare'}" id="speaking">
-  <div class="rooms-stick">
-    <div class="rooms-copy">
-      <p class="tag">[${esc(site.speakingTag)}]</p>
-      <h2>${rich(site.speakingHeading)}</h2>
-      <p class="rooms-actions">${btn('#contact', site.speakingCtaLabel)}</p>
-    </div>
-${shots}
+  <div class="say"><h1>${lines(site.headline).map((l) => `<span>${esc(l)}</span>`).join(' ')}</h1></div>
+  <div class="who">
+    <p>${esc(site.intro)}</p>
+    <a class="btn" href="${enquire(base, 'speaking')}">${esc(site.heroButton)}</a>
+    <a class="link" href="#work">${esc(site.heroLink)}</a>
   </div>
 </section>
-${list}`;
-}
 
-function momentsSection(base) {
-  if (!moments.length) return '';
-  const sizes = ['big', 'wide', 'tall'];
-  return `<section class="moments wrap" id="moments">
-  <p class="tag">[${esc(site.momentsTag || 'moments')}]</p>
-  <h2 class="rise">${rich(site.momentsHeading || 'Moments from the journey.')}</h2>
-  <div class="bento">
-${moments.map((m) => `    <figure class="bento-item${sizes.includes(m.size) ? ` is-${m.size}` : ''}"><img src="${esc(asset(m.image, base))}" alt="${esc(m.alt || m.caption || '')}" loading="lazy">${m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : ''}</figure>`).join('\n')}
-  </div>
-</section>`;
-}
-
-function manifesto() {
-  if (!site.manifesto) return '';
-  return `<section class="pull wrap">
-  <p class="scrub">${esc(site.manifesto)}</p>
-</section>`;
-}
-
-function coaching() {
-  if (!offers.length) return '';
-  return `<section class="csot" id="coaching">
-  <div class="wrap csot-grid">
-    <div class="csot-side">
-      <p class="tag">[${esc(site.coachingTag)}]</p>
-      <h2 class="rise">${rich(site.coachingHeading)}</h2>
-      <p class="muted">${esc(site.coachingText)}</p>
-      ${btn('#contact', site.coachingCtaLabel, 'btn-lime')}
-    </div>
-    <ol class="phases">
-${offers.map((o, i) => `      <li><span>(${String(i + 1).padStart(2, '0')})</span><h3>${esc(o.title)}</h3><p>${esc(o.text)}</p></li>`).join('\n')}
-    </ol>
-  </div>
-</section>`;
-}
-
-function voices(base) {
-  const t = testimonials.filter((x) => x && x.quote && x.name).slice(0, 3);
-  if (!t.length) return '';
-  return `<section class="voices">
-  <div class="voices-stick">
-    <h2 class="voices-word" data-fit><span>Voices</span></h2>
-    <div class="deck">
-${t.map((x, i) => `      <article class="card c${i + 1}">
-        <blockquote>“${esc(x.quote)}”</blockquote>
-        <footer>${x.photo ? `<img src="${esc(asset(x.photo, base))}" alt="" loading="lazy">` : `<span class="initial">${esc(x.name.charAt(0))}</span>`}<span>${esc(x.name)}<small>${esc(x.role)}</small></span></footer>
-      </article>`).join('\n')}
-    </div>
-  </div>
-</section>`;
-}
-
-function trusted(base) {
-  if (!logos.length) return '';
-  const item = (l) => {
-    const mark = l.logo
-      ? `<img src="${esc(asset(l.logo, base))}" alt="${esc(l.name)}" loading="lazy">`
-      : `<span class="wordmark">${esc(l.name)}</span>`;
-    return l.url ? `<a href="${esc(l.url)}" target="_blank" rel="noopener">${mark}</a>` : `<span>${mark}</span>`;
-  };
-  const row = logos.map(item).join('');
-  return `<section class="trusted" aria-label="${esc(site.logosTag || 'Trusted by')}">
-  <p class="trusted-tag wrap">${esc(site.logosTag || 'Trusted by')}</p>
-  <div class="logo-marquee">
-    <div class="logo-track">${row}</div>
-    <div class="logo-track" aria-hidden="true">${row}</div>
-  </div>
-</section>`;
-}
-
-function book(base) {
-  if (!site.bookTitle) return '';
-  const cover = site.bookCover
-    ? `<img src="${esc(asset(site.bookCover, base))}" alt="${esc(plain(site.bookTitle))}, book cover" loading="lazy">`
-    : `<div class="cover-ph" role="img" aria-label="${esc(plain(site.bookTitle))}"><span>${rich(site.bookTitle)}</span><small>${esc(site.name)}</small></div>`;
-  return `<section class="book wrap" id="book">
-  <figure class="curtain book-cover">${cover}</figure>
-  <div>
-    <p class="tag">[${esc(site.bookTag)}]</p>
-    <h2 class="rise">${rich(site.bookTitle)}</h2>
-    <p class="muted book-sub">${esc(site.bookSubtitle)}</p>
-    ${btn(site.bookCtaUrl, site.bookCtaLabel)}
-  </div>
-</section>`;
-}
-
-function blog(base) {
-  if (!posts.length) return '';
-  return `<section class="blog wrap" id="blog">
-  <p class="tag">[blog]</p>
-  <h2 class="rise">${esc(site.blogIntro || 'Notes')}</h2>
-  <ul class="posts">
-${posts.slice(0, 4).map((p) => postItem(p, base)).join('\n')}
-  </ul>
-  ${posts.length > 4 ? `<a class="line-link" href="${base}blog/">All posts</a>` : ''}
-</section>`;
-}
-
-function postItem(p, base) {
-  const img = p.cover ? `<img src="${esc(asset(p.cover, base))}" alt="" loading="lazy">` : '<span class="posts__noimg"></span>';
-  return `    <li><a href="${esc(postHref(p, base))}"${p.kind === 'link' ? ' target="_blank" rel="noopener"' : ''}>${img}<span><time>${fmtDate(p.date)}</time><b>${esc(p.title)}</b></span>${arrow}</a></li>`;
-}
-
-function start() {
-  if (!paths.length) return '';
-  return `<section class="start wrap">
-  <p class="tag">[${esc(site.startTag)}]</p>
-  <h2 class="rise">${rich(site.startHeading)}</h2>
-${paths.map((p) => `  <a class="path" href="${esc(p.url || '#contact')}"${ext(p.url)}>
-    <small>${esc(p.label)}</small><strong>${esc(p.title)}</strong>
-    <span>${esc(p.text)}</span>${arrow}
-  </a>`).join('\n')}
-</section>`;
-}
-
-function close() {
-  if (!site.closeLine) return '';
-  return `<section class="close">
+<section class="words" id="story">
   <div class="wrap">
-    <p class="scrub">${esc(site.closeLine)}</p>
-    ${btn(site.closeCtaUrl, site.closeCtaLabel, 'btn-lime')}
+    <blockquote class="read">“${esc(site.quote)}”</blockquote>
+    <div class="after">
+      <figure>${img(site.quoteImage, site.quoteSource, base)}<figcaption>${esc(site.quoteSource)}</figcaption></figure>
+      <div>
+        <ol class="years">${(site.years || []).map((y) => `<li><b>${esc(y.year)}</b><span>${esc(y.text)}</span></li>`).join('')}</ol>
+        <a class="link" href="${base}about/#story">Read my full story</a>
+      </div>
+    </div>
+    ${site.braille ? `<p class="dots">${esc(site.braille)}</p>` : ''}
+  </div>
+</section>
+
+<section class="work wrap" id="work">
+  <h2>What I do</h2>
+  <ul class="rows">${work.map((w, i) => `<li${i ? '' : ' class="on"'}><a href="${esc(to(w.link, base))}">${img(w.image, '', base)}<h3>${esc(w.title)}</h3><p>${esc(w.text)}</p></a></li>`).join('')}</ul>
+  <div class="stage" aria-hidden="true">${work.map((w, i) => img(w.image, '', base, i ? '' : ' class="on"')).join('')}</div>
+</section>
+
+${lead ? `<section class="reach">
+  <div class="wrap">
+    <div class="lead"><b>${esc(lead.value)}</b><p>${esc(lead.label)}</p></div>
+    <ul>${rest.map((s) => `<li><b>${esc(s.value)}</b><span>${esc(s.label)}</span></li>`).join('')}</ul>
+  </div>
+</section>` : ''}
+
+<section class="split"><div class="pin"><h2><span>${esc(site.splitLeft)}</span><span class="window">${img(site.splitImage, '', base)}</span><span>${esc(site.splitRight)}</span></h2></div></section>
+${books[0] ? `<section class="book">
+  ${img(books[0].image, `${books[0].title}, book cover`, base)}
+  <div><p>${esc(books[0].text)}</p><a class="btn gold" href="${base}resources/">See my books</a></div>
+</section>` : ''}
+
+<section class="scholar wrap">
+  <h2>${esc(site.research.heading)}</h2>
+  <div><p>${esc(site.research.short)}</p><a class="link" href="${base}research/">See my research</a></div>
+</section>
+
+${marquee(base)}
+${voices(base)}
+
+<section class="moments wrap" id="moments">
+  <h2>${esc(site.momentsHeading)}</h2>
+  ${bento(base)}
+</section>`;
+}
+
+// ---------- about ----------
+function about(base) {
+  const a = site.about;
+  const feat = awards.filter((x) => x.featured), more = awards.filter((x) => !x.featured);
+  const row = (x) => `<li><span>${esc(x.year)}</span><b>${esc(x.title)}</b><i>${esc(x.org)}</i></li>`;
+  const story = lines(a.story);
+  const end = story.findIndex((p) => /still being written/i.test(p));
+  return `<section class="top about-top wrap">
+  <h1>${esc(a.heading)}</h1>
+  <div class="intro">${paras(a.intro)}${exists(site.cv) ? `<a class="btn" href="${esc(to(site.cv, base))}" target="_blank" rel="noopener">Download CV</a>` : ''}</div>
+  <figure>${img(a.image, 'Nereus receiving his award at the KNUST graduation ceremony', base)}</figure>
+</section>
+
+<section class="essay" id="story">
+  <div class="wrap">
+    <aside><h2>My story</h2><figure>${img(site.quoteImage, site.quoteSource, base)}<figcaption>${esc(site.quoteSource)}</figcaption></figure></aside>
+    <div class="text">
+      <p class="first">“${esc(site.quote)}”</p>
+      ${story.map((p, i) => `<p${i === end ? ' class="mark"' : ''}>${esc(p)}</p>`).join('\n      ')}
+    </div>
+  </div>
+</section>
+
+<section class="awards wrap">
+  <div><h2>Awards &amp; achievements</h2><p>${esc(a.awardsIntro)}</p></div>
+  <div>
+    <ol class="ledger">${feat.map(row).join('')}</ol>
+    ${more.length ? `<details class="more"><summary>View all awards &amp; achievements</summary><ol class="ledger">${more.map(row).join('')}</ol></details>` : ''}
+  </div>
+</section>
+
+<section class="mission">
+  <div class="wrap">
+    <div><h2>Mission</h2><p class="large">${esc(a.mission)}</p></div>
+    <div><h2>Vision</h2><p class="large">${esc(a.vision)}</p></div>
+    <div class="vals"><h2>Values</h2><ul>${lines(a.values).map((v) => `<li>${esc(v)}</li>`).join('')}</ul></div>
   </div>
 </section>`;
 }
 
-function contactFooter(base, full = true) {
-  const first = socials[0];
-  const socialLinks = socials.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${SOCIAL[s.type]}</a>`).join('');
-  const contact = full
-    ? `<div class="wrap contact" id="contact">
+// ---------- coaching & speaking ----------
+function coaching(base) {
+  const c = site.coaching;
+  return `<section class="top wide-top">
+  ${img(c.image, 'Nereus on the TEDxKNUST stage', base)}
+  <div><h1>${esc(c.heading)}</h1><p>${esc(c.intro)}</p></div>
+</section>
+
+<section class="coach wrap" id="coaching">
+  <div class="side"><h2>Coaching &amp; mentorship</h2><p>${esc(c.coachingIntro)}</p><a class="btn" href="${enquire(base, 'coaching')}">Request coaching</a></div>
+  <div class="folds">${services.map((s, i) => `<details${i ? '' : ' open'}><summary><span><b>${esc(s.title)}</b>${esc(s.line)}</span></summary><p>${esc(s.text)}</p></details>`).join('')}</div>
+</section>
+
+<section class="speak" id="speaking">
+  <div class="wrap">
+    <div class="head"><h2>Speaking &amp; training</h2><p>${esc(c.speakingIntro)}</p></div>
+    <figure>${img(c.speakingImage, 'Nereus speaking to students', base)}</figure>
     <div>
-      <p class="tag">[contact]</p>
-      <h2>${rich(site.contactHeading)}</h2>
-      <p class="muted">${esc(site.contactText)}</p>
-      ${site.email ? `<a class="line-link" href="mailto:${esc(site.email)}">${esc(site.email)}</a>` : ''}
+      <ul>${topics.map((t) => `<li><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p></li>`).join('')}</ul>
+      <p class="formats">${esc(c.formats)}</p>
+      <a class="btn gold" href="${enquire(base, 'speaking')}">Book me to speak</a>
     </div>
-    <form class="form" id="contact-form" data-email="${esc(site.email || '')}"${first ? ` data-fallback="${esc(first.url)}"` : ''}>
-      <label><span>Name</span><input name="name" type="text" autocomplete="name" required></label>
-      <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
-      <label><span>What can Nereus help with?</span><textarea name="message" rows="4" required></textarea></label>
-      <button class="btn btn-dark" type="submit">Send message ${arrow}</button>
-      <p class="form__status" role="status"></p>
-    </form>
-  </div>`
-    : '';
-  return `<footer class="foot">
-  ${contact}
-  <div class="wrap foot-links">
-    ${socialLinks}
-    <a href="${base}admin/" rel="nofollow">Admin</a>
   </div>
-  <p class="wrap muted foot-copy">© ${new Date().getFullYear()} ${esc(site.name)}</p>
-  <p class="giant foot-name" data-fit aria-hidden="true"><span>${esc(site.giantName || site.name)}</span></p>
-</footer>`;
-}
+</section>
 
-// ---------- pages ----------
-function homePage() {
-  const base = '';
-  const body = `${header(base)}
-
-<main id="top">
-${[hero(base), trusted(base), problem(base), journeySection(base), split(base), stats(), speaking(base), momentsSection(base), manifesto(),
-    coaching(), voices(base), book(base), start(), blog(base), close()].filter(Boolean).join('\n\n')}
-</main>
-
-${contactFooter(base)}`;
-  return shell({
-    title: site.seo?.title || site.name,
-    description: site.seo?.description || plain(site.heroLine),
-    base,
-    body,
-    ogImage: site.seo?.image ? asset(site.seo.image, base) : '',
-  });
-}
-
-function postPage(p) {
-  const base = '../../';
-  const html = renderMarkdown(p.body, { base });
-  const body = `${header(base)}
-
-<main id="top" class="post-page">
-  <article class="wrap post">
-    <a class="line-link" href="${base}blog/">← All posts</a>
-    <time class="post__date">${fmtDate(p.date)}</time>
-    <h1 class="post__title">${esc(p.title)}</h1>
-    ${p.summary ? `<p class="post__summary">${esc(p.summary)}</p>` : ''}
-    ${p.cover ? `<img class="post__cover" src="${esc(asset(p.cover, base))}" alt="">` : ''}
-    <div class="prose">
-${html}
-    </div>
-  </article>
-</main>
-
-${contactFooter(base, false)}`;
-  return shell({ title: `${p.title} | ${site.name}`, description: p.summary || site.seo?.description || '', base, body, ogImage: p.cover ? asset(p.cover, base) : '', motion: false });
-}
-
-function blogIndexPage() {
-  const base = '../';
-  const body = `${header(base)}
-
-<main id="top" class="post-page">
-  <div class="wrap post">
-    <a class="line-link" href="${base}">← Home</a>
-    <h1 class="post__title">Blog</h1>
-    <ul class="posts">
-${posts.map((p) => postItem(p, base)).join('\n')}
-    </ul>
+<section class="bio wrap" id="profile">
+  <h2>Speaker profile</h2>
+  <div>
+    ${paras(c.bio)}
+    ${exists(site.speakerProfile) ? `<a class="btn" href="${esc(to(site.speakerProfile, base))}" target="_blank" rel="noopener">Download speaker profile (PDF)</a>` : ''}
   </div>
-</main>
-
-${contactFooter(base, false)}`;
-  return shell({ title: `Blog | ${site.name}`, description: site.blogIntro || '', base, body, motion: false });
+</section>`;
 }
 
-function questionsPage() {
-  const file = path.join(root, 'docs', 'copy-questionnaire.md');
-  if (!fs.existsSync(file)) return '';
-  const base = '../';
-  const body = `${header(base)}
+// ---------- research ----------
+function research(base) {
+  const r = site.research;
+  return `<section class="top scholar-top">
+  <div class="wrap"><h1>${esc(r.heading)}</h1><div class="cols"><div class="body">${paras(r.intro)}</div><figure>${img(r.image, 'Nereus speaking at a podium beneath the United Nations emblem', base)}</figure></div></div>
+</section>
 
-<main id="top" class="post-page questions">
-  <article class="wrap post">
-    <div class="prose">
-${renderMarkdown(fs.readFileSync(file, 'utf8'), { base })}
-    </div>
-  </article>
-</main>
+<section class="topics wrap">
+  <h2>Research interests</h2>
+  <ul>${interests.map((t) => `<li>${esc(t.title)}</li>`).join('')}</ul>
+</section>
 
-${contactFooter(base, false)}`;
-  return shell({ title: `Questions | ${site.name}`, description: '', base, body, noindex: true, motion: false });
+${r.orcid ? `<section class="orcid wrap">
+  <svg viewBox="0 0 64 64" role="img" aria-label="ORCID"><circle cx="32" cy="32" r="32" fill="#A6CE39"/><path fill="#fff" d="M20.9 46.5h-3.8V19.8h3.8zM21.5 15.2a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM26.4 19.8h10.4c9.9 0 14.2 7.1 14.2 13.4 0 6.8-5.3 13.4-14.2 13.4H26.4zm3.8 23.3h6.1c8.7 0 10.7-6.6 10.7-9.9 0-5.4-3.4-9.9-11-9.9h-5.8z"/></svg>
+  <div><h2>${esc(site.name)}</h2><p>ORCID ${esc(r.orcid)}</p></div>
+  <a class="btn" href="https://orcid.org/${esc(r.orcid)}" target="_blank" rel="noopener">View researcher profile</a>
+</section>` : ''}`;
 }
 
-// ---------- write output ----------
-function copyDir(from, to) {
-  if (!fs.existsSync(from)) return;
-  fs.mkdirSync(to, { recursive: true });
-  for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
-    const s = path.join(from, entry.name);
-    const d = path.join(to, entry.name);
-    if (entry.isDirectory()) copyDir(s, d);
-    else fs.copyFileSync(s, d);
+// ---------- impact ----------
+function impact(base) {
+  const p = site.impact;
+  const [first, ...rest] = lines(p.intro);
+  return `<section class="top impact-top wrap"><h1>${esc(p.heading)}</h1><p class="creed">${esc(first)}</p>${rest.map((x) => `<p>${esc(x)}</p>`).join('')}</section>
+${p.image ? `<figure class="far">${img(p.image, 'Nereus at the avenue of flags outside the Palais des Nations, Geneva', base)}</figure>` : ''}
+
+<section class="inits">${initiatives.map((n) => `
+  <article class="wrap${n.image ? ' pic' : ''}">
+    <h2>${esc(n.name)}</h2>
+    <div><p class="role">${esc(n.role)}</p><p>${esc(n.text)}</p></div>
+    ${n.image ? `<figure>${img(n.image, n.alt, base)}</figure>` : ''}
+  </article>`).join('')}
+</section>
+
+<section class="others wrap">
+  <h2>Other leadership experience</h2>
+  <div><p>${esc(p.other)}</p>${exists(site.cv) ? `<a class="btn" href="${esc(to(site.cv, base))}" target="_blank" rel="noopener">View leadership experience (CV)</a>` : ''}</div>
+</section>`;
+}
+
+// ---------- resources ----------
+const ytId = (u) => String(u || '').match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/)?.[1];
+function resources(base) {
+  const r = site.resources;
+  const vids = videos.filter((v) => ytId(v?.url)).slice(0, 3);
+  return `<section class="top res-top wrap"><h1>${esc(r.heading)}</h1><p>${esc(r.intro)}</p></section>
+
+<section class="shelf" id="books">${books.map((b) => `
+  <article${b.image ? '' : ' class="plain"'}>
+    ${b.image ? img(b.image, `${b.title}, book cover`, base) : `<p class="spine" aria-hidden="true">${esc(b.title)}</p>`}
+    <div><h2>${esc(b.title)}</h2><p class="credit">${esc(b.credit)}</p><p>${esc(b.text)}</p>${b.isbn ? `<p class="credit">ISBN ${esc(b.isbn)}</p>` : ''}
+    ${b.url ? `<a class="btn gold" href="${esc(b.url)}"${ext(b.url)}>Get your copy</a>` : `<a class="btn gold" href="${enquire(base, 'other')}">Ask for a copy</a>`}</div>
+  </article>`).join('')}
+</section>
+
+<section class="watch" id="videos">
+  <div class="wrap">
+    <div><h2>Watch &amp; learn</h2><p>${esc(r.youtube)}</p>${youtube ? `<a class="btn" href="${esc(youtube)}" target="_blank" rel="noopener">Visit my YouTube channel</a>` : ''}</div>
+    ${vids.length ? `<ul class="vids">${vids.map((v) => `<li><a href="${esc(v.url)}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${ytId(v.url)}/hqdefault.jpg" alt="" loading="lazy"><b>${esc(v.title)}</b></a></li>`).join('')}</ul>` : `<figure>${img(r.youtubeImage, 'Nereus giving his TEDxKNUST talk', base)}</figure>`}
+  </div>
+</section>
+
+<section class="moments wrap" id="gallery">
+  <h2>Media &amp; gallery</h2><p class="sub">${esc(r.gallery)}</p>
+  ${bento(base)}
+</section>`;
+}
+
+// ---------- contact ----------
+function contact(base) {
+  const c = site.contact;
+  return `<section class="top reachme wrap">
+  <div>
+    <h1>${esc(c.heading)}</h1><p>${esc(c.intro)}</p>
+    <p class="direct"><a class="link" href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>
+    <nav class="soc" aria-label="Social profiles">${socialLinks()}</nav>
+    <p class="note">${esc(site.care)}</p>
+  </div>
+  <form id="enquiry" data-endpoint="${esc(c.endpoint)}" data-email="${esc(site.email)}">
+    <h2>Send an enquiry</h2>
+    <label>Full name<input name="name" autocomplete="name" required></label>
+    <label>Organisation (optional)<input name="organisation" autocomplete="organization"></label>
+    <label class="full">Email address<input name="email" type="email" autocomplete="email" required></label>
+    <label class="full">How can I help?<select name="type" required><option value="">Choose one</option>${TYPES.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select></label>
+    <label class="full" data-only="speaking" hidden>Event, date and audience (optional)<input name="event"></label>
+    <label class="full">Message<textarea name="message" rows="6" required aria-describedby="care"></textarea></label>
+    <p class="full hint" id="care">Please leave out sensitive personal or medical details.</p>
+    <label class="full agree"><input type="checkbox" name="consent" required><span>I agree that my information may be used to respond to this enquiry, as described in the <a href="${base}privacy/">privacy notice</a>.</span></label>
+    <label class="trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+    <div class="full"><button class="btn" type="submit">Send enquiry</button><p class="status" role="status"></p></div>
+    <p class="full hint">Your enquiry will be reviewed before any appointment or booking is confirmed.</p>
+  </form>
+</section>`;
+}
+
+function privacy() {
+  const how = site.contact.endpoint
+    ? 'When you send the enquiry form, a form service delivers what you typed to my email inbox.'
+    : 'When you send the enquiry form, this website opens your own email app with your message filled in. Nothing is sent or stored by the website itself.';
+  return `<section class="top legal wrap"><h1>Privacy notice</h1><div class="text">
+<h2>What I collect</h2><p>Your name, email address, organisation if you give one, and your message. ${how}</p>
+<h2>How I use it</h2><p>Only to read and answer your enquiry. I do not sell it or add you to a mailing list.</p>
+<h2>What to leave out</h2><p>Please do not send medical details or other sensitive information. ${esc(site.care)}</p>
+<h2>Other services this site uses</h2><p>Fonts come from Google, two small display scripts come from public code libraries, and the site is hosted on GitHub. They can see your IP address when your browser loads those files. This site sets no advertising or tracking cookies.</p>
+<h2>Your choices</h2><p>To see, correct or delete what you sent me, email <a href="mailto:${esc(site.email)}">${esc(site.email)}</a>.</p>
+</div></section>`;
+}
+
+// ---------- blog (appears only when there are published posts) ----------
+const postLink = (p, base) => (p.kind === 'link' ? p.url : `${base}blog/${p.slug}/`);
+const blog = (base) => `<section class="top legal wrap"><h1>Writing</h1><ul class="posts">${posts.map((p) => `<li><a href="${esc(postLink(p, base))}"${p.kind === 'link' ? ext(p.url) : ''}><time>${fmtDate(p.date)}</time><b>${esc(p.title)}</b></a></li>`).join('')}</ul></section>`;
+const post = (p) => (base) => `<article class="top legal wrap"><h1>${esc(p.title)}</h1><div class="text"><p class="hint">${fmtDate(p.date)}</p>${p.cover ? img(p.cover, '', base) : ''}${renderMarkdown(p.body, { base })}</div></article>`;
+
+// ---------- write ----------
+fs.rmSync(dist, { recursive: true, force: true });
+fs.mkdirSync(dist, { recursive: true });
+let count = 0;
+const write = (slug, opt) => {
+  const dir = path.join(dist, slug);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), page({ slug, ...opt }));
+  count++;
+};
+const t = (x) => `${x} | ${site.name}`;
+const plain = (base) => foot(base);
+write('', { title: site.seo.title, description: site.seo.description, main: home, footer: (b) => foot(b, { heading: site.closeHeading, text: site.closeText, big: true }) });
+write('about', { title: t('About'), description: lines(site.about.intro)[0], main: about, footer: (b) => foot(b, { heading: 'Want to work together?', text: site.closeText, label: 'Work with me' }) });
+write('coaching-speaking', { title: t('Coaching & Speaking'), description: site.coaching.intro, main: coaching, footer: (b) => foot(b, { heading: 'Planning an event?', text: 'Tell me the date, the audience and what you want people to leave with.', label: 'Book me to speak', type: 'speaking' }) });
+write('research', { title: t('Research'), description: site.research.short, main: research, footer: (b) => foot(b, { heading: 'Research collaboration', text: site.research.collab, label: 'Let’s collaborate', type: 'research' }) });
+write('impact', { title: t('Leadership & Impact'), description: lines(site.impact.intro)[1] || site.impact.heading, main: impact, footer: (b) => foot(b, { heading: 'Let’s create impact together', text: site.impact.partner, label: 'Partner with me', type: 'partnership' }) });
+write('resources', { title: t('Resources'), description: site.resources.intro, main: resources, footer: (b) => foot(b, { heading: 'Media enquiries', text: 'For interviews, features and photographs.', label: 'Get in touch', type: 'media' }) });
+write('contact', { title: t('Contact'), description: site.contact.intro, main: contact, footer: plain });
+write('privacy', { title: t('Privacy notice'), description: 'How enquiries sent through this website are handled.', main: privacy, footer: plain });
+if (posts.length) {
+  write('blog', { title: t('Writing'), description: 'Articles and posts.', main: blog, footer: plain });
+  const slugs = new Set();
+  for (const p of posts.filter((x) => x.kind !== 'link')) {
+    if (!p.slug || slugs.has(p.slug)) throw new Error(`Post "${p.title}" needs a unique slug`);
+    slugs.add(p.slug);
+    write(`blog/${p.slug}`, { title: t(p.title), description: p.summary || '', main: post(p), footer: plain, depth: 2 });
   }
 }
 
-fs.rmSync(dist, { recursive: true, force: true });
-fs.mkdirSync(dist, { recursive: true });
-fs.writeFileSync(path.join(dist, 'index.html'), homePage());
-const qp = questionsPage();
-if (qp) { fs.mkdirSync(path.join(dist, 'questions'), { recursive: true }); fs.writeFileSync(path.join(dist, 'questions', 'index.html'), qp); }
-
-const slugs = new Set();
-for (const p of posts.filter((x) => x.kind !== 'link')) {
-  if (!p.slug || slugs.has(p.slug)) throw new Error(`Post "${p.title}" needs a unique slug`);
-  slugs.add(p.slug);
-  const dir = path.join(dist, 'blog', p.slug);
-  fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'index.html'), postPage(p));
-}
-if (posts.length) {
-  fs.mkdirSync(path.join(dist, 'blog'), { recursive: true });
-  fs.writeFileSync(path.join(dist, 'blog', 'index.html'), blogIndexPage());
-}
-
 for (const f of ['styles.css', 'script.js']) fs.copyFileSync(path.join(root, f), path.join(dist, f));
-copyDir(path.join(root, 'assets'), path.join(dist, 'assets'));
-copyDir(path.join(root, 'uploads'), path.join(dist, 'uploads'));
-copyDir(path.join(root, 'admin'), path.join(dist, 'admin'));
-copyDir(path.join(root, 'content'), path.join(dist, 'content')); // only used by the admin's local demo mode
+for (const d of ['assets', 'uploads', 'admin', 'content']) if (fs.existsSync(path.join(root, d))) fs.cpSync(path.join(root, d), path.join(dist, d), { recursive: true });
 fs.copyFileSync(path.join(root, 'src', 'markdown.mjs'), path.join(dist, 'admin', 'markdown.mjs'));
-// design review pages (font options etc.), served at the site root while we decide
-if (fs.existsSync(path.join(root, 'design'))) for (const f of fs.readdirSync(path.join(root, 'design'))) if (f.endsWith('.html')) fs.copyFileSync(path.join(root, 'design', f), path.join(dist, f));
 fs.writeFileSync(path.join(dist, '.nojekyll'), '');
-fs.writeFileSync(path.join(dist, 'robots.txt'), site.draft ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nDisallow: /admin/\nDisallow: /questions/\n');
-
-console.log(`Built ${1 + slugs.size + (posts.length ? 1 : 0)} pages into dist/ (assets v${ver})`);
+fs.writeFileSync(path.join(dist, 'robots.txt'), site.draft ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nDisallow: /admin/\n');
+console.log(`Built ${count} pages into dist/ (assets v${ver})`);

@@ -7,16 +7,17 @@ It lets Nereus add or change blog posts, talks, speaking photos, coaching offers
 
 | Tab | What it controls |
 |---|---|
-| Profile and text | Name, intro line, portrait, credentials strip, section headings, the three numbers, the book, closing line, contact email, social links, search/sharing text |
-| Coaching | The numbered offers in the dark coaching section |
-| Story | The "journey so far" timeline |
-| Talks | The "selected talks" list, with optional video links |
-| Speaking photos | Up to five photos that fan out around the Speaking heading (add TEDx photos here) |
-| Blog | Articles written in the admin (with photos) or links to posts elsewhere. The newest four show on the home page, all posts at `/blog/` |
-| Testimonials | Quotes with optional photo. The first three show. The section hides when empty |
-| Start here | The three "Where do you begin?" rows |
-
-Tip: put \*stars\* around words in headings to show them in the purple italic accent.
+| Pages and text | The words and main photos on every page, the four numbers, the years, CV and speaker profile PDFs, contact email, social links, draft mode |
+| What I do | The four rows on the home page |
+| Coaching / Speaking topics | The lists on the Coaching & Speaking page |
+| Research interests | The list on the Research page |
+| Impact | The initiatives on the Impact page, with optional photos |
+| Awards | Featured awards always show; the rest open under "View all" |
+| Books / Videos | The Resources page. A video appears once it has a YouTube link |
+| Photo grid | Photos on the Home and Resources pages |
+| Organisations | The moving strip. A name shows as text until a logo is added |
+| Testimonials | Hidden until the first one is added |
+| Blog | A Writing page appears once a post is published |
 
 Each list supports **Add**, **Edit**, **Delete** and **↑ ↓ reordering**. Photos are resized automatically in the browser before upload.
 
@@ -53,4 +54,5 @@ Notes:
 - Only one person should edit at a time. If the content changed somewhere else, the admin asks you to reload instead of overwriting it.
 - Social links: LinkedIn, Instagram, YouTube, Facebook and X are supported.
 - The page uses GSAP and Lenis from public CDNs for the scroll motion. Without them (or with reduced motion turned on) the page still shows everything, just without animation.
-- The contact form opens the visitor's email app addressed to the email set in *Profile and text*. For a form that sends straight to an inbox, a form service (such as Formspree) can be added later.
+- The contact form opens the visitor's email app until a form service address (for example Formspree) is added under *Contact and files*.
+- The speaker profile PDF is made from `design/speaker-profile.html`; changing the text in the admin does not change that PDF.

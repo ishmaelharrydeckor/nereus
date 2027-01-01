@@ -63,7 +63,7 @@ function createDemo() {
 }
 
 // ---------- data ----------
-const FILES = { site: {}, logos: [], moments: [], offers: [], journey: [], talks: [], gallery: [], paths: [], posts: [], testimonials: [] };
+const FILES = { site: {}, work: [], services: [], topics: [], interests: [], initiatives: [], awards: [], books: [], videos: [], moments: [], logos: [], testimonials: [], posts: [] };
 async function loadAll() {
   await Promise.all(Object.entries(FILES).map(async ([name, fallback]) => {
     store[name] = await gh.readJson(`content/${name}.json`, fallback);
@@ -192,6 +192,23 @@ function imageWidget(value, onChange, hint) {
       status));
 }
 
+function pdfWidget(value, onChange) {
+  const status = h('span', { class: 'hint' }, value ? value.split('/').pop() : 'No file yet');
+  const input = h('input', { type: 'file', accept: 'application/pdf', style: 'display:none', onchange: async () => {
+    const f = input.files[0];
+    if (!f) return;
+    status.textContent = 'Uploading…';
+    try {
+      const path = `uploads/${slugify(f.name.replace(/\.pdf$/i, ''))}-${Date.now().toString(36)}.pdf`;
+      await gh.uploadFile(path, await blobToBase64(f), `Add file ${path}`);
+      onChange(path);
+      status.textContent = `${f.name} added. Remember to save.`;
+    } catch (err) { status.textContent = ''; toast(`Upload failed: ${err.message}`, true); }
+    input.value = '';
+  } });
+  return h('div', {}, h('button', { type: 'button', class: 'btn btn--ghost btn--sm', onclick: () => input.click() }, 'Choose PDF'), ' ', status, input);
+}
+
 function field(def, obj) {
   const val = get(obj, def.k);
   const wrap = h('div', { class: 'field' });
@@ -226,6 +243,10 @@ function field(def, obj) {
       }));
       break;
     }
+    case 'pdf':
+      wrap.append(h('div', { class: 'lbl' }, def.label), pdfWidget(val, (v) => set(obj, def.k, v)));
+      if (def.note) wrap.append(h('div', { class: 'note' }, def.note));
+      return wrap;
     case 'checkbox':
       control = h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: !!val, onchange: (e) => set(obj, def.k, e.target.checked) }), def.checkLabel);
       wrap.append(h('div', { class: 'lbl' }, def.label), control);
@@ -247,65 +268,100 @@ function validate(defs, obj) {
 
 // ---------- collections ----------
 const COLLECTIONS = {
-  logos: {
-    name: 'logos', label: 'Trusted by', one: 'organisation',
-    hint: 'The moving strip of logos under the top of the page. Without a logo file, the name is shown instead.',
-    title: (i) => i.name, sub: (i) => i.url || '', thumb: (i) => i.logo,
-    blank: () => ({ name: '', logo: '', url: '' }),
+  work: {
+    name: 'work', label: 'What I do', one: 'item',
+    hint: 'The four rows on the home page. The photo changes as visitors point at each row.',
+    title: (i) => i.title, sub: (i) => i.text, thumb: (i) => i.image,
+    blank: () => ({"title": "", "text": "", "link": "", "image": ""}),
     fields: [
-      { k: 'name', t: 'text', label: 'Organisation name', req: 1 },
-      { k: 'logo', t: 'image', label: 'Logo (optional)', hint: 'A transparent PNG or SVG works best. It shows in grey and turns to colour on hover.' },
-      { k: 'url', t: 'url', label: 'Link (optional)', ph: 'https://…' },
+      { k: 'title', t: 'text', label: 'Title', req: 1 },
+      { k: 'text', t: 'textarea', label: 'One line', rows: 2 },
+      { k: 'link', t: 'text', label: 'Page it opens', ph: "research/" },
+      { k: 'image', t: 'image', label: 'Photo' },
     ],
   },
-  offers: {
-    name: 'offers', label: 'Coaching', one: 'offer',
-    hint: 'The numbered list in the dark coaching section. Three works best.',
-    title: (i) => i.title, sub: (i) => (i.text || '').slice(0, 80),
-    blank: () => ({ title: '', text: '' }),
+  services: {
+    name: 'services', label: 'Coaching', one: 'service',
+    hint: 'The coaching services. Visitors open each one to read more.',
+    title: (i) => i.title, sub: (i) => i.line,
+    blank: () => ({"title": "", "line": "", "text": ""}),
     fields: [
-      { k: 'title', t: 'text', label: 'Offer name', req: 1, ph: 'e.g. 1:1 mindset coaching' },
-      { k: 'text', t: 'textarea', label: 'Who it is for and what they get', req: 1, rows: 3 },
+      { k: 'title', t: 'text', label: 'Service name', req: 1 },
+      { k: 'line', t: 'text', label: 'Short line' },
+      { k: 'text', t: 'textarea', label: 'Full description', rows: 3 },
     ],
   },
-  journey: {
-    name: 'journey', label: 'Story', one: 'step',
-    hint: 'The “journey so far” timeline. Oldest first; each step lights up as visitors scroll.',
-    title: (i) => `${i.year} · ${i.title}`, sub: (i) => (i.text || '').slice(0, 80),
-    blank: () => ({ year: '', title: '', text: '', image: '', imageAlt: '' }),
+  topics: {
+    name: 'topics', label: 'Speaking topics', one: 'topic',
+    hint: 'The speaking topics on the Coaching & Speaking page.',
+    title: (i) => i.title, sub: (i) => i.text,
+    blank: () => ({"title": "", "text": ""}),
     fields: [
-      { k: 'year', t: 'text', label: 'Year', req: 1, ph: '2026' },
-      { k: 'title', t: 'text', label: 'Short title', req: 1, ph: 'e.g. Global stage' },
-      { k: 'text', t: 'textarea', label: 'What happened', req: 1, rows: 3 },
-      { k: 'image', t: 'image', label: 'Photo (optional)', hint: 'A landscape photo of that moment.' },
-      { k: 'imageAlt', t: 'text', label: 'Describe the photo in a few words' },
+      { k: 'title', t: 'text', label: 'Topic', req: 1 },
+      { k: 'text', t: 'textarea', label: 'Short line', rows: 2 },
     ],
   },
-  talks: {
-    name: 'talks', label: 'Talks', one: 'talk',
-    hint: 'The “selected talks” list under Speaking. Newest first. Keep it to your best six or so.',
-    title: (i) => i.title, sub: (i) => [i.date, i.where].filter(Boolean).join(' · '),
-    blank: () => ({ title: '', where: '', date: '', link: '' }),
+  interests: {
+    name: 'interests', label: 'Research interests', one: 'interest',
+    hint: 'The list on the Research page.',
+    title: (i) => i.title, sub: (i) => '',
+    blank: () => ({"title": ""}),
     fields: [
-      { k: 'title', t: 'text', label: 'Talk title', req: 1 },
-      { k: 'where', t: 'text', label: 'Event and place', req: 1, ph: 'e.g. TEDxKNUST, Kumasi' },
-      { k: 'date', t: 'text', label: 'Date', ph: '2026-11', note: 'Year-month, like 2026-11.' },
-      { k: 'link', t: 'url', label: 'Video or event link (optional)', ph: 'https://…' },
+      { k: 'title', t: 'text', label: 'Research interest', req: 1 },
     ],
   },
-  gallery: {
-    name: 'gallery', label: 'Speaking photos', one: 'photo',
-    hint: 'The first four photos fan out around the Speaking heading, one in each corner. Stage and TEDx photos work best.',
-    title: (i) => i.alt || (i.image || '').split('/').pop(), sub: () => '', thumb: (i) => i.image,
-    blank: () => ({ image: '', alt: '' }),
+  initiatives: {
+    name: 'initiatives', label: 'Impact', one: 'initiative',
+    hint: 'The initiatives on the Impact page.',
+    title: (i) => i.name, sub: (i) => i.role, thumb: (i) => i.image,
+    blank: () => ({"name": "", "role": "", "text": "", "image": "", "alt": ""}),
     fields: [
-      { k: 'image', t: 'image', label: 'Photo', req: 1, hint: 'Portrait (tall) photos look best.' },
-      { k: 'alt', t: 'text', label: 'Describe the photo in a few words', ph: 'e.g. Nereus speaking at TEDxKNUST', note: 'Read aloud to visitors who cannot see the image.' },
+      { k: 'name', t: 'text', label: 'Name', req: 1 },
+      { k: 'role', t: 'text', label: 'Your role' },
+      { k: 'text', t: 'textarea', label: 'Description', rows: 5 },
+      { k: 'image', t: 'image', label: 'Photo (optional)' },
+      { k: 'alt', t: 'text', label: 'Describe the photo in a few words' },
+    ],
+  },
+  awards: {
+    name: 'awards', label: 'Awards', one: 'award',
+    hint: 'Featured awards always show. The others open under “View all”.',
+    title: (i) => i.title, sub: (i) => [i.year, i.org].filter(Boolean).join(' · '),
+    blank: () => ({"year": "", "title": "", "org": "", "featured": false}),
+    fields: [
+      { k: 'year', t: 'text', label: 'Year', req: 1 },
+      { k: 'title', t: 'text', label: 'Award', req: 1 },
+      { k: 'org', t: 'text', label: 'Given by' },
+      { k: 'featured', t: 'checkbox', label: 'Featured', checkLabel: "Always show this award" },
+    ],
+  },
+  books: {
+    name: 'books', label: 'Books', one: 'book',
+    hint: 'Books on the Resources page. The first one also shows on the home page.',
+    title: (i) => i.title, sub: (i) => i.credit, thumb: (i) => i.image,
+    blank: () => ({"title": "", "credit": "", "text": "", "isbn": "", "image": "", "url": ""}),
+    fields: [
+      { k: 'title', t: 'text', label: 'Title', req: 1 },
+      { k: 'credit', t: 'text', label: 'Author or co-author, and year' },
+      { k: 'text', t: 'textarea', label: 'Description', rows: 5 },
+      { k: 'isbn', t: 'text', label: 'ISBN' },
+      { k: 'image', t: 'image', label: 'Cover or book photo' },
+      { k: 'url', t: 'url', label: 'Where to buy', note: "Until you add a link, the button says “Ask for a copy” and opens the contact form." },
+    ],
+  },
+  videos: {
+    name: 'videos', label: 'Videos', one: 'video',
+    hint: 'Up to three YouTube videos. A video appears once it has a link.',
+    title: (i) => i.title, sub: (i) => i.url || 'no link yet',
+    blank: () => ({"title": "", "url": ""}),
+    fields: [
+      { k: 'title', t: 'text', label: 'Title', req: 1 },
+      { k: 'url', t: 'url', label: 'YouTube link', ph: "https://youtu.be/…" },
     ],
   },
   moments: {
     name: 'moments', label: 'Photo grid', one: 'photo',
-    hint: 'The “Moments” grid of photos. Mix sizes for a lively grid: one big, a few wide, the rest normal.',
+    hint: 'The photo grid on the Home and Resources pages. Mix sizes for a lively grid: one big, a few wide, the rest normal.',
     title: (i) => i.caption || i.alt || (i.image || '').split('/').pop(), sub: (i) => i.size || 'normal', thumb: (i) => i.image,
     blank: () => ({ image: '', alt: '', caption: '', size: '' }),
     fields: [
@@ -315,16 +371,15 @@ const COLLECTIONS = {
       { k: 'size', t: 'select', label: 'Size in the grid', options: [['', 'Normal (1 × 1)'], ['wide', 'Wide (2 × 1), for landscape photos'], ['tall', 'Tall (1 × 2), for portrait photos'], ['big', 'Big (2 × 2), the feature photo']] },
     ],
   },
-  paths: {
-    name: 'paths', label: 'Start here', one: 'path',
-    hint: 'The three “Where do you begin?” rows near the bottom of the page.',
-    title: (i) => i.title, sub: (i) => i.label,
-    blank: () => ({ label: '', title: '', text: '', url: '#contact' }),
+  logos: {
+    name: 'logos', label: 'Trusted by', one: 'organisation',
+    hint: 'The moving strip of organisations on the home page. Without a logo file, the name is shown instead.',
+    title: (i) => i.name, sub: (i) => i.url || '', thumb: (i) => i.logo,
+    blank: () => ({ name: '', logo: '', url: '' }),
     fields: [
-      { k: 'label', t: 'text', label: 'Small label', ph: 'e.g. For your organisation' },
-      { k: 'title', t: 'text', label: 'Headline', req: 1 },
-      { k: 'text', t: 'textarea', label: 'One or two lines', rows: 2 },
-      { k: 'url', t: 'text', label: 'Link', ph: '#contact or https://…', note: '#contact jumps to the contact form.' },
+      { k: 'name', t: 'text', label: 'Organisation name', req: 1 },
+      { k: 'logo', t: 'image', label: 'Logo (optional)', hint: 'A transparent PNG or SVG works best. It shows in grey and turns to colour on hover.' },
+      { k: 'url', t: 'url', label: 'Link (optional)', ph: 'https://…' },
     ],
   },
   testimonials: {
@@ -341,7 +396,7 @@ const COLLECTIONS = {
   },
   posts: {
     name: 'posts', label: 'Blog', one: 'post',
-    hint: 'Write articles here, or add a link to something you posted elsewhere (for example LinkedIn). The newest four show on the home page.',
+    hint: 'Write articles here, or add a link to something you posted elsewhere (for example LinkedIn). A Writing page appears by itself once one post is published.',
     title: (i) => i.title, sub: (i) => [i.date, i.kind === 'link' ? 'link' : 'article'].filter(Boolean).join(' · '), thumb: (i) => i.cover,
     badge: (i) => (i.draft ? 'draft' : ''),
     blank: () => ({ slug: '', title: '', date: new Date().toISOString().slice(0, 10), summary: '', cover: '', kind: 'article', url: '', body: '', draft: false }),
@@ -513,109 +568,133 @@ function postFields(p, index) {
 
 // ---------- profile ----------
 const PROFILE_GROUPS = [
-  { title: 'Top of the page', hint: 'The big name, intro line and photo. Put *stars* around words to show them in the accent style.', fields: [
-    { k: 'name', t: 'text', label: 'Full name', req: 1, note: 'Used in the page title, footer and photo descriptions.' },
-    { k: 'giantName', t: 'text', label: 'Big name across the page', req: 1, ph: 'Nereus Gyasi' },
-    { k: 'shortName', t: 'text', label: 'Name in the top-left corner', ph: 'Nereus' },
-    { k: 'roles', t: 'textarea', label: 'Roles next to the name (one per line)', rows: 3 },
-    { k: 'heroTag', t: 'text', label: 'Small label above the intro line', ph: 'mindset & leadership coach' },
-    { k: 'heroLine', t: 'textarea', label: 'Intro line', rows: 2 },
-    { k: 'ctaLabel', t: 'text', label: 'Main button text', ph: 'Book a coaching call' },
-    { k: 'ctaUrl', t: 'text', label: 'Main button link', ph: '#contact or https://…' },
-    { k: 'portrait', t: 'image', label: 'Main portrait', hint: 'A tall, well-lit photo, at least 1200px high.' },
-    { k: 'logosTag', t: 'text', label: 'Label above the logo strip', ph: 'Trusted by' },
-    { k: 'credentials', t: 'textarea', label: 'Credentials (one per line; the first three show beside the photo)', rows: 5 },
+  { title: 'Home: top of the page', hint: 'The first thing visitors see.', fields: [
+    { k: 'name', t: 'text', label: 'Full name', req: 1 },
+    { k: 'giantName', t: 'text', label: 'Big name across the photo', req: 1, note: "The Braille under the name follows this automatically." },
+    { k: 'headline', t: 'textarea', label: 'Headline (one sentence per line)', rows: 3 },
+    { k: 'intro', t: 'textarea', label: 'Short introduction', rows: 2 },
+    { k: 'portrait', t: 'image', label: 'Main portrait', hint: "A photo with the background removed (PNG) works best here." },
+    { k: 'heroButton', t: 'text', label: 'Main button' },
   ] },
-  { title: 'Why coaching', hint: 'The lines that reveal letter by letter, with a photo.', fields: [
-    { k: 'problemTag', t: 'text', label: 'Small label' },
-    { k: 'problemLines', t: 'textarea', label: 'Lines (one per line)', rows: 4 },
-    { k: 'problemLinkLabel', t: 'text', label: 'Link text' },
-    { k: 'problemImage', t: 'image', label: 'Photo' },
+  { title: 'Home: your words', hint: 'The quote on dark green, and the years under it.', fields: [
+    { k: 'quote', t: 'textarea', label: 'Quote (no quotation marks needed)', rows: 4 },
+    { k: 'quoteSource', t: 'text', label: 'Where it is from' },
+    { k: 'quoteImage', t: 'image', label: 'Photo' },
+    { k: 'braille', t: 'text', label: 'Line about the Braille' },
   ] },
-  { title: 'Story and book idea', hint: 'The timeline heading, and the photo that opens between two words.', fields: [
-    { k: 'journeyTag', t: 'text', label: 'Timeline label' },
-    { k: 'journeyHeading', t: 'text', label: 'Timeline heading' },
-    { k: 'splitOver', t: 'text', label: 'Line above the two words' },
-    { k: 'splitLeft', t: 'text', label: 'Left word(s)', ph: 'Scars to' },
-    { k: 'splitRight', t: 'text', label: 'Right word(s)', ph: 'Strength' },
-    { k: 'splitImage', t: 'image', label: 'Photo between the words', hint: 'A wide or stage photo works best.' },
-  ] },
-  { title: 'Speaking and coaching', hint: 'Headings and buttons. The lists themselves are in the Talks, Speaking photos and Coaching tabs.', fields: [
-    { k: 'speakingHeading', t: 'textarea', label: 'Speaking heading', rows: 2 },
-    { k: 'speakingCtaLabel', t: 'text', label: 'Speaking button text' },
+  { title: 'Home: other sections', hint: '', fields: [
+    { k: 'splitLeft', t: 'text', label: 'Words before the photo' },
+    { k: 'splitRight', t: 'text', label: 'Word after the photo' },
+    { k: 'splitImage', t: 'image', label: 'Photo between the words' },
     { k: 'momentsHeading', t: 'text', label: 'Photo grid heading' },
-    { k: 'manifesto', t: 'textarea', label: 'Big statement after Speaking', rows: 2 },
-    { k: 'coachingHeading', t: 'textarea', label: 'Coaching heading', rows: 2 },
-    { k: 'coachingText', t: 'textarea', label: 'Coaching text', rows: 3 },
-    { k: 'coachingCtaLabel', t: 'text', label: 'Coaching button text' },
+    { k: 'closeHeading', t: 'text', label: 'Closing heading' },
+    { k: 'closeText', t: 'textarea', label: 'Closing text', rows: 2 },
   ] },
-  { title: 'The book', fields: [
-    { k: 'bookTitle', t: 'text', label: 'Title', ph: 'Scars to *Strength*' },
-    { k: 'bookSubtitle', t: 'textarea', label: 'Description', rows: 3 },
-    { k: 'bookCover', t: 'image', label: 'Cover image', hint: 'Until you add one, a simple coloured cover is shown.' },
-    { k: 'bookCtaLabel', t: 'text', label: 'Button text' },
-    { k: 'bookCtaUrl', t: 'text', label: 'Where to buy (link)', ph: 'https://…' },
+  { title: 'About', hint: '', fields: [
+    { k: 'about.heading', t: 'text', label: 'Heading' },
+    { k: 'about.intro', t: 'textarea', label: 'Introduction (one paragraph per line)', rows: 5 },
+    { k: 'about.image', t: 'image', label: 'Photo' },
+    { k: 'about.story', t: 'textarea', label: 'My story (one paragraph per line)', rows: 18, note: "The quote above always opens the story." },
+    { k: 'about.awardsIntro', t: 'textarea', label: 'Awards introduction', rows: 3 },
+    { k: 'about.mission', t: 'textarea', label: 'Mission', rows: 3 },
+    { k: 'about.vision', t: 'textarea', label: 'Vision', rows: 2 },
+    { k: 'about.values', t: 'textarea', label: 'Values (one per line)', rows: 6 },
   ] },
-  { title: 'Closing and contact', hint: 'The last statement and the contact section.', fields: [
-    { k: 'startHeading', t: 'text', label: '“Start here” heading' },
-    { k: 'closeLine', t: 'textarea', label: 'Closing statement', rows: 2 },
-    { k: 'closeCtaLabel', t: 'text', label: 'Closing button text' },
-    { k: 'contactHeading', t: 'text', label: 'Contact heading' },
-    { k: 'contactText', t: 'textarea', label: 'Contact text', rows: 2 },
-    { k: 'email', t: 'text', label: 'Contact email', ph: 'you@example.com', note: 'The contact form opens the visitor’s email app addressed to this. Leave empty to point people to your first social link instead.' },
-    { k: 'blogIntro', t: 'text', label: 'Blog heading' },
+  { title: 'Coaching and speaking', hint: '', fields: [
+    { k: 'coaching.heading', t: 'text', label: 'Heading' },
+    { k: 'coaching.intro', t: 'textarea', label: 'Introduction', rows: 3 },
+    { k: 'coaching.image', t: 'image', label: 'Top photo' },
+    { k: 'coaching.coachingIntro', t: 'textarea', label: 'Coaching introduction', rows: 2 },
+    { k: 'coaching.speakingIntro', t: 'textarea', label: 'Speaking introduction', rows: 3 },
+    { k: 'coaching.speakingImage', t: 'image', label: 'Speaking photo' },
+    { k: 'coaching.formats', t: 'text', label: 'Formats' },
+    { k: 'coaching.bio', t: 'textarea', label: 'Speaker profile (one paragraph per line)', rows: 10 },
+  ] },
+  { title: 'Research', hint: '', fields: [
+    { k: 'research.heading', t: 'text', label: 'Heading' },
+    { k: 'research.intro', t: 'textarea', label: 'Introduction (one paragraph per line)', rows: 5 },
+    { k: 'research.short', t: 'textarea', label: 'Short version for the home page', rows: 3 },
+    { k: 'research.image', t: 'image', label: 'Photo' },
+    { k: 'research.orcid', t: 'text', label: 'ORCID number' },
+    { k: 'research.collab', t: 'textarea', label: 'Collaboration text', rows: 3 },
+  ] },
+  { title: 'Impact', hint: '', fields: [
+    { k: 'impact.heading', t: 'text', label: 'Heading' },
+    { k: 'impact.intro', t: 'textarea', label: 'Introduction (one paragraph per line)', rows: 5 },
+    { k: 'impact.image', t: 'image', label: 'Wide photo' },
+    { k: 'impact.other', t: 'textarea', label: 'Other leadership text', rows: 3 },
+    { k: 'impact.partner', t: 'textarea', label: 'Partnership text', rows: 3 },
+  ] },
+  { title: 'Resources', hint: '', fields: [
+    { k: 'resources.heading', t: 'text', label: 'Heading' },
+    { k: 'resources.intro', t: 'textarea', label: 'Introduction', rows: 3 },
+    { k: 'resources.youtube', t: 'textarea', label: 'YouTube text', rows: 3 },
+    { k: 'resources.youtubeImage', t: 'image', label: 'Photo beside YouTube (until videos are added)' },
+    { k: 'resources.gallery', t: 'text', label: 'Gallery text' },
+  ] },
+  { title: 'Contact and files', hint: '', fields: [
+    { k: 'contact.heading', t: 'text', label: 'Heading' },
+    { k: 'contact.intro', t: 'textarea', label: 'Introduction', rows: 2 },
+    { k: 'email', t: 'text', label: 'Contact email', req: 1 },
+    { k: 'contact.endpoint', t: 'url', label: 'Form delivery address', note: "From a form service such as Formspree. While this is empty, the form opens the visitor’s own email app instead." },
+    { k: 'cv', t: 'pdf', label: 'CV' },
+    { k: 'speakerProfile', t: 'pdf', label: 'Speaker profile' },
+    { k: 'care', t: 'textarea', label: 'Care notice', rows: 2 },
   ] },
   { title: 'Search engines and sharing', hint: 'What Google and WhatsApp show for the link.', fields: [
-    { k: 'draft', t: 'checkbox', label: 'Draft mode', checkLabel: 'Hide the whole site from Google (untick when Nereus approves the site)' },
+    { k: 'draft', t: 'checkbox', label: 'Draft mode', checkLabel: "Hide the whole site from Google (untick when the site is approved)" },
+    { k: 'url', t: 'url', label: 'Website address' },
     { k: 'seo.title', t: 'text', label: 'Page title' },
     { k: 'seo.description', t: 'textarea', label: 'Description (about 150 characters)', rows: 3 },
-    { k: 'seo.image', t: 'image', label: 'Sharing picture', hint: 'Wide picture, about 1200×630.' },
+    { k: 'seo.image', t: 'image', label: 'Sharing picture', hint: "Wide picture, 1200×630." },
   ] },
 ];
 
 function profileView() {
   const s = store.site.data;
-  s.stats ??= [];
-  while (s.stats.length < 3) s.stats.push({ value: '', suffix: '+', label: '' });
-  s.socials ??= [];
-
-  const statCards = h('div', {}, s.stats.slice(0, 3).map((st, i) => h('div', { class: 'subcard' },
-    h('strong', {}, `Number ${i + 1}`), h('div', { style: 'height:8px' }),
-    h('div', { class: 'grid2' },
-      field({ k: 'value', t: 'text', label: 'Number', ph: '100' }, st),
-      field({ k: 'suffix', t: 'text', label: 'After the number', ph: '+' }, st)),
-    field({ k: 'label', t: 'text', label: 'What it counts' }, st))));
+  s.stats ??= []; s.years ??= []; s.socials ??= [];
+  const pairs = (list, n, one, k1, l1, l2) => {
+    while (list.length < n) list.push({});
+    return list.slice(0, n).map((x, i) => h('div', { class: 'subcard' }, h('strong', {}, `${one} ${i + 1}`), h('div', { style: 'height:8px' }),
+      field({ k: k1, t: 'text', label: l1 }, x), field({ k: l2[0], t: 'textarea', rows: 2, label: l2[1] }, x)));
+  };
+  const statCards = pairs(s.stats, 4, 'Number', 'value', 'Number, for example 100+', ['label', 'What it counts']);
+  const yearCards = pairs(s.years, 3, 'Year', 'year', 'Year', ['text', 'What happened']);
 
   const socialsBox = h('div', {});
   const paintSocials = () => {
     socialsBox.replaceChildren(
       ...s.socials.map((soc, i) => h('div', { class: 'subcard' },
         h('div', { class: 'grid2' },
-          field({ k: 'type', t: 'select', label: 'Network', options: [['linkedin', 'LinkedIn'], ['instagram', 'Instagram'], ['youtube', 'YouTube'], ['facebook', 'Facebook'], ['x', 'X / Twitter']] }, soc),
+          field({ k: 'type', t: 'select', label: 'Network', options: [['linkedin', 'LinkedIn'], ['instagram', 'Instagram'], ['youtube', 'YouTube'], ['tiktok', 'TikTok'], ['x', 'X'], ['facebook', 'Facebook']] }, soc),
           field({ k: 'url', t: 'url', label: 'Profile link', ph: 'https://…' }, soc)),
         h('button', { type: 'button', class: 'btn btn--danger btn--sm', onclick: () => { s.socials.splice(i, 1); paintSocials(); } }, 'Remove'))),
       h('button', { type: 'button', class: 'btn btn--ghost', onclick: () => { s.socials.push({ type: 'linkedin', url: '' }); paintSocials(); } }, 'Add a network'));
   };
   paintSocials();
 
+  const groupCard = (g) => h('div', { class: 'card' }, h('h2', {}, g.title), g.hint && h('p', { class: 'hint' }, g.hint), ...fields(g.fields, s));
+
   const onSave = async () => {
     for (const g of PROFILE_GROUPS) { const e = validate(g.fields, s); if (e) { toast(e, true); return; } }
-    s.stats = s.stats.filter((x) => String(x.value).trim());
+    s.stats = s.stats.filter((x) => String(x.value ?? '').trim());
+    s.years = s.years.filter((x) => String(x.year ?? '').trim());
     s.socials = s.socials.filter((x) => x.url);
     try { await save('site', 'Update profile and text'); } catch (err) { toast(err.message, true); }
   };
 
   return h('div', {},
-    h('div', { class: 'head-row' }, h('div', {}, h('h1', {}, 'Profile and text'), h('p', { class: 'hint' }, 'The words and main photos on the site. Changes go live after you press Save.'))),
-    PROFILE_GROUPS.slice(0, 3).map((g) => h('div', { class: 'card' }, h('h2', {}, g.title), g.hint && h('p', { class: 'hint' }, g.hint), ...fields(g.fields, s))),
-    h('div', { class: 'card' }, h('h2', {}, 'Numbers'), h('p', { class: 'hint' }, 'The three big counting numbers. Only use numbers you can stand behind.'), statCards),
-    PROFILE_GROUPS.slice(3).map((g) => h('div', { class: 'card' }, h('h2', {}, g.title), g.hint && h('p', { class: 'hint' }, g.hint), ...fields(g.fields, s))),
-    h('div', { class: 'card' }, h('h2', {}, 'Social links'), h('p', { class: 'hint' }, 'Shown in the footer. The first one is also where the contact form sends people while no email is set.'), socialsBox),
+    h('div', { class: 'head-row' }, h('div', {}, h('h1', {}, 'Pages and text'), h('p', { class: 'hint' }, 'The words and main photos on the site. Changes go live after you press Save.'))),
+    PROFILE_GROUPS.slice(0, 2).map(groupCard),
+    h('div', { class: 'card' }, h('h2', {}, 'Home: the years'), yearCards),
+    h('div', { class: 'card' }, h('h2', {}, 'Home: your numbers'), h('p', { class: 'hint' }, 'The first number shows largest. Only use numbers you can stand behind.'), statCards),
+    PROFILE_GROUPS.slice(2).map(groupCard),
+    h('div', { class: 'card' }, h('h2', {}, 'Social links'), h('p', { class: 'hint' }, 'Shown on the Contact page and in the footer.'), socialsBox),
     h('div', { class: 'savebar' }, h('button', { class: 'btn', onclick: onSave }, 'Save and publish')));
 }
 
 // ---------- shell ----------
-const TABS = [['profile', 'Profile and text'], ['logos', 'Trusted by'], ['offers', 'Coaching'], ['journey', 'Story'], ['talks', 'Talks'], ['gallery', 'Speaking photos'], ['moments', 'Photo grid'], ['posts', 'Blog'], ['testimonials', 'Testimonials'], ['paths', 'Start here']];
+const TABS = [['profile', 'Pages and text'], ['work', 'What I do'], ['services', 'Coaching'], ['topics', 'Speaking topics'], ['interests', 'Research interests'], ['initiatives', 'Impact'], ['awards', 'Awards'], ['books', 'Books'], ['videos', 'Videos'], ['moments', 'Photo grid'], ['logos', 'Organisations'], ['testimonials', 'Testimonials'], ['posts', 'Blog']];
 
 function render() {
   const main = h('div', { class: 'main' });
@@ -662,7 +741,7 @@ function loginView(message = '') {
   input.addEventListener('keydown', (e) => e.key === 'Enter' && go());
   return h('div', { class: 'login' },
     h('h1', {}, 'Site admin'),
-    h('p', { class: 'hint' }, 'Sign in to edit the website: blog posts, talks, photos, coaching offers and text.'),
+    h('p', { class: 'hint' }, 'Sign in to edit the website: pages, photos, books, awards, videos and blog posts.'),
     h('div', { class: 'card' },
       h('div', { class: 'field' }, h('label', {}, 'Access key'), input, h('div', { class: 'note' }, 'The key is saved only in this browser. Use “Sign out” on shared computers.')),
       btn, message && h('p', { class: 'err-text' }, message)),

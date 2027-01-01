@@ -1,79 +1,131 @@
 {
   "name": "Nereus Mensah Gyasi",
-  "shortName": "Nereus",
   "giantName": "Nereus Gyasi",
-  "roles": "Coach\nSpeaker\nAuthor",
-  "portrait": "assets/photos/hero-cutout.png",
-  "heroTag": "mindset & leadership coach",
-  "heroLine": "Smiling but drowning? What you carry can become *the strength you lead from.*",
-  "ctaLabel": "Book a coaching call",
-  "ctaUrl": "#contact",
-  "credentials": "TEDx speaker\nAuthor, Scars to Strength\nValedictorian, KNUST College of Health Sciences\nFounder, Nereus Support Network\nMSc Global Mental Health, KNUST",
-  "problemTag": "why coaching",
-  "problemLines": "You are the one people lean on: the leader, the top student, the strong friend.\nBut nobody sees the pressure, the fear of falling behind, or the old pain you carry into every decision.",
-  "problemLinkLabel": "There is a better way to carry it",
-  "problemImage": "assets/photos/portrait-blue-think.jpg",
-  "journeyTag": "the journey so far",
-  "journeyHeading": "He has carried it too.",
-  "splitOver": "A journey of pain, healing and resilience.",
-  "splitLeft": "Scars to",
-  "splitRight": "Strength",
-  "splitImage": "assets/photos/tedx-stage-invisible-cage.jpg",
+  "portrait": "assets/photos/hero-green.webp",
+  "headline": "Transforming minds.\nDeveloping leaders.\nInspiring change.",
+  "intro": "I’m a mindset and leadership coach, a global mental health researcher and a public speaker.",
+  "heroButton": "Book me to speak",
+  "heroLink": "Explore my work",
+  "quote": "If I, the son of a blind man and a stroke-surviving woman, can stand before you today, not just as a graduate, but as a valedictorian, then trust me when I say your dreams are valid, your story matters, and your background is not a barrier.",
+  "quoteSource": "From my valedictory speech at KNUST",
+  "quoteImage": "assets/photos/valedictory.webp",
+  "years": [
+    {
+      "year": "2015",
+      "text": "My father lost his sight."
+    },
+    {
+      "year": "2019",
+      "text": "My mother suffered a stroke. I became a young caregiver."
+    },
+    {
+      "year": "2025",
+      "text": "Overall best graduating student, KNUST College of Health Sciences."
+    }
+  ],
+  "braille": "The dots under my name at the top of this page spell it in Braille.",
   "stats": [
     {
-      "value": "100",
-      "suffix": "+",
+      "value": "15,000+",
+      "label": "young people reached through Nereus Support Network"
+    },
+    {
+      "value": "56",
+      "label": "countries engaged in the Commonwealth Youth Council’s Are You Okay? campaign"
+    },
+    {
+      "value": "100+",
       "label": "talks on mindset, leadership and wellbeing"
     },
     {
-      "value": "30",
-      "suffix": "+",
-      "label": "leadership roles on campus, nationally and internationally"
-    },
-    {
-      "value": "1000",
-      "suffix": "+",
-      "label": "young people reached through Nereus Support Network"
+      "value": "30+",
+      "label": "leadership roles on campus, nationally and globally"
     }
   ],
-  "speakingTag": "speaking",
-  "speakingHeading": "From TEDxKNUST to Geneva, he gets young people talking about what they rarely say out loud.",
-  "speakingCtaLabel": "Invite Nereus to speak",
-  "manifesto": "Your scars don’t disqualify you from leading. Worked through, they become your strength.",
-  "coachingTag": "coaching",
-  "coachingHeading": "Coaching for young leaders who carry *more than they show.*",
-  "coachingText": "Nereus brings training in disability, rehabilitation and global mental health, years as a peer counsellor, and more than 30 leadership roles of his own. Coaching is not therapy and does not replace clinical care.",
-  "coachingCtaLabel": "Book a coaching call",
-  "bookTag": "the book",
-  "bookTitle": "Scars to *Strength*",
-  "bookSubtitle": "A journey of pain, healing and resilience. A motivational book on resilience, purpose and personal growth through adversity.",
-  "bookCover": "assets/photos/book-scars-to-strength.jpg",
-  "bookCtaLabel": "Get the book",
-  "bookCtaUrl": "#contact",
-  "startTag": "start here",
-  "startHeading": "Where do you begin?",
-  "closeLine": "You can lead from your scars, not in spite of them.",
-  "closeCtaLabel": "Book a coaching call",
-  "closeCtaUrl": "#contact",
-  "contactHeading": "Let’s talk.",
-  "contactText": "Tell Nereus what you are carrying, or what your event needs. For coaching, speaking and partnerships.",
-  "email": "",
+  "splitLeft": "Scars to",
+  "splitRight": "Strength",
+  "splitImage": "assets/photos/tedx-stage-invisible-cage.jpg",
+  "momentsHeading": "Moments from the work",
+  "closeHeading": "Let’s make a difference together",
+  "closeText": "I welcome speaking, mentorship, research and partnership opportunities.",
+  "about": {
+    "heading": "The man behind the mission",
+    "intro": "I am Nereus Mensah Gyasi, an African global mental health researcher, public speaker, youth advocate and social impact leader passionate about mental wellbeing, human potential and inclusive leadership.\n\nMy journey from personal challenges to academic excellence and global youth leadership has shaped my commitment to serving others.",
+    "image": "assets/photos/journey-2025-graduation.jpg",
+    "story": "These words from my valedictory speech capture the essence of my journey — where I have come from, who I am today, and who I aspire to become.\n\nI grew up in a home where adversity was familiar, but hope was never absent. In 2015, my father lost his sight, and in 2019, my mother suffered a stroke. As a young caregiver, I experienced firsthand the realities of disability, caregiving, financial hardship and emotional uncertainty.\n\nMy own journey with mental health began during my senior high school years, when I struggled with depression, which affected both my academic performance and my sense of self-worth. When the opportunity to pursue higher education came, my grandmother sold a piece of land to support my education. Sadly, she passed away just two months after my matriculation.\n\nThese experiences did more than shape my childhood; they influenced my understanding of life, informed my career choices and gave meaning to my purpose.\n\nMy decision to study Disability and Rehabilitation Studies at the Kwame Nkrumah University of Science and Technology (KNUST) was deeply personal. It was an opportunity to better understand the challenges I had witnessed within my own family and to become part of the solution.\n\nAt university, I discovered that education was not only a means of changing my circumstances but also a platform for transforming the lives of others. I embraced opportunities in leadership, advocacy, research and community service, serving as President of the Ghana Association of Disability and Rehabilitation Students, President of the Kufuor Scholars Program at KNUST, and Founding Chairperson of the HESA Research and Skills Development Committee, among other leadership roles.\n\nI became a Mastercard Foundation Scholar, a Kufuor Scholar and a recipient of several institutional and national honours, including the John Agyekum Kufuor Presidential Award and the Vice-Chancellor’s Student Excellence Award for All-Rounded Exemplary Student (Male).\n\nIn 2025, I graduated with First Class Honours, emerging as the Overall Best Graduating Student and Valedictorian of the KNUST College of Health Sciences.\n\nHowever, my journey has never been solely about personal achievements.\n\nMy experiences inspired me to establish the Nereus Support Network, an initiative dedicated to youth mental health, disability inclusion and empowerment, which has reached over 15,000 young people. Through my work with the Commonwealth Youth Council, I led the Are You Okay? campaign, which engaged young people across 56 countries.\n\nMy passion for innovation and accessible mental health support has taken me beyond Ghana. Through my work with SentraMind, I participated in international innovation platforms in Nairobi and Geneva, where our team received the Narratives of Hope Special Award at the global finals.\n\nAs an author and public speaker, I use storytelling, writing and meaningful conversations to inspire others to overcome adversity, develop their potential and lead purposeful lives. My books are an extension of this mission, reflecting my belief in the transformative power of knowledge, mindset and personal growth.\n\nToday, as I pursue further training in Global Mental Health, I continue to bring together my interests in mental health research, mindset development, leadership and social impact. I am particularly passionate about advancing youth mental health, promoting disability inclusion and empowering individuals and communities to thrive.\n\nLooking back, I have come to understand that healing is not about forgetting our past but learning how to grow beyond it. Our scars can become sources of strength, our struggles can become foundations for purpose, and our experiences can become instruments of transformation.\n\nMy story is not simply one of overcoming adversity. It is a story of healing, growth, leadership, service and becoming.\n\nAnd it is still being written.\n\nI believe that our backgrounds may shape the beginning of our stories, but they should never determine how those stories end.",
+    "awardsIntro": "My commitment to academic excellence, leadership, humanitarian service and social impact has been recognised through various institutional and national awards, honours and scholarships.",
+    "mission": "To empower individuals and communities through mental health education, mindset transformation, leadership development and evidence-informed social action.",
+    "vision": "A world where individuals can realise their potential, thrive mentally and lead meaningful change.",
+    "values": "Excellence\nEmpathy\nIntegrity\nInclusion\nService\nInnovation"
+  },
+  "coaching": {
+    "heading": "Grow with purpose. Lead with impact.",
+    "intro": "Through practical development opportunities and meaningful conversations, my approach connects personal growth, mental wellbeing and responsible leadership.",
+    "image": "assets/photos/tedx-speaking-2.jpg",
+    "coachingIntro": "Individual or group development, built around where you are now.",
+    "speakingIntro": "I speak to young people, institutions, organisations and communities, making conversations about wellbeing, growth and leadership relatable and practical.",
+    "speakingImage": "assets/photos/speaking-student-event.jpg",
+    "formats": "Keynotes, panels, workshops and training.",
+    "bio": "Nereus Mensah Gyasi is an emerging African leader, TEDx speaker, mindset and leadership coach, mental health researcher, author and youth advocate. He is the author of Scars to Strength and convener of the Scars to Strength Summit, a platform dedicated to resilience, healing, purpose and personal growth.\n\nA distinguished scholar, Nereus graduated with First Class Honours in Disability and Rehabilitation Studies from KNUST, emerging as the Overall Best Graduating Student and Valedictorian of the College of Health Sciences. He is a recipient of the John A. Kufuor Presidential Award, a Mastercard Foundation Scholar and a Kufuor Scholar.\n\nHaving held over 30 leadership roles across campus, national and international platforms, he founded the Nereus Support Network, which has reached over 15,000 young people. His international work includes youth mental health advocacy through the Commonwealth Youth Council and digital mental health innovation through SentraMind.\n\nNereus has delivered over 100 speaking engagements across conferences, churches, leadership programmes, radio discussions and international webinars. His speaking topics include mindset, leadership, mental health, resilience, disability inclusion, academic excellence and personal development.\n\nThrough storytelling, research and lived experience, he inspires individuals to overcome adversity, embrace their potential and lead purposeful lives."
+  },
+  "research": {
+    "heading": "Advancing global mental health",
+    "intro": "My research is driven by a commitment to advancing mental health, disability inclusion and evidence-informed solutions that improve individual and community wellbeing.\n\nThrough research, innovation and interdisciplinary collaboration, I seek to bridge the gap between scientific evidence, policy and practice, contributing to more accessible and inclusive mental health systems across Africa and beyond.",
+    "short": "My research is driven by a commitment to advancing mental health, disability inclusion and evidence-informed solutions that improve individual and community wellbeing.",
+    "image": "assets/photos/speaking-podium-geneva.jpg",
+    "orcid": "0009-0002-5132-1077",
+    "collab": "I welcome opportunities to collaborate with researchers, academic institutions, practitioners and organisations committed to advancing mental health and evidence-informed social change."
+  },
+  "impact": {
+    "heading": "Turning purpose into impact",
+    "intro": "I believe leadership is not defined by the positions we occupy, but by the lives we transform, the opportunities we create and the communities we empower.\n\nThrough youth leadership, mental health advocacy, disability inclusion, governance and social innovation, I am committed to creating meaningful and sustainable change at local, national and international levels.",
+    "other": "My leadership journey spans over 30 roles across academic, community, national and international platforms, reflecting my commitment to service, excellence, inclusion and youth development.",
+    "partner": "I welcome opportunities to collaborate with individuals, institutions and organisations committed to advancing youth empowerment, mental wellbeing, inclusive leadership and sustainable social change.",
+    "image": "assets/photos/journey-2026-geneva.jpg"
+  },
+  "resources": {
+    "heading": "Read. Learn. Grow.",
+    "intro": "Explore my books and video content designed to inspire personal growth, strengthen leadership, promote mental wellbeing and empower individuals to live purposeful lives.",
+    "youtube": "Join me for inspiring conversations, practical insights and thought-provoking discussions on mindset, leadership, mental health, resilience and personal development.",
+    "youtubeImage": "assets/photos/moment-tedx-limits.jpg",
+    "gallery": "Speaking, academic achievements, conferences, outreach and media coverage."
+  },
+  "contact": {
+    "heading": "Let’s connect",
+    "intro": "I welcome opportunities to collaborate, inspire, educate and create meaningful change.",
+    "endpoint": ""
+  },
+  "email": "gyasinereusmensah@gmail.com",
+  "cv": "assets/files/nereus-mensah-gyasi-cv.pdf",
+  "speakerProfile": "assets/files/nereus-mensah-gyasi-speaker-profile.pdf",
   "socials": [
     {
       "type": "linkedin",
       "url": "https://www.linkedin.com/in/nereus-mensah-gyasi"
+    },
+    {
+      "type": "instagram",
+      "url": "https://www.instagram.com/i_am_nereus1"
+    },
+    {
+      "type": "youtube",
+      "url": "https://youtube.com/@nereus_mensah_gyasi"
+    },
+    {
+      "type": "tiktok",
+      "url": "https://www.tiktok.com/@i_am_nereus1"
+    },
+    {
+      "type": "x",
+      "url": "https://x.com/i_am_nereus1"
     }
   ],
-  "blogIntro": "Notes on mindset, leadership and wellbeing.",
+  "care": "This website is not a clinical or emergency support service.",
   "seo": {
-    "title": "Nereus Mensah Gyasi | Mindset & Leadership Coach, Kumasi",
-    "description": "Nereus Mensah Gyasi is a mindset and leadership coach, TEDx speaker and author of Scars to Strength, helping young leaders in Ghana and beyond.",
-    "image": ""
+    "title": "Nereus Mensah Gyasi | Mindset & Leadership Coach, Researcher, Speaker",
+    "description": "Nereus Mensah Gyasi is a mindset and leadership coach, global mental health researcher, TEDx speaker and author of Scars to Strength, based in Kumasi, Ghana.",
+    "image": "assets/share.jpg"
   },
-  "problemLinkUrl": "#coaching",
-  "logosTag": "Trusted by",
-  "location": "Kumasi, Ghana",
   "draft": true,
-  "momentsTag": "moments",
-  "momentsHeading": "Moments from the journey."
+  "url": "https://ishmaelharrydeckor.github.io/nereus/"
 }
