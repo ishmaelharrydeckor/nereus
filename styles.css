@@ -223,6 +223,7 @@ h1{font-size:clamp(2.7rem,7vw,6.6rem);letter-spacing:-.05em;line-height:.95}
 .folds summary b{display:block;font-size:clamp(1.5rem,2.6vw,2.3rem);font-weight:600;letter-spacing:-.035em;line-height:1.1;color:var(--ink);margin-bottom:8px}
 .folds summary::after{content:"";flex:none;width:18px;height:18px;background:linear-gradient(var(--ink),var(--ink)) center/18px 2px no-repeat,linear-gradient(var(--ink),var(--ink)) center/2px 18px no-repeat}
 .folds [open] summary::after{background:linear-gradient(var(--ink),var(--ink)) center/18px 2px no-repeat}
+.asked{padding-top:0}.folds summary h3{font-size:clamp(1.2rem,1.7vw,1.5rem);font-weight:600;letter-spacing:-.025em;line-height:1.2;color:var(--ink)}
 .folds p{padding:0 60px 32px 0;font-size:1.12rem;max-width:56ch}
 .speak{background:var(--forest);color:#fff;padding-block:clamp(90px,14vh,160px)}
 .speak .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(40px,6vw,90px) clamp(40px,7vw,120px);align-items:center}

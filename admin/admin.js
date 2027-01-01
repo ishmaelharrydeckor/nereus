@@ -63,7 +63,7 @@ function createDemo() {
 }
 
 // ---------- data ----------
-const FILES = { site: {}, work: [], services: [], topics: [], interests: [], initiatives: [], awards: [], books: [], videos: [], moments: [], logos: [], testimonials: [], posts: [] };
+const FILES = { site: {}, work: [], services: [], questions: [], topics: [], interests: [], initiatives: [], awards: [], books: [], videos: [], moments: [], logos: [], testimonials: [], posts: [] };
 async function loadAll() {
   await Promise.all(Object.entries(FILES).map(async ([name, fallback]) => {
     store[name] = await gh.readJson(`content/${name}.json`, fallback);
@@ -290,6 +290,16 @@ const COLLECTIONS = {
       { k: 'title', t: 'text', label: 'Service name', req: 1 },
       { k: 'line', t: 'text', label: 'Short line' },
       { k: 'text', t: 'textarea', label: 'Full description', rows: 3 },
+    ],
+  },
+  questions: {
+    name: 'questions', label: 'Questions', one: 'question',
+    hint: 'Shown at the end of the coaching page. Visitors open each one to read the answer.',
+    title: (i) => i.question, sub: (i) => i.answer,
+    blank: () => ({"question": "", "answer": ""}),
+    fields: [
+      { k: 'question', t: 'text', label: 'Question', req: 1 },
+      { k: 'answer', t: 'textarea', label: 'Answer', rows: 4 },
     ],
   },
   topics: {
@@ -703,7 +713,7 @@ function profileView() {
 }
 
 // ---------- shell ----------
-const TABS = [['profile', 'Pages and text'], ['work', 'What I do'], ['services', 'Coaching'], ['topics', 'Speaking topics'], ['interests', 'Research interests'], ['initiatives', 'Impact'], ['awards', 'Awards'], ['books', 'Books'], ['videos', 'Videos'], ['moments', 'Photo grid'], ['logos', 'Organisations'], ['testimonials', 'Testimonials'], ['posts', 'Blog']];
+const TABS = [['profile', 'Pages and text'], ['work', 'What I do'], ['services', 'Coaching'], ['questions', 'Questions'], ['topics', 'Speaking topics'], ['interests', 'Research interests'], ['initiatives', 'Impact'], ['awards', 'Awards'], ['books', 'Books'], ['videos', 'Videos'], ['moments', 'Photo grid'], ['logos', 'Organisations'], ['testimonials', 'Testimonials'], ['posts', 'Blog']];
 
 function render() {
   const main = h('div', { class: 'main' });

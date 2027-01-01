@@ -15,8 +15,8 @@ const read = (name, fallback = []) => {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (err) { throw new Error(`content/${name}.json is not valid JSON: ${err.message}`); }
 };
 const site = read('site', {});
-const [work, services, topics, interests, initiatives, awards, books, videos, logos, moments, testimonials] =
-  ['work', 'services', 'topics', 'interests', 'initiatives', 'awards', 'books', 'videos', 'logos', 'moments', 'testimonials'].map((n) => read(n));
+const [work, services, topics, interests, initiatives, awards, books, videos, logos, moments, testimonials, questions] =
+  ['work', 'services', 'topics', 'interests', 'initiatives', 'awards', 'books', 'videos', 'logos', 'moments', 'testimonials', 'questions'].map((n) => read(n));
 const posts = read('posts').filter((p) => p?.title && !p.draft).sort((a, b) => String(b.date).localeCompare(String(a.date)));
 
 // ---------- helpers ----------
@@ -84,6 +84,7 @@ const person = {
 const website = { '@type': 'WebSite', '@id': `${SITE}#website`, url: SITE, name: site.name, inLanguage: 'en-GB', publisher: { '@id': person['@id'] } };
 const offers = () => [...services.map((s) => ({ '@type': 'Service', name: s.title, description: s.text, serviceType: 'Coaching and mentorship', provider: { '@id': person['@id'] }, url: `${SITE}coaching-speaking/#coaching` })),
   { '@type': 'Service', name: 'Speaking and training', description: site.coaching.speakingIntro, serviceType: 'Public speaking', provider: { '@id': person['@id'] }, url: `${SITE}coaching-speaking/#speaking` }];
+const answers = () => (asked.length ? [{ '@type': 'FAQPage', '@id': `${SITE}coaching-speaking/#questions`, mainEntity: asked.map((q) => ({ '@type': 'Question', name: q.question, acceptedAnswer: { '@type': 'Answer', text: q.answer } })) }] : []);
 const bookData = () => books.map((b) => ({ '@type': 'Book', name: b.title, description: b.text, ...(b.isbn ? { isbn: b.isbn } : {}), ...(b.image ? { image: SITE + b.image } : {}), [/^co-author/i.test(b.credit || '') ? 'contributor' : 'author']: { '@id': person['@id'] }, inLanguage: 'en' }));
 const crumbs = (slug, here) => ({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: NAV.find(([s]) => s === slug.split('/')[0])?.[1] || (slug === 'privacy' ? 'Privacy notice' : 'Writing'), item: slug.includes('/') ? `${SITE}${slug.split('/')[0]}/` : here }] });
 
@@ -280,6 +281,7 @@ function about(base) {
 }
 
 // ---------- coaching & speaking ----------
+const asked = questions.filter((q) => q?.question && q.answer);
 function coaching(base) {
   const c = site.coaching;
   return `<section class="top wide-top">
@@ -310,7 +312,12 @@ function coaching(base) {
     ${paras(c.bio)}
     ${exists(site.speakerProfile) ? `<a class="btn" href="${esc(to(site.speakerProfile, base))}" target="_blank" rel="noopener">Download speaker profile (PDF)</a>` : ''}
   </div>
-</section>`;
+</section>${asked.length ? `
+
+<section class="coach asked wrap" id="questions">
+  <div class="side"><h2>Questions people ask</h2></div>
+  <div class="folds">${asked.map((q) => `<details><summary><h3>${esc(q.question)}</h3></summary><p>${esc(q.answer)}</p></details>`).join('')}</div>
+</section>` : ''}`;
 }
 
 // ---------- research ----------
@@ -450,7 +457,7 @@ const plain = (base) => foot(base);
 const meta = (slug, title, description) => ({ title: seo.pages?.[slug]?.title || title, description: seo.pages?.[slug]?.description || description });
 write('', { title: site.seo.title, description: site.seo.description, main: home, footer: (b) => foot(b, { heading: site.closeHeading, text: site.closeText, big: true }) });
 write('about', { ...meta('about', t('About'), lines(site.about.intro)[0]), main: about, footer: (b) => foot(b, { heading: 'Want to work together?', text: site.closeText, label: 'Work with me' }) });
-write('coaching-speaking', { ...meta('coaching-speaking', t('Coaching & Speaking'), site.coaching.intro), data: offers(), main: coaching, footer: (b) => foot(b, { heading: 'Planning an event?', text: 'Tell me the date, the audience and what you want people to leave with.', label: 'Book me to speak', type: 'speaking' }) });
+write('coaching-speaking', { ...meta('coaching-speaking', t('Coaching & Speaking'), site.coaching.intro), data: [...offers(), ...answers()], main: coaching, footer: (b) => foot(b, { heading: 'Planning an event?', text: 'Tell me the date, the audience and what you want people to leave with.', label: 'Book me to speak', type: 'speaking' }) });
 write('research', { ...meta('research', t('Research'), site.research.short), main: research, footer: (b) => foot(b, { heading: 'Research collaboration', text: site.research.collab, label: 'Let’s collaborate', type: 'research' }) });
 write('impact', { ...meta('impact', t('Leadership & Impact'), lines(site.impact.intro)[1] || site.impact.heading), main: impact, footer: (b) => foot(b, { heading: 'Let’s create impact together', text: site.impact.partner, label: 'Partner with me', type: 'partnership' }) });
 write('resources', { ...meta('resources', t('Resources'), site.resources.intro), data: bookData(), main: resources, footer: (b) => foot(b, { heading: 'Media enquiries', text: 'For interviews, features and photographs.', label: 'Get in touch', type: 'media' }) });
