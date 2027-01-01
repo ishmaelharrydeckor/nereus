@@ -1,0 +1,596 @@
+{
+ "assets/logos/commonwealth-youth-council.png": {
+  "md5": "246445c34c9e29bf791d1af691227172",
+  "files": [
+   [
+    "assets/web/logo-commonwealth-youth-council-165.webp",
+    165
+   ]
+  ]
+ },
+ "assets/logos/gmhan.png": {
+  "md5": "d21d4649654ef4b751c7fc8e4f9be51b",
+  "files": [
+   [
+    "assets/web/logo-gmhan-480.webp",
+    480
+   ]
+  ]
+ },
+ "assets/logos/kath.png": {
+  "md5": "286b832109601e6c72d7b01541f32882",
+  "files": [
+   [
+    "assets/web/logo-kath-200.webp",
+    200
+   ]
+  ]
+ },
+ "assets/logos/knust.png": {
+  "md5": "4f80327d7bfe596c48afb1deb0db92da",
+  "files": [
+   [
+    "assets/web/logo-knust-135.webp",
+    135
+   ]
+  ]
+ },
+ "assets/logos/kufuor-foundation.png": {
+  "md5": "70895fb31fb25b4a91789f50c0251d02",
+  "files": [
+   [
+    "assets/web/logo-kufuor-foundation-198.webp",
+    198
+   ]
+  ]
+ },
+ "assets/logos/mastercard-foundation.png": {
+  "md5": "cd2178733a6c6834fc50ffdce0e3f688",
+  "files": [
+   [
+    "assets/web/logo-mastercard-foundation-213.webp",
+    213
+   ]
+  ]
+ },
+ "assets/logos/nereus-support-network.png": {
+  "md5": "394ad1de90fc859d60126f0eea3f76b2",
+  "files": [
+   [
+    "assets/web/logo-nereus-support-network-275.webp",
+    275
+   ]
+  ]
+ },
+ "assets/logos/paymha.png": {
+  "md5": "0d16b4e79aaa733453616bd2ffa9d842",
+  "files": [
+   [
+    "assets/web/logo-paymha-243.webp",
+    243
+   ]
+  ]
+ },
+ "assets/logos/sentramind.png": {
+  "md5": "6aa06b2d7444f00cd2d92dd7e1d7bf42",
+  "files": [
+   [
+    "assets/web/logo-sentramind-165.webp",
+    165
+   ]
+  ]
+ },
+ "assets/logos/youth-parliament-ghana.png": {
+  "md5": "85cf2ec7ce67d80a3d9600eb92a14d9c",
+  "files": [
+   [
+    "assets/web/logo-youth-parliament-ghana-163.webp",
+    163
+   ]
+  ]
+ },
+ "assets/photos/book-rebuild.jpg": {
+  "md5": "5c6d288b5cc629ee897b66e38516a456",
+  "files": [
+   [
+    "assets/web/book-rebuild-480.webp",
+    480
+   ],
+   [
+    "assets/web/book-rebuild-800.webp",
+    800
+   ],
+   [
+    "assets/web/book-rebuild-1038.webp",
+    1038
+   ]
+  ]
+ },
+ "assets/photos/book-scars-to-strength.jpg": {
+  "md5": "8ddb824edd0181591a35ec0757b8de7b",
+  "files": [
+   [
+    "assets/web/book-scars-to-strength-480.webp",
+    480
+   ],
+   [
+    "assets/web/book-scars-to-strength-800.webp",
+    800
+   ],
+   [
+    "assets/web/book-scars-to-strength-1080.webp",
+    1080
+   ]
+  ]
+ },
+ "assets/photos/cyc-are-you-ok.jpg": {
+  "md5": "6e77ab274cead1f487abf2bab3eaddc3",
+  "files": [
+   [
+    "assets/web/cyc-are-you-ok-480.webp",
+    480
+   ],
+   [
+    "assets/web/cyc-are-you-ok-800.webp",
+    800
+   ],
+   [
+    "assets/web/cyc-are-you-ok-1400.webp",
+    1400
+   ]
+  ]
+ },
+ "assets/photos/geneva-award.jpg": {
+  "md5": "7c893a3446a8c92140b77c96ecf2fc89",
+  "files": [
+   [
+    "assets/web/geneva-award-480.webp",
+    480
+   ],
+   [
+    "assets/web/geneva-award-800.webp",
+    800
+   ],
+   [
+    "assets/web/geneva-award-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "assets/photos/journey-2025-graduation.jpg": {
+  "md5": "d35460b1fba66efea8ceff0f6f1a08d1",
+  "files": [
+   [
+    "assets/web/journey-2025-graduation-480.webp",
+    480
+   ],
+   [
+    "assets/web/journey-2025-graduation-800.webp",
+    800
+   ],
+   [
+    "assets/web/journey-2025-graduation-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "assets/photos/journey-2026-geneva.jpg": {
+  "md5": "ae9cccdce31eca91851667993d4d9476",
+  "files": [
+   [
+    "assets/web/journey-2026-geneva-480.webp",
+    480
+   ],
+   [
+    "assets/web/journey-2026-geneva-800.webp",
+    800
+   ],
+   [
+    "assets/web/journey-2026-geneva-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "assets/photos/kufuor-certificate.jpg": {
+  "md5": "480631ef5dcd4f602a84ca563ab7e067",
+  "files": [
+   [
+    "assets/web/kufuor-certificate-480.webp",
+    480
+   ],
+   [
+    "assets/web/kufuor-certificate-800.webp",
+    800
+   ],
+   [
+    "assets/web/kufuor-certificate-1440.webp",
+    1440
+   ]
+  ]
+ },
+ "assets/photos/kufuor-graduate.jpg": {
+  "md5": "9365a737a1bdfcd420e7a2f4769325ab",
+  "files": [
+   [
+    "assets/web/kufuor-graduate-480.webp",
+    480
+   ],
+   [
+    "assets/web/kufuor-graduate-800.webp",
+    800
+   ],
+   [
+    "assets/web/kufuor-graduate-960.webp",
+    960
+   ]
+  ]
+ },
+ "assets/photos/leading-workshop.jpg": {
+  "md5": "db45b8f2e5f20b513504ca608c4de581",
+  "files": [
+   [
+    "assets/web/leading-workshop-480.webp",
+    480
+   ],
+   [
+    "assets/web/leading-workshop-800.webp",
+    800
+   ],
+   [
+    "assets/web/leading-workshop-1203.webp",
+    1203
+   ]
+  ]
+ },
+ "assets/photos/moment-award.jpg": {
+  "md5": "ed71207bd0e23c8a75336db91e85a288",
+  "files": [
+   [
+    "assets/web/moment-award-480.webp",
+    480
+   ],
+   [
+    "assets/web/moment-award-800.webp",
+    800
+   ],
+   [
+    "assets/web/moment-award-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "assets/photos/moment-nairobi-team.jpg": {
+  "md5": "6d3ecd351bd921f210f5e6a0e8185452",
+  "files": [
+   [
+    "assets/web/moment-nairobi-team-480.webp",
+    480
+   ],
+   [
+    "assets/web/moment-nairobi-team-800.webp",
+    800
+   ],
+   [
+    "assets/web/moment-nairobi-team-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "assets/photos/moment-outreach.jpg": {
+  "md5": "25a988af1425510b032bbcd5c3c1ddcc",
+  "files": [
+   [
+    "assets/web/moment-outreach-480.webp",
+    480
+   ],
+   [
+    "assets/web/moment-outreach-800.webp",
+    800
+   ],
+   [
+    "assets/web/moment-outreach-960.webp",
+    960
+   ]
+  ]
+ },
+ "assets/photos/moment-panel-green-suit.jpg": {
+  "md5": "c3f9080a3e7d4e0279f55b75222ed5fc",
+  "files": [
+   [
+    "assets/web/moment-panel-green-suit-480.webp",
+    480
+   ],
+   [
+    "assets/web/moment-panel-green-suit-853.webp",
+    853
+   ]
+  ]
+ },
+ "assets/photos/moment-pitch.jpg": {
+  "md5": "27e30dec1ed180ce48f726fade885012",
+  "files": [
+   [
+    "assets/web/moment-pitch-480.webp",
+    480
+   ],
+   [
+    "assets/web/moment-pitch-800.webp",
+    800
+   ],
+   [
+    "assets/web/moment-pitch-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "assets/photos/moment-tedx-limits.jpg": {
+  "md5": "6575763dea9fb0fec3ef71e3b0a72185",
+  "files": [
+   [
+    "assets/web/moment-tedx-limits-480.webp",
+    480
+   ],
+   [
+    "assets/web/moment-tedx-limits-800.webp",
+    800
+   ],
+   [
+    "assets/web/moment-tedx-limits-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "assets/photos/moment-tedx-team.jpg": {
+  "md5": "656da200e9076ba3be4402d5296f5823",
+  "files": [
+   [
+    "assets/web/moment-tedx-team-480.webp",
+    480
+   ],
+   [
+    "assets/web/moment-tedx-team-800.webp",
+    800
+   ],
+   [
+    "assets/web/moment-tedx-team-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "assets/photos/moment-youth-panel.jpg": {
+  "md5": "8bc3088e71d2548a84bdc49b4acb67eb",
+  "files": [
+   [
+    "assets/web/moment-youth-panel-480.webp",
+    480
+   ],
+   [
+    "assets/web/moment-youth-panel-800.webp",
+    800
+   ],
+   [
+    "assets/web/moment-youth-panel-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "assets/photos/portrait-blue-smile.jpg": {
+  "md5": "5f3cc3ef745bc6d76a4e018e5bd34bb4",
+  "files": [
+   [
+    "assets/web/portrait-blue-smile-480.webp",
+    480
+   ],
+   [
+    "assets/web/portrait-blue-smile-854.webp",
+    854
+   ]
+  ]
+ },
+ "assets/photos/portrait-blue-think.jpg": {
+  "md5": "ba2e007c6e2604908978f12fc1e3e7d6",
+  "files": [
+   [
+    "assets/web/portrait-blue-think-480.webp",
+    480
+   ],
+   [
+    "assets/web/portrait-blue-think-926.webp",
+    926
+   ]
+  ]
+ },
+ "assets/photos/portrait-green-nsn.jpg": {
+  "md5": "f2badf961322c0430d44f2b65b3f5f97",
+  "files": [
+   [
+    "assets/web/portrait-green-nsn-480.webp",
+    480
+   ],
+   [
+    "assets/web/portrait-green-nsn-853.webp",
+    853
+   ]
+  ]
+ },
+ "assets/photos/portrait-navy-walk.jpg": {
+  "md5": "cc4f9bd5ca6500fdcdddc67330377fe5",
+  "files": [
+   [
+    "assets/web/portrait-navy-walk-480.webp",
+    480
+   ],
+   [
+    "assets/web/portrait-navy-walk-853.webp",
+    853
+   ]
+  ]
+ },
+ "assets/photos/research-poster.jpg": {
+  "md5": "25eade868c0fc078aaaabc41d0eabc43",
+  "files": [
+   [
+    "assets/web/research-poster-480.webp",
+    480
+   ],
+   [
+    "assets/web/research-poster-800.webp",
+    800
+   ],
+   [
+    "assets/web/research-poster-1200.webp",
+    1200
+   ]
+  ]
+ },
+ "assets/photos/scars-to-strength-launch.jpg": {
+  "md5": "0f4f2daa7da2cb2c92f6132142e0dc56",
+  "files": [
+   [
+    "assets/web/scars-to-strength-launch-480.webp",
+    480
+   ],
+   [
+    "assets/web/scars-to-strength-launch-800.webp",
+    800
+   ],
+   [
+    "assets/web/scars-to-strength-launch-1700.webp",
+    1700
+   ]
+  ]
+ },
+ "assets/photos/speaking-geneva.jpg": {
+  "md5": "80253f097e13f4f2b6c082237726badb",
+  "files": [
+   [
+    "assets/web/speaking-geneva-480.webp",
+    480
+   ],
+   [
+    "assets/web/speaking-geneva-800.webp",
+    800
+   ],
+   [
+    "assets/web/speaking-geneva-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "assets/photos/speaking-podium-un-kenya.jpg": {
+  "md5": "2153f7688e72fc98f67c95efd74db9d7",
+  "files": [
+   [
+    "assets/web/speaking-podium-un-kenya-480.webp",
+    480
+   ],
+   [
+    "assets/web/speaking-podium-un-kenya-800.webp",
+    800
+   ],
+   [
+    "assets/web/speaking-podium-un-kenya-960.webp",
+    960
+   ]
+  ]
+ },
+ "assets/photos/speaking-podium.jpg": {
+  "md5": "63ab7a4357e44d1199cc1cdb896a2821",
+  "files": [
+   [
+    "assets/web/speaking-podium-480.webp",
+    480
+   ],
+   [
+    "assets/web/speaking-podium-854.webp",
+    854
+   ]
+  ]
+ },
+ "assets/photos/speaking-student-event.jpg": {
+  "md5": "274ab687c718622ed72962d81beaccf6",
+  "files": [
+   [
+    "assets/web/speaking-student-event-480.webp",
+    480
+   ],
+   [
+    "assets/web/speaking-student-event-853.webp",
+    853
+   ]
+  ]
+ },
+ "assets/photos/tedx-speaking-1.jpg": {
+  "md5": "84d7def6e524b54c2799bca5479784f3",
+  "files": [
+   [
+    "assets/web/tedx-speaking-1-480.webp",
+    480
+   ],
+   [
+    "assets/web/tedx-speaking-1-854.webp",
+    854
+   ]
+  ]
+ },
+ "assets/photos/tedx-speaking-2.jpg": {
+  "md5": "ec7c5c85bc4112a4a845bbb10172d7a0",
+  "files": [
+   [
+    "assets/web/tedx-speaking-2-480.webp",
+    480
+   ],
+   [
+    "assets/web/tedx-speaking-2-854.webp",
+    854
+   ]
+  ]
+ },
+ "assets/photos/tedx-speaking-3.jpg": {
+  "md5": "1fed50726c5e738ae2ab5a3b7cfa0497",
+  "files": [
+   [
+    "assets/web/tedx-speaking-3-480.webp",
+    480
+   ],
+   [
+    "assets/web/tedx-speaking-3-854.webp",
+    854
+   ]
+  ]
+ },
+ "assets/photos/tedx-stage-invisible-cage.jpg": {
+  "md5": "fe8fdebfd4936fcf6eac9a75ada9149f",
+  "files": [
+   [
+    "assets/web/tedx-stage-invisible-cage-480.webp",
+    480
+   ],
+   [
+    "assets/web/tedx-stage-invisible-cage-800.webp",
+    800
+   ],
+   [
+    "assets/web/tedx-stage-invisible-cage-1280.webp",
+    1280
+   ]
+  ]
+ },
+ "assets/photos/youth-parliament-flyer.jpg": {
+  "md5": "88c88260257d28e28e4afd43c68dc1a6",
+  "files": [
+   [
+    "assets/web/youth-parliament-flyer-480.webp",
+    480
+   ],
+   [
+    "assets/web/youth-parliament-flyer-800.webp",
+    800
+   ],
+   [
+    "assets/web/youth-parliament-flyer-1000.webp",
+    1000
+   ]
+  ]
+ }
+}

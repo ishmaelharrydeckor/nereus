@@ -46,12 +46,17 @@ function size(p) {
   return null;
 }
 const dims = (src) => { const d = src && !isUrl(src) ? size(src) : null; return d ? ` width="${d[0]}" height="${d[1]}"` : ''; };
+// smaller WebP copies made by src/images.py; ignored when the original has changed since
+const web = (() => { try { return JSON.parse(fs.readFileSync(path.join(root, 'assets/web/index.json'), 'utf8')); } catch { return {}; } })();
+const copies = (src) => { const w = web[src]; return w && exists(src) && crypto.createHash('md5').update(fs.readFileSync(path.join(root, src))).digest('hex') === w.md5 ? w.files : []; };
+// wide photos are often cropped to a tall frame on phones, so ask for enough width to stay sharp
+const srcset = (src, base) => { const c = copies(src), d = c.length && size(src); return d ? ` srcset="${c.map(([f, w]) => `${esc(to(f, base))} ${w}w`).join(', ')}" sizes="(max-width:860px) ${Math.max(100, Math.round(110 * d[0] / d[1]))}vw, 100vw"` : ''; };
 // where the face is in each photo, so cropping never cuts a head off (content/focus.json)
 const focus = read('focus', {});
 const img = (src, alt, base, attr = '') => {
   if (!src) return '';
   const at = focus[src.split('/').pop()];
-  return `<img src="${esc(to(src, base))}" alt="${esc(alt)}" loading="lazy"${dims(src)}${at ? ` style="object-position:${esc(at)}"` : ''}${attr}>`;
+  return `<img src="${esc(to(src, base))}" alt="${esc(alt)}" loading="lazy"${srcset(src, base)}${dims(src)}${at ? ` style="object-position:${esc(at)}"` : ''}${attr}>`;
 };
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const fmtDate = (d = '') => { const m = String(d).match(/^(\d{4})-(\d{2})(?:-(\d{2}))?$/); return m ? `${m[3] ? `${+m[3]} ` : ''}${MONTHS[m[2] - 1]} ${m[1]}` : esc(d); };
@@ -61,6 +66,26 @@ const youtube = (site.socials || []).find((s) => s.type === 'youtube')?.url;
 const SOCIAL = { linkedin: 'LinkedIn', instagram: 'Instagram', youtube: 'YouTube', tiktok: 'TikTok', x: 'X', facebook: 'Facebook' };
 const socialLinks = () => (site.socials || []).filter((s) => SOCIAL[s.type] && s.url).map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${SOCIAL[s.type]}</a>`).join('');
 const TYPES = [['speaking', 'Speaking & Training'], ['coaching', 'Coaching & Mentorship'], ['research', 'Research Collaboration'], ['partnership', 'Partnership'], ['media', 'Media & Interviews'], ['other', 'Other']];
+
+// the two main font files, as named in styles.css, fetched early so the big name never waits
+const FONTS = [...fs.readFileSync(path.join(root, 'styles.css'), 'utf8').matchAll(/\/\* preload \*\/[^}]*?url\(([^)]+)\)/g)].map((m) => m[1]);
+
+// ---------- facts for search engines and AI tools (schema.org), all from content/*.json ----------
+const SITE = String(site.url || '').replace(/\/?$/, '/');
+const seo = site.seo || {};
+const person = {
+  '@type': 'Person', '@id': `${SITE}#person`, name: site.name, url: SITE, image: SITE + (seo.photo || seo.image), description: seo.description,
+  jobTitle: seo.jobs, knowsAbout: seo.topics, email: site.email,
+  address: { '@type': 'PostalAddress', addressLocality: 'Kumasi', addressCountry: 'GH' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Kwame Nkrumah University of Science and Technology (KNUST)', url: 'https://www.knust.edu.gh/' },
+  award: awards.filter((a) => a.featured).map((a) => [a.title, a.org, a.year].filter(Boolean).join(', ')),
+  sameAs: [...(site.socials || []).map((s) => s.url), ...(site.research?.orcid ? [`https://orcid.org/${site.research.orcid}`] : []), ...(seo.profiles || [])].filter(Boolean),
+};
+const website = { '@type': 'WebSite', '@id': `${SITE}#website`, url: SITE, name: site.name, inLanguage: 'en-GB', publisher: { '@id': person['@id'] } };
+const offers = () => [...services.map((s) => ({ '@type': 'Service', name: s.title, description: s.text, serviceType: 'Coaching and mentorship', provider: { '@id': person['@id'] }, url: `${SITE}coaching-speaking/#coaching` })),
+  { '@type': 'Service', name: 'Speaking and training', description: site.coaching.speakingIntro, serviceType: 'Public speaking', provider: { '@id': person['@id'] }, url: `${SITE}coaching-speaking/#speaking` }];
+const bookData = () => books.map((b) => ({ '@type': 'Book', name: b.title, description: b.text, ...(b.isbn ? { isbn: b.isbn } : {}), ...(b.image ? { image: SITE + b.image } : {}), [/^co-author/i.test(b.credit || '') ? 'contributor' : 'author']: { '@id': person['@id'] }, inLanguage: 'en' }));
+const crumbs = (slug, here) => ({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: NAV.find(([s]) => s === slug.split('/')[0])?.[1] || (slug === 'privacy' ? 'Privacy notice' : 'Writing'), item: slug.includes('/') ? `${SITE}${slug.split('/')[0]}/` : here }] });
 
 // ---------- frame ----------
 const NAV = [['', 'Home'], ['about', 'About'], ['coaching-speaking', 'Coaching & Speaking'], ['research', 'Research'], ['impact', 'Impact'], ['resources', 'Resources'], ['contact', 'Contact']];
@@ -92,8 +117,10 @@ function foot(base, { heading, text, label, type, big } = {}) {
   </div>
 </footer>`;
 }
-function page({ slug, title, description, main, footer, hero = false, noindex = false, depth = 1 }) {
+function page({ slug, title, description, main, footer, hero = false, noindex = false, depth = 1, data = [] }) {
   const base = slug ? '../'.repeat(depth) : '';
+  const here = SITE + (slug ? `${slug}/` : '');
+  const ld = { '@context': 'https://schema.org', '@graph': [person, website, { '@type': slug === 'contact' ? 'ContactPage' : slug === 'about' ? 'ProfilePage' : 'WebPage', '@id': `${here}#page`, url: here, name: title, description, inLanguage: 'en-GB', isPartOf: { '@id': website['@id'] }, [slug === 'about' ? 'mainEntity' : 'about']: { '@id': person['@id'] } }, ...(slug ? [crumbs(slug, here)] : []), ...data] };
   const share = site.seo?.image && site.url ? `\n<meta property="og:image" content="${esc(site.url.replace(/\/?$/, '/') + site.seo.image)}">\n<meta name="twitter:card" content="summary_large_image">` : '';
   return `<!doctype html>
 <html lang="en-GB">
@@ -104,14 +131,17 @@ function page({ slug, title, description, main, footer, hero = false, noindex = 
 <meta name="description" content="${esc(description)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:type" content="website">${share}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(site.name)}">
+<meta property="og:url" content="${esc(here)}">${share}
+<link rel="canonical" href="${esc(here)}">
 <meta name="theme-color" content="#132f2a">
 ${noindex || site.draft ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
+${FONTS.map((f) => `<link rel="preload" href="${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('anim');setTimeout(function(){window.motionReady||document.documentElement.classList.remove('anim')},3500)}</script>
 <link rel="stylesheet" href="${base}styles.css?v=${ver}">
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head>
 <body class="${slug ? `p-${slug.split('/')[0]}` : 'p-home'}">
 ${nav(base, slug.split('/')[0])}
@@ -134,7 +164,7 @@ const bento = (base) => {
   return `<div class="bento">${moments.filter((m) => m?.image).map((m) => `<figure${sizes.includes(m.size) ? ` class="${m.size}"` : ''}>${img(m.image, m.alt || m.caption, base)}${m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : ''}</figure>`).join('')}</div>`;
 };
 const marquee = (base) => {
-  const row = logos.filter((l) => l?.name).map((l) => `<span>${l.logo ? `<img src="${esc(to(l.logo, base))}" alt="${esc(l.name)}">` : esc(l.name)}</span>`).join('');
+  const row = logos.filter((l) => l?.name).map((l) => `<span>${l.logo ? `<img src="${esc(to(copies(l.logo)[0]?.[0] || l.logo, base))}" alt="${esc(l.name)}"${dims(copies(l.logo)[0]?.[0] || l.logo)} fetchpriority="low" decoding="async">` : esc(l.name)}</span>`).join('');
   return row ? `<section class="with" aria-label="Organisations I have worked with"><div>${row}</div><div aria-hidden="true">${row}</div></section>` : '';
 };
 const voices = (base) => {
@@ -188,7 +218,7 @@ ${lead ? `<section class="reach">
   </div>
 </section>` : ''}
 
-<section class="split"><div class="pin"><h2><span>${esc(site.splitLeft)}</span><span class="window">${img(site.splitImage, '', base)}</span><span>${esc(site.splitRight)}</span></h2></div></section>
+<section class="split"><div class="pin"><h2><span>${esc(site.splitLeft)}</span> <span class="window">${img(site.splitImage, '', base)}</span> <span>${esc(site.splitRight)}</span></h2></div></section>
 ${books[0] ? `<section class="book">
   ${img(books[0].image, `${books[0].title}, book cover`, base)}
   <div><p>${esc(books[0].text)}</p><a class="btn gold" href="${base}resources/">See my books</a></div>
@@ -312,7 +342,7 @@ ${p.image ? `<figure class="far">${img(p.image, 'Nereus at the avenue of flags o
 <section class="inits">${initiatives.map((n) => `
   <article class="wrap${n.image ? ' pic' : ''}">
     <h2>${esc(n.name)}</h2>
-    <div>${n.logo ? img(n.logo, `${n.name} logo`, base).replace('<img', '<img class="logo"') : ''}<p class="role">${esc(n.role)}</p><p>${esc(n.text)}</p></div>
+    <div>${n.logo ? img(copies(n.logo)[0]?.[0] || n.logo, `${n.name} logo`, base).replace('<img', '<img class="logo"') : ''}<p class="role">${esc(n.role)}</p><p>${esc(n.text)}</p></div>
     ${n.image ? `<figure${n.whole ? ` class="whole${(size(n.image) || [1, 0])[1] > (size(n.image) || [1, 0])[0] ? ' upright' : ''}"` : ''}>${img(n.image, n.alt, base)}</figure>` : ''}
   </article>`).join('')}
 </section>
@@ -416,13 +446,15 @@ const write = (slug, opt) => {
 };
 const t = (x) => `${x} | ${site.name}`;
 const plain = (base) => foot(base);
+// search title and description per page (content/site.json, seo.pages)
+const meta = (slug, title, description) => ({ title: seo.pages?.[slug]?.title || title, description: seo.pages?.[slug]?.description || description });
 write('', { title: site.seo.title, description: site.seo.description, main: home, footer: (b) => foot(b, { heading: site.closeHeading, text: site.closeText, big: true }) });
-write('about', { title: t('About'), description: lines(site.about.intro)[0], main: about, footer: (b) => foot(b, { heading: 'Want to work together?', text: site.closeText, label: 'Work with me' }) });
-write('coaching-speaking', { title: t('Coaching & Speaking'), description: site.coaching.intro, main: coaching, footer: (b) => foot(b, { heading: 'Planning an event?', text: 'Tell me the date, the audience and what you want people to leave with.', label: 'Book me to speak', type: 'speaking' }) });
-write('research', { title: t('Research'), description: site.research.short, main: research, footer: (b) => foot(b, { heading: 'Research collaboration', text: site.research.collab, label: 'Let’s collaborate', type: 'research' }) });
-write('impact', { title: t('Leadership & Impact'), description: lines(site.impact.intro)[1] || site.impact.heading, main: impact, footer: (b) => foot(b, { heading: 'Let’s create impact together', text: site.impact.partner, label: 'Partner with me', type: 'partnership' }) });
-write('resources', { title: t('Resources'), description: site.resources.intro, main: resources, footer: (b) => foot(b, { heading: 'Media enquiries', text: 'For interviews, features and photographs.', label: 'Get in touch', type: 'media' }) });
-write('contact', { title: t('Contact'), description: site.contact.intro, main: contact, footer: plain });
+write('about', { ...meta('about', t('About'), lines(site.about.intro)[0]), main: about, footer: (b) => foot(b, { heading: 'Want to work together?', text: site.closeText, label: 'Work with me' }) });
+write('coaching-speaking', { ...meta('coaching-speaking', t('Coaching & Speaking'), site.coaching.intro), data: offers(), main: coaching, footer: (b) => foot(b, { heading: 'Planning an event?', text: 'Tell me the date, the audience and what you want people to leave with.', label: 'Book me to speak', type: 'speaking' }) });
+write('research', { ...meta('research', t('Research'), site.research.short), main: research, footer: (b) => foot(b, { heading: 'Research collaboration', text: site.research.collab, label: 'Let’s collaborate', type: 'research' }) });
+write('impact', { ...meta('impact', t('Leadership & Impact'), lines(site.impact.intro)[1] || site.impact.heading), main: impact, footer: (b) => foot(b, { heading: 'Let’s create impact together', text: site.impact.partner, label: 'Partner with me', type: 'partnership' }) });
+write('resources', { ...meta('resources', t('Resources'), site.resources.intro), data: bookData(), main: resources, footer: (b) => foot(b, { heading: 'Media enquiries', text: 'For interviews, features and photographs.', label: 'Get in touch', type: 'media' }) });
+write('contact', { ...meta('contact', t('Contact'), site.contact.intro), main: contact, footer: plain });
 write('privacy', { title: t('Privacy notice'), description: 'How enquiries sent through this website are handled.', main: privacy, footer: plain });
 if (posts.length) {
   write('blog', { title: t('Writing'), description: 'Articles and posts.', main: blog, footer: plain });
@@ -438,5 +470,29 @@ for (const f of ['styles.css', 'script.js']) fs.copyFileSync(path.join(root, f),
 for (const d of ['assets', 'uploads', 'admin', 'content']) if (fs.existsSync(path.join(root, d))) fs.cpSync(path.join(root, d), path.join(dist, d), { recursive: true });
 fs.copyFileSync(path.join(root, 'src', 'markdown.mjs'), path.join(dist, 'admin', 'markdown.mjs'));
 fs.writeFileSync(path.join(dist, '.nojekyll'), '');
-fs.writeFileSync(path.join(dist, 'robots.txt'), site.draft ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nDisallow: /admin/\n');
+const listed = ['', ...NAV.slice(1).map(([s]) => s), ...(posts.length ? ['blog', ...posts.filter((p) => p.kind !== 'link').map((p) => `blog/${p.slug}`)] : [])];
+const at = (slug) => SITE + (slug ? `${slug}/` : '');
+fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed.map((s) => `  <url><loc>${esc(at(s))}</loc></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(dist, 'robots.txt'), site.draft ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nDisallow: /admin/\nDisallow: /content/\n\nSitemap: ${SITE}sitemap.xml\n`);
+fs.writeFileSync(path.join(dist, 'llms.txt'), `# ${site.name}
+
+> ${seo.description}
+
+${lines(site.coaching.bio).join('\n\n')}
+
+## Pages
+
+${NAV.map(([s, l]) => `- [${l}](${at(s)}): ${s ? seo.pages?.[s]?.description || '' : seo.description}`).join('\n')}
+
+## Coaching and speaking
+
+${[...services.map((s) => `- ${s.title}: ${s.text}`), `- Speaking: ${site.coaching.formats} Topics: ${topics.map((x) => x.title).join('; ')}.`].join('\n')}
+
+## Contact
+
+- Email: ${site.email}
+- Enquiries: ${at('contact')}${site.coaching.callLink ? `\n- Free 15-minute call: ${site.coaching.callLink}` : ''}
+
+${site.care}
+`);
 console.log(`Built ${count} pages into dist/ (assets v${ver})`);

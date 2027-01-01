@@ -128,9 +128,54 @@
   ],
   "care": "This website is not a clinical or emergency support service.",
   "seo": {
-    "title": "Nereus Mensah Gyasi | Mindset & Leadership Coach, Researcher, Speaker",
+    "title": "Nereus Mensah Gyasi | Mindset & Leadership Coach, Ghana",
     "description": "Nereus Mensah Gyasi is a mindset and leadership coach, global mental health researcher, TEDx speaker and author of Scars to Strength, based in Kumasi, Ghana.",
-    "image": "assets/share.jpg"
+    "image": "assets/share.jpg",
+    "photo": "assets/photos/portrait-blue-smile.jpg",
+    "jobs": [
+      "Mindset and leadership coach",
+      "Global mental health researcher",
+      "Public speaker",
+      "Author"
+    ],
+    "topics": [
+      "Mindset coaching",
+      "Leadership development",
+      "Youth mental health",
+      "Disability inclusion",
+      "Resilience",
+      "Public speaking"
+    ],
+    "profiles": [
+      "https://kufuorfoundation.org/scholar-in-action/",
+      "https://top100afl.com/awardees/nereus-mensah-gyasi"
+    ],
+    "pages": {
+      "about": {
+        "title": "About Nereus Mensah Gyasi | Coach & Researcher, Ghana",
+        "description": "The story of Nereus Mensah Gyasi: from young caregiver to KNUST valedictorian, mental health researcher, author, and mindset and leadership coach in Ghana."
+      },
+      "coaching-speaking": {
+        "title": "Mindset Coaching & Speaking, Ghana | Nereus Mensah Gyasi",
+        "description": "Mindset and leadership coaching with Nereus Mensah Gyasi in Kumasi, Ghana. Book a free 15-minute call, or invite him to speak at your event, in person or online."
+      },
+      "research": {
+        "title": "Global Mental Health Research | Nereus Mensah Gyasi",
+        "description": "Research by Nereus Mensah Gyasi on global mental health and disability inclusion in Africa. See his research interests and ORCID profile, or ask to collaborate."
+      },
+      "impact": {
+        "title": "Youth Leadership & Mental Health | Nereus Mensah Gyasi",
+        "description": "How Nereus Mensah Gyasi leads change in youth mental health and disability inclusion, from Nereus Support Network in Ghana to the Commonwealth Youth Council."
+      },
+      "resources": {
+        "title": "Scars to Strength & Other Books | Nereus Mensah Gyasi",
+        "description": "Books and videos by Nereus Mensah Gyasi, author of Scars to Strength, on resilience, mindset, leadership and mental wellbeing, with photos from his work."
+      },
+      "contact": {
+        "title": "Contact or Book Nereus Mensah Gyasi | Coach & Speaker",
+        "description": "Contact Nereus Mensah Gyasi in Kumasi, Ghana, for coaching, speaking, research, partnerships or interviews. Send an enquiry or email his team directly."
+      }
+    }
   },
   "draft": true,
   "url": "https://nereusmensahgyasi.com/"
