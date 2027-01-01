@@ -156,7 +156,7 @@ function home(base) {
   <div class="say"><h1>${lines(site.headline).map((l) => `<span>${esc(l)}</span>`).join(' ')}</h1></div>
   <div class="who">
     <p>${esc(site.intro)}</p>
-    <a class="btn" href="${enquire(base, 'speaking')}">${esc(site.heroButton)}</a>
+    <div class="acts"><a class="btn" href="${enquire(base, 'speaking')}">${esc(site.heroButton)}</a>${site.coaching.callLink ? `<a class="btn line" href="${esc(site.coaching.callLink)}" target="_blank" rel="noopener">Book a free call</a>` : ''}</div>
     <a class="link" href="#work">${esc(site.heroLink)}</a>
   </div>
 </section>

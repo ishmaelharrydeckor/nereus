@@ -20,6 +20,8 @@ h2{font-size:clamp(2.3rem,5vw,4.6rem)}
 .btn:hover{background:var(--forest-2)}
 .btn.gold{background:var(--gold);color:var(--forest)}
 .btn.gold:hover{background:#d3b47b}
+.btn.line{background:none;color:var(--forest);box-shadow:inset 0 0 0 1.5px var(--forest)}
+.btn.line:hover{background:var(--forest);color:#fff}
 .link{font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 .link:hover{text-decoration-thickness:2px}
 
@@ -44,7 +46,7 @@ h2{font-size:clamp(2.3rem,5vw,4.6rem)}
 .say h1 span+span{margin-top:.16em}
 .who{right:var(--pad);max-width:330px}
 .who p{font-size:clamp(1rem,1.25vw,1.18rem);margin-bottom:24px}
-.who .btn{margin-bottom:18px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}.acts .btn{flex:1 1 auto;justify-content:center;padding-inline:18px;white-space:nowrap}
 .who .link{display:table}
 .name{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(54px,7.2vh,76px);font-weight:800;line-height:.76;letter-spacing:-.045em;white-space:nowrap;text-transform:uppercase}
 .name span{display:inline-block;font-size:11.5vw}
