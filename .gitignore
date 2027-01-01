@@ -6,3 +6,5 @@ memory/
 .no-project-memory
 # private business plans (offers, pricing)
 plans/
+# client source documents
+private/
