@@ -8,3 +8,5 @@ memory/
 plans/
 # client source documents
 private/
+# Cloudflare build output
+.cloudflare/

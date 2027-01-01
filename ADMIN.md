@@ -1,6 +1,6 @@
 # Editing the site without code
 
-The site has an admin page at **`/admin/`** (for example `https://ishmaelharrydeckor.github.io/nereus/admin/`).
+The site has an admin page at **`/admin/`** (for example `https://nereusmensahgyasi.com/admin/`).
 It lets Nereus add or change blog posts, talks, speaking photos, coaching offers, his story timeline, testimonials and the main text.
 
 ## What he can edit
