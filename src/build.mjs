@@ -423,16 +423,20 @@ function contact(base) {
 </section>`;
 }
 
+// wording approved by Nereus on 1 January 2027; change the date below whenever the text changes
 function privacy() {
-  const how = site.contact.endpoint
-    ? 'When you send the enquiry form, it is emailed to my booking inbox, which I and the person who manages this website can read. The website does not keep a copy.'
-    : 'When you send the enquiry form, this website opens your own email app with your message filled in. Nothing is sent or stored by the website itself.';
+  const mail = `<a href="mailto:${esc(site.email)}">${esc(site.email)}</a>`;
   return `<section class="top legal wrap"><h1>Privacy notice</h1><div class="text">
-<h2>What I collect</h2><p>Your name, email address, organisation if you give one, and your message. ${how}</p>
-<h2>How I use it</h2><p>Only to read and answer your enquiry. I do not sell it or add you to a mailing list.</p>
+<h2>What I collect</h2><p>When you send the enquiry form: your name, email address, organisation if you give one, and your message and choices. It is emailed to my booking inbox, which I and the person who manages this website can read. The website does not keep a copy.</p>
+<p>When you book a free call: the booking page is run by Calendly. It collects what you enter there, such as your name, email address and chosen time, and shares it with me.</p>
+<h2>How I use it</h2><p>Only to answer you and to arrange calls, coaching or events. I do not sell it or add you to a mailing list.</p>
 <h2>What to leave out</h2><p>Please do not send medical details or other sensitive information. ${esc(site.care)}</p>
-<h2>Other services this site uses</h2><p>A few outside services help to show this website and deliver your enquiry. Like any website you visit, they can see your internet (IP) address when the page loads. This site sets no advertising or tracking cookies.</p>
-<h2>Your choices</h2><p>To see, correct or delete what you sent me, email <a href="mailto:${esc(site.email)}">${esc(site.email)}</a>.</p>
+<h2>Other services</h2><ul><li>Calendly handles call bookings.</li><li>Brevo sends my email replies, and can record whether an email was delivered or opened.</li><li>Google provides my email inbox and the fonts on this website.</li><li>Cloudflare runs this website, delivers the form, and counts visits and page speed.</li></ul>
+<p>These services, and the ones that supply parts of the page design, can see your internet (IP) address when you use them. They may handle information outside your country, under their own privacy policies.</p>
+<h2>Cookies</h2><p>This website does not set cookies, and has no advertising. If you follow a link to another site, such as Calendly or YouTube, that site may use its own cookies.</p>
+<h2>How long I keep it</h2><p>I keep enquiries and booking details for up to 12 months after our last contact, then delete them.</p>
+<h2>Your choices</h2><p>To see, correct or delete what you sent me, email ${mail}.</p>
+<p class="hint">Last updated: 1 January 2027</p>
 </div></section>`;
 }
 
@@ -462,7 +466,7 @@ write('research', { ...meta('research', t('Research'), site.research.short), mai
 write('impact', { ...meta('impact', t('Leadership & Impact'), lines(site.impact.intro)[1] || site.impact.heading), main: impact, footer: (b) => foot(b, { heading: 'Let’s create impact together', text: site.impact.partner, label: 'Partner with me', type: 'partnership' }) });
 write('resources', { ...meta('resources', t('Resources'), site.resources.intro), data: bookData(), main: resources, footer: (b) => foot(b, { heading: 'Media enquiries', text: 'For interviews, features and photographs.', label: 'Get in touch', type: 'media' }) });
 write('contact', { ...meta('contact', t('Contact'), site.contact.intro), main: contact, footer: plain });
-write('privacy', { title: t('Privacy notice'), description: 'How enquiries sent through this website are handled.', main: privacy, footer: plain });
+write('privacy', { title: t('Privacy notice'), description: 'How Nereus Mensah Gyasi handles enquiries, call bookings and visits on this website: what is collected, who can see it and how long it is kept.', main: privacy, footer: plain });
 if (posts.length) {
   write('blog', { title: t('Writing'), description: 'Articles and posts.', main: blog, footer: plain });
   const slugs = new Set();

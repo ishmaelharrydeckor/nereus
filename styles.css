@@ -301,7 +301,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--forest);outline-
 .status{margin-top:14px;font-weight:600}.status.bad{color:#9c2b1f}
 button.btn{border:0;cursor:pointer;font:600 1rem var(--coach)}button[disabled]{opacity:.6}
 .legal{padding-bottom:clamp(80px,13vh,150px)}.legal h1{font-size:clamp(2.7rem,6vw,5.2rem);margin-bottom:44px}
-.legal .text{max-width:66ch;font-size:1.08rem}.legal .text h2{font-size:1.35rem;letter-spacing:-.02em;margin:32px 0 8px}.legal .text a{text-decoration:underline}.legal .text>*+p{margin-top:14px}
+.legal .text{max-width:66ch;font-size:1.08rem}.legal .text h2{font-size:1.35rem;letter-spacing:-.02em;margin:32px 0 8px}.legal .text a{text-decoration:underline}.legal .text>*+p{margin-top:14px}.legal .text ul{list-style:disc;padding-left:1.2em}.legal .text li+li{margin-top:6px}
 .posts li a{display:grid;grid-template-columns:130px 1fr;gap:20px;padding:22px 0;border-top:1px solid #b9cabd}.posts b{font-size:1.4rem;letter-spacing:-.025em}
 
 @media (max-width:860px){
