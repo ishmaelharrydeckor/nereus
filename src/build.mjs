@@ -313,7 +313,7 @@ ${p.image ? `<figure class="far">${img(p.image, 'Nereus at the avenue of flags o
   <article class="wrap${n.image ? ' pic' : ''}">
     <h2>${esc(n.name)}</h2>
     <div>${n.logo ? img(n.logo, `${n.name} logo`, base).replace('<img', '<img class="logo"') : ''}<p class="role">${esc(n.role)}</p><p>${esc(n.text)}</p></div>
-    ${n.image ? `<figure>${img(n.image, n.alt, base)}</figure>` : ''}
+    ${n.image ? `<figure${n.whole ? ` class="whole${(size(n.image) || [1, 0])[1] > (size(n.image) || [1, 0])[0] ? ' upright' : ''}"` : ''}>${img(n.image, n.alt, base)}</figure>` : ''}
   </article>`).join('')}
 </section>
 

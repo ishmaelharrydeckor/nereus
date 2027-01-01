@@ -249,8 +249,9 @@ h1{font-size:clamp(2.7rem,7vw,6.6rem);letter-spacing:-.05em;line-height:.95}
 .inits h2{font-size:clamp(2rem,3.9vw,3.6rem)}
 .inits p{font-size:1.1rem;max-width:54ch}.inits .role{font-weight:600;margin-bottom:14px}
 .inits figure{grid-column:2}.inits .pic h2{grid-row:1}
-.inits .logo{width:auto;height:84px;aspect-ratio:auto;object-fit:contain;border-radius:0;margin-bottom:26px}
-.inits img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 8%;border-radius:4px}
+.inits .whole img{width:100%;border-radius:4px}.inits .upright{max-width:460px}
+.inits .logo{width:auto;height:84px;object-fit:contain;border-radius:0;margin-bottom:26px}
+.inits figure:not(.whole) img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 8%;border-radius:4px}
 .others{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(36px,7vw,120px);padding-block:clamp(60px,10vh,120px)}
 .others h2{font-size:clamp(2rem,3.9vw,3.6rem)}.others p{font-size:1.1rem;margin-bottom:26px;max-width:54ch}
 

@@ -11,24 +11,27 @@
     "name": "Commonwealth Youth Council (CYC)",
     "role": "Disability Rights and Special Needs Advocacy Lead; Are You Okay? Campaign Lead",
     "text": "Championing disability inclusion, youth rights and mental wellbeing across the Commonwealth. I led the international Are You Okay? campaign, which engaged young people across 56 countries and trained 1,647 Wellbeing Champions to promote mental health awareness and community-based action.",
-    "image": "",
-    "alt": "",
-    "logo": "assets/logos/commonwealth-youth-council.png"
+    "image": "assets/photos/cyc-are-you-ok.jpg",
+    "alt": "Nereus, in a blue and white smock, speaking on a video call for the Commonwealth Youth Council’s Are You OK? campaign",
+    "logo": "assets/logos/commonwealth-youth-council.png",
+    "whole": true
   },
   {
     "name": "Pan-African Youth Mental Health Alliance (PAYMHA)",
     "role": "Co-founder & President",
     "text": "A developing continental initiative that brings together mental health advocates, researchers, practitioners, leaders and individuals with lived experience to advance youth mental health through collaboration, advocacy, research and meaningful youth participation across Africa.",
     "image": "",
-    "alt": ""
+    "alt": "",
+    "logo": "assets/logos/paymha.png"
   },
   {
     "name": "Youth Parliament Ghana",
     "role": "Deputy Minister for Foreign Affairs",
     "text": "Contributing to youth representation, diplomacy, international engagement and governance. Through this role, I seek to promote meaningful youth participation in policy dialogue, strengthen international collaboration and advance the contributions of young people to national and global development.",
-    "image": "",
-    "alt": "",
-    "logo": "assets/logos/youth-parliament-ghana.png"
+    "image": "assets/photos/youth-parliament-flyer.jpg",
+    "alt": "Flyer: appointment of Hon. Nereus Mensah Gyasi as Deputy Minister for Foreign Affairs, Youth Parliament Ghana",
+    "logo": "assets/logos/youth-parliament-ghana.png",
+    "whole": true
   },
   {
     "name": "SentraMind",
