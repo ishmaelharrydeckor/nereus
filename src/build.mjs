@@ -286,7 +286,7 @@ function coaching(base) {
 function research(base) {
   const r = site.research;
   return `<section class="top scholar-top">
-  <div class="wrap"><h1>${esc(r.heading)}</h1><div class="cols"><div class="body">${paras(r.intro)}</div><figure>${img(r.image, 'Nereus speaking at a podium beneath the United Nations emblem', base)}</figure></div></div>
+  <div class="wrap"><h1>${esc(r.heading)}</h1><div class="cols"><div class="body">${paras(r.intro)}</div><figure>${img(r.image, 'Nereus presenting a research poster, microphone in hand', base)}</figure></div></div>
 </section>
 
 <section class="topics wrap">
