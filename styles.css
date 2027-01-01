@@ -256,6 +256,7 @@ h1{font-size:clamp(2.7rem,7vw,6.6rem);letter-spacing:-.05em;line-height:.95}
 .impact-top h1{font-size:clamp(3rem,10.4vw,10rem);max-width:10ch}
 .impact-top p{max-width:52ch;font-size:1.12rem;color:var(--soft)}
 .impact-top .creed{font-size:clamp(1.5rem,2.7vw,2.5rem);line-height:1.2;letter-spacing:-.028em;font-weight:500;color:var(--ink);max-width:30ch}
+@media (min-width:861px){.impact-top{row-gap:20px;grid-template-rows:auto auto 1fr}.impact-top h1{margin-bottom:clamp(20px,5vh,60px)}.impact-top .creed{grid-row:2/span 2}.impact-top .creed~p{grid-column:2}}
 .inits article{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(36px,7vw,120px);padding-block:clamp(44px,7vh,80px);position:relative}
 .inits article::before{content:"";position:absolute;top:0;left:var(--pad);right:var(--pad);height:1px;background:var(--sage-2)}
 .inits h2{font-size:clamp(2rem,3.9vw,3.6rem)}
