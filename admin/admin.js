@@ -276,6 +276,7 @@ const COLLECTIONS = {
     fields: [
       { k: 'title', t: 'text', label: 'Title', req: 1 },
       { k: 'text', t: 'textarea', label: 'One line', rows: 2 },
+      { k: 'label', t: 'text', label: 'Link text', ph: "Explore coaching" },
       { k: 'link', t: 'text', label: 'Page it opens', ph: "research/" },
       { k: 'image', t: 'image', label: 'Photo' },
     ],

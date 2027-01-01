@@ -2,25 +2,29 @@
   {
     "title": "Mindset & leadership",
     "text": "Coaching, mentoring and developing purpose-driven leaders.",
-    "link": "coaching-speaking/",
-    "image": "assets/photos/moment-youth-panel.jpg"
+    "link": "coaching-speaking/#coaching",
+    "image": "assets/photos/moment-youth-panel.jpg",
+    "label": "Explore coaching"
   },
   {
     "title": "Mental health & research",
     "text": "Evidence, mental health literacy and inclusive systems.",
     "link": "research/",
-    "image": "assets/photos/speaking-podium-geneva.jpg"
+    "image": "assets/photos/speaking-podium-geneva.jpg",
+    "label": "View research"
   },
   {
     "title": "Speaking & training",
     "text": "Keynotes, panels, workshops and training.",
     "link": "coaching-speaking/#speaking",
-    "image": "assets/photos/tedx-speaking-1.jpg"
+    "image": "assets/photos/tedx-speaking-1.jpg",
+    "label": "Explore speaking"
   },
   {
     "title": "Advocacy & social impact",
     "text": "Youth empowerment, inclusion and community change.",
     "link": "impact/",
-    "image": "assets/photos/moment-outreach.jpg"
+    "image": "assets/photos/moment-outreach.jpg",
+    "label": "Explore impact"
   }
 ]

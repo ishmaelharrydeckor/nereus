@@ -176,7 +176,7 @@ function home(base) {
 
 <section class="work wrap" id="work">
   <h2>What I do</h2>
-  <ul class="rows">${work.map((w, i) => `<li${i ? '' : ' class="on"'}><a href="${esc(to(w.link, base))}">${img(w.image, '', base)}<h3>${esc(w.title)}</h3><p>${esc(w.text)}</p></a></li>`).join('')}</ul>
+  <ul class="rows">${work.map((w, i) => `<li${i ? '' : ' class="on"'}><a href="${esc(to(w.link, base))}">${img(w.image, '', base)}<h3>${esc(w.title)}</h3><p>${esc(w.text)}</p><span class="go">${esc(w.label || 'Find out more')}<svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h17M13 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span></a></li>`).join('')}</ul>
   <div class="stage" aria-hidden="true">${work.map((w, i) => img(w.image, '', base, i ? '' : ' class="on"')).join('')}</div>
 </section>
 
