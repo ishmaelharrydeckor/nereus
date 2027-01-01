@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Nereus Mensah Gyasi | homepage concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* measured from Nereus's own PDF */
+  --forest:#132f2a; --forest-2:#1f453e; --sage:#e6ede6; --sage-2:#cfdbd1; --gold:#c3a164; --white:#fff;
+  --ink:#132f2a; --soft:#48605a;
+  --coach:"Bricolage Grotesque",system-ui,sans-serif;   /* the coach */
+  --scholar:Newsreader,Georgia,serif;                   /* the academic, and his own spoken words */
+  --pad:clamp(20px,4vw,60px); --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--white);color:var(--ink);font:400 17px/1.55 var(--coach);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none}
+h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(2.3rem,5vw,4.6rem)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.wrap{max-width:1360px;margin-inline:auto;padding-inline:var(--pad)}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:4px;font-weight:600;background:var(--forest);color:#fff;transition:background .25s}
+.btn:hover{background:var(--forest-2)}
+.btn.gold{background:var(--gold);color:var(--forest)}
+.btn.gold:hover{background:#d3b47b}
+.link{font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.link:hover{text-decoration-thickness:2px}
+
+/* ---------- nav ---------- */
+.nav{position:absolute;z-index:20;inset:0 0 auto;display:flex;align-items:center;gap:32px;padding:20px var(--pad)}
+.nav .me{font-weight:700;letter-spacing:-.02em;margin-right:auto}
+.nav nav{display:flex;gap:clamp(16px,2.2vw,32px);font-size:.95rem}
+.nav nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.nav .btn{min-height:44px;padding-inline:20px}
+.nav details{display:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100svh;min-height:620px;background:var(--sage);overflow:hidden;
+  --pw:min(calc((100svh - 84px)*.6186),39vw)}
+.hero img{position:absolute;left:50%;bottom:0;width:var(--pw);height:auto;max-width:none;translate:-50% 0}
+.say,.who{position:absolute;top:24%;width:calc(50vw - var(--pw)/2 - var(--pad) - 20px)}
+.say{left:var(--pad)}
+.say h1{font-size:clamp(1.9rem,3.5vw,3.9rem)}
+.say h1 span{display:block}
+.say h1 span+span{margin-top:.16em}
+.who{right:var(--pad);max-width:330px}
+.who p{font-size:clamp(1rem,1.25vw,1.18rem);margin-bottom:24px}
+.who .btn{margin-bottom:18px}
+.who .link{display:table}
+.name{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(54px,7.2vh,76px);font-weight:800;line-height:.76;letter-spacing:-.045em;white-space:nowrap;text-transform:uppercase}
+.name span{display:inline-block;font-size:11.5vw}
+.over{position:absolute;z-index:3;overflow:hidden;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.over span{position:absolute;white-space:nowrap;text-transform:uppercase;color:#fff}
+/* his name again, in Braille: one cell under each letter */
+.braille{position:absolute;z-index:4;left:0;right:0;bottom:18px;height:clamp(26px,4vh,40px)}
+.braille svg{position:absolute;height:100%;width:auto;translate:-50% 0;overflow:visible}
+.braille circle{fill:var(--forest)}
+.braille .over-him circle{fill:#fff}
+.braille circle.off{opacity:.16}
+
+/* ---------- his words ---------- */
+.words{background:var(--forest);color:#fff;padding-block:clamp(90px,15vh,180px) clamp(70px,11vh,130px)}
+.words blockquote{font:400 clamp(1.9rem,4.35vw,4.3rem)/1.14 var(--scholar);letter-spacing:-.022em;max-width:23ch;max-width:min(100%,1180px)}
+.words .w{transition:none}
+.after{display:grid;grid-template-columns:minmax(0,400px) 1fr;gap:clamp(32px,7vw,120px);margin-top:clamp(56px,9vh,110px);align-items:end}
+.after figure img{width:100%;aspect-ratio:435/250;object-fit:cover;border-radius:4px}
+.after figcaption{margin-top:12px;font-size:.92rem;color:#b9c8c1}
+.years{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.years li{border-top:1px solid #3f5f57;padding-top:16px}
+.years b{display:block;font-size:clamp(2rem,3.4vw,3.2rem);font-weight:600;letter-spacing:-.04em;line-height:1;color:var(--gold);margin-bottom:12px}
+.years span{color:#dbe5df;display:block;max-width:24ch}
+.dots{margin-top:56px;max-width:58ch;color:#b9c8c1}
+
+/* ---------- what he does ---------- */
+.work{padding-block:clamp(90px,15vh,170px);display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,6vw,100px)}
+.work h2{grid-column:1/-1;max-width:17ch}
+.rows li{border-top:1px solid var(--sage-2)}
+.rows li:last-child{border-bottom:1px solid var(--sage-2)}
+.rows a{display:block;padding:clamp(22px,3.4vh,34px) 0;transition:padding .5s var(--ease)}
+.rows h3{font-size:clamp(1.7rem,3.3vw,3rem);margin-bottom:10px;transition:color .3s}
+.rows p{color:var(--soft);max-width:44ch}
+.rows img{display:none}
+.stage{position:relative;border-radius:4px;overflow:hidden;background:var(--sage);min-height:460px}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 100% 0);transition:clip-path .7s var(--ease)}
+.stage img.on{clip-path:inset(0);z-index:1}
+@media (min-width:861px) and (hover:hover){
+  .rows h3{color:#7d918a}
+  .rows .on h3{color:var(--ink)}
+  .rows .on a{padding-left:22px}
+}
+
+/* ---------- reach: one number leads ---------- */
+.reach{background:var(--sage);padding-block:clamp(80px,13vh,150px)}
+.reach .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(40px,7vw,120px);align-items:end}
+.reach .lead b{display:block;font-size:clamp(5rem,16.5vw,16rem);font-weight:700;letter-spacing:-.05em;line-height:.78;margin-left:-.04em}
+.reach .lead p{margin-top:34px;font-size:clamp(1.15rem,1.7vw,1.5rem);line-height:1.35;max-width:26ch}
+.reach li{display:grid;grid-template-columns:clamp(5rem,8.4vw,7.8rem) 1fr;gap:18px;align-items:baseline;padding:20px 0;border-top:1px solid #b9cabd}
+.reach li b{font-size:clamp(2rem,3.2vw,3rem);font-weight:600;letter-spacing:-.04em;line-height:1}
+
+/* ---------- scars to strength ---------- */
+.split .pin{height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.split h2{display:flex;align-items:center;gap:.16em;font-size:clamp(2.6rem,9vw,10rem);white-space:nowrap;letter-spacing:-.05em}
+.window{display:block;width:3em;height:1.9em;overflow:hidden;border-radius:4px}
+.window img{width:100%;height:100%;object-fit:cover}
+.book{display:grid;grid-template-columns:1.1fr .9fr;background:#7d8a6d}
+.book img{width:100%;height:100%;object-fit:cover;min-height:420px}
+.book div{background:var(--forest);color:#fff;padding:clamp(44px,7vw,110px) var(--pad);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.book p{font:400 clamp(1.2rem,1.75vw,1.6rem)/1.45 var(--scholar);margin-bottom:30px;max-width:34ch}
+.book small{margin-top:26px;color:#b9c8c1;font-size:.92rem}
+
+/* ---------- the scholar ---------- */
+.research{padding-block:clamp(100px,17vh,200px)}
+.research h2{font:400 clamp(2.6rem,6.4vw,6.2rem)/.98 var(--scholar);letter-spacing:-.035em;max-width:13ch}
+.research .cols{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(36px,7vw,120px);margin-top:clamp(44px,8vh,90px)}
+.research .cols>div p{font:400 1.25rem/1.55 var(--scholar);margin-bottom:22px;max-width:38ch}
+.research .topics{font:400 clamp(1.5rem,2.5vw,2.35rem)/1.2 var(--scholar);letter-spacing:-.015em}
+.research .topics li{padding:15px 0;border-bottom:1px solid var(--sage-2)}
+.research .topics li:first-child{padding-top:0}
+.orcid{display:inline-block;margin-top:8px}
+.orcid span{color:var(--soft);font-variant-numeric:tabular-nums}
+
+/* ---------- people he works with ---------- */
+.with{border-block:1px solid var(--sage-2);padding-block:34px;overflow:hidden;display:flex}
+.with div{display:flex;align-items:center;flex-shrink:0;animation:run 44s linear infinite}
+.with:hover div{animation-play-state:paused}
+.with span{display:flex;align-items:center;height:64px;padding-inline:clamp(24px,3vw,46px);font-weight:600;color:var(--soft);white-space:nowrap}
+.with img{height:54px;width:auto;max-width:160px;object-fit:contain;filter:grayscale(1);opacity:.8}
+@keyframes run{to{transform:translateX(-100%)}}
+
+/* ---------- moments ---------- */
+.moments{padding-block:clamp(90px,14vh,160px)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px;margin-top:48px}
+.grid figure{overflow:hidden;border-radius:4px;background:var(--sage)}
+.grid img{width:100%;height:100%;object-fit:cover;transition:scale 1s var(--ease)}
+.grid figure:hover img{scale:1.03}
+.g1{grid-column:span 5;grid-row:span 2}.g2{grid-column:span 7;aspect-ratio:16/8.4}.g3{grid-column:span 3}.g4{grid-column:span 4}
+.g3 img,.g4 img{aspect-ratio:1}
+.g1 img{object-position:50% 12%}
+
+/* ---------- close ---------- */
+.close{background:var(--forest);color:#fff;padding-top:clamp(90px,15vh,170px);overflow:hidden}
+.close h2{font-size:clamp(2.8rem,8vw,7.6rem);letter-spacing:-.05em;max-width:12ch}
+.ask{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(36px,7vw,120px);margin-top:clamp(44px,8vh,90px)}
+.ask ul a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px 0;border-top:1px solid #3f5f57;font-size:clamp(1.25rem,2vw,1.8rem);font-weight:500;letter-spacing:-.02em;transition:color .25s}
+.ask ul a::after{content:"Enquire";font-size:.95rem;font-weight:400;letter-spacing:0;color:#b9c8c1}
+.ask ul a:hover,.ask ul a:hover::after{color:var(--gold)}
+.ask ul li:last-child a{border-bottom:1px solid #3f5f57}
+.ask div p{color:#dbe5df;margin-bottom:24px;max-width:36ch}
+.ask .care{font-size:.92rem;color:#b9c8c1}
+.end{display:flex;flex-wrap:wrap;gap:10px 28px;padding-block:28px;margin-top:clamp(60px,10vh,120px);border-top:1px solid #3f5f57;font-size:.92rem;color:#b9c8c1}
+.end span{margin-right:auto}
+
+@media (min-width:861px){
+  .js .split{height:210vh}
+  .js .split .pin{position:sticky;top:0;height:100vh}
+}
+@media (max-width:860px){
+  .nav nav,.nav>.btn{display:none}
+  .nav details{display:block}
+  .nav summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 18px;border-radius:4px;background:var(--forest);color:#fff;font-weight:600}
+  .nav summary::-webkit-details-marker{display:none}
+  .nav details[open] ul{position:absolute;left:0;right:0;top:0;z-index:-1;background:var(--forest);color:#fff;padding:92px var(--pad) 30px}
+  .nav details[open]~.me,.nav:has(details[open]) .me{color:#fff}
+  .nav details[open] summary{background:#fff;color:var(--forest)}
+  .nav details a{display:block;padding:12px 0;font-size:1.7rem;font-weight:600;letter-spacing:-.03em;border-bottom:1px solid #3f5f57}
+  .hero{height:auto;min-height:0;display:flex;flex-direction:column}
+  .stand{position:relative;height:min(64svh,124vw);margin-top:72px}
+  .hero img{height:100%;width:auto}
+  .name{bottom:46px}.braille{bottom:14px;height:22px}
+  .say,.who{position:static;width:auto;max-width:none;padding-inline:var(--pad);background:#fff}
+  .say{padding-top:32px}.say h1{font-size:clamp(1.9rem,9.6vw,3.4rem)}
+  .who{padding-block:18px 52px}
+  .after,.work,.reach .wrap,.book,.research .cols,.ask{grid-template-columns:minmax(0,1fr)}
+  .years{grid-template-columns:1fr;gap:0}
+  .years li{display:grid;grid-template-columns:96px 1fr;gap:14px;padding-block:16px;align-items:baseline}.years b{margin:0}
+  .stage{display:none}
+  .rows img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px;margin-bottom:18px}
+  .split .pin{height:auto;padding-block:80px}
+  .split h2{flex-direction:column;font-size:19vw;gap:.14em}
+  .window{width:calc(100vw - 2*var(--pad));height:64vw}
+  .book img{min-height:0}
+  .g1,.g2{grid-column:1/-1;aspect-ratio:4/3}.g3,.g4{grid-column:span 6}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.with{overflow-x:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="me" href="#top">Nereus Mensah Gyasi</a>
+  <nav aria-label="Main"><a href="#story">My story</a><a href="#work">Coaching &amp; speaking</a><a href="#research">Research</a><a href="#book">Books</a><a href="#moments">Moments</a></nav>
+  <a class="btn" href="#contact">Book me</a>
+  <details><summary>Menu</summary><ul><li><a href="#story">My story</a></li><li><a href="#work">Coaching &amp; speaking</a></li><li><a href="#research">Research</a></li><li><a href="#book">Books</a></li><li><a href="#moments">Moments</a></li><li><a href="#contact">Book me</a></li></ul></details>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="stand">
+    <img src="assets/photos/hero-green.webp" data-mask="assets/photos/hero-green-mask.webp" alt="Nereus Mensah Gyasi smiling in a green pinstripe suit" width="634" height="1025" fetchpriority="high">
+    <p class="name" aria-hidden="true"><span>Nereus Gyasi</span></p>
+    <div class="over" aria-hidden="true"><span>Nereus Gyasi</span></div>
+    <div class="braille" aria-hidden="true"></div>
+  </div>
+  <div class="say"><h1><span>Transforming minds.</span> <span>Developing leaders.</span> <span>Inspiring change.</span></h1></div>
+  <div class="who">
+    <p>I’m a mindset and leadership coach, a global mental health researcher and a public speaker.</p>
+    <a class="btn" href="#contact">Book me to speak</a>
+    <a class="link" href="#work">Explore my work</a>
+  </div>
+</section>
+
+<section class="words" id="story">
+  <div class="wrap">
+    <blockquote>“If I, the son of a blind man and a stroke-surviving woman, can stand before you today, not just as a graduate, but as a valedictorian, then trust me when I say your dreams are valid, your story matters, and your background is not a barrier.”</blockquote>
+    <div class="after">
+      <figure><img src="assets/photos/valedictory.webp" alt="Nereus giving his valedictory speech in cap and gown" width="435" height="250" loading="lazy"><figcaption>From my valedictory speech at KNUST</figcaption></figure>
+      <ol class="years">
+        <li><b>2015</b><span>My father lost his sight.</span></li>
+        <li><b>2019</b><span>My mother suffered a stroke. I became a young caregiver.</span></li>
+        <li><b>2025</b><span>Overall best graduating student, KNUST College of Health Sciences.</span></li>
+      </ol>
+    </div>
+    <p class="dots">The dots under my name at the top of this page spell it in Braille.</p>
+  </div>
+</section>
+
+<section class="work wrap" id="work">
+  <h2>What I do</h2>
+  <ul class="rows">
+    <li class="on"><a href="#contact"><img src="assets/photos/moment-youth-panel.jpg" alt="" loading="lazy"><h3>Mindset &amp; leadership</h3><p>Coaching, mentoring and developing purpose-driven leaders.</p></a></li>
+    <li><a href="#research"><img src="assets/photos/speaking-podium-geneva.jpg" alt="" loading="lazy"><h3>Mental health &amp; research</h3><p>Evidence, mental health literacy and inclusive systems.</p></a></li>
+    <li><a href="#contact"><img src="assets/photos/tedx-speaking-1.jpg" alt="" loading="lazy"><h3>Speaking &amp; training</h3><p>Keynotes, panels, workshops and training.</p></a></li>
+    <li><a href="#moments"><img src="assets/photos/moment-outreach.jpg" alt="" loading="lazy"><h3>Advocacy &amp; social impact</h3><p>Youth empowerment, inclusion and community change.</p></a></li>
+  </ul>
+  <div class="stage" aria-hidden="true">
+    <img class="on" src="assets/photos/moment-youth-panel.jpg" alt=""><img src="assets/photos/speaking-podium-geneva.jpg" alt=""><img src="assets/photos/tedx-speaking-1.jpg" alt=""><img src="assets/photos/moment-outreach.jpg" alt="" style="object-position:50% 15%">
+  </div>
+</section>
+
+<section class="reach">
+  <div class="wrap">
+    <div class="lead"><b>15,000+</b><p>young people reached through Nereus Support Network</p></div>
+    <ul>
+      <li><b>56</b><span>countries engaged in the Commonwealth Youth Council’s Are You Okay? campaign</span></li>
+      <li><b>100+</b><span>talks on mindset, leadership and wellbeing</span></li>
+      <li><b>30+</b><span>leadership roles on campus, nationally and globally</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="split"><div class="pin"><h2><span>Scars to</span><span class="window"><img src="assets/photos/tedx-stage-invisible-cage.jpg" alt="Nereus on the TEDxKNUST stage" loading="lazy"></span><span>Strength</span></h2></div></section>
+<section class="book" id="book">
+  <img src="assets/photos/book-scars-to-strength.jpg" alt="Scars to Strength, a book by Nereus Mensah Gyasi" width="1080" height="810" loading="lazy">
+  <div>
+    <p>My book on resilience, healing, purpose and growing through adversity. It asks readers to embrace their stories and turn their struggles into sources of strength.</p>
+    <a class="btn gold" href="#contact">Get your copy</a>
+    <small>Also co-author of <em>Rebuild</em> (2025)</small>
+  </div>
+</section>
+
+<section class="research wrap" id="research">
+  <h2>Advancing global mental health</h2>
+  <div class="cols">
+    <div>
+      <p>My research is driven by a commitment to mental health, disability inclusion and evidence-informed solutions that improve individual and community wellbeing.</p>
+      <p>I want to close the gap between scientific evidence, policy and practice, across Africa and beyond.</p>
+      <a class="link orcid" href="https://orcid.org/0009-0002-5132-1077" target="_blank" rel="noopener">View my ORCID profile <span>0009-0002-5132-1077</span></a>
+    </div>
+    <ul class="topics">
+      <li>Adolescent and youth mental health</li><li>Mental health promotion and early intervention</li><li>Disability and mental health</li><li>Co-production and lived experience</li><li>Digital mental health and innovation</li><li>Mental health policy and systems</li><li>Equity and access to care</li>
+    </ul>
+  </div>
+</section>
+
+<div class="with" role="group" aria-label="Organisations Nereus has worked with"></div>
+
+<section class="moments wrap" id="moments">
+  <h2>Moments from the work</h2>
+  <div class="grid">
+    <figure class="g1"><img src="assets/photos/moment-outreach.jpg" alt="Nereus holding a young child at a community outreach" loading="lazy"></figure>
+    <figure class="g2"><img src="assets/photos/moment-geneva-team.jpg" alt="Nereus with fellow delegates holding the Ghana flag" loading="lazy"></figure>
+    <figure class="g3"><img src="assets/photos/speaking-geneva.jpg" alt="Nereus speaking in Geneva" loading="lazy"></figure>
+    <figure class="g4"><img src="assets/photos/geneva-award.jpg" alt="Nereus receiving a recognition at the Sustainability Olympiad Global Finals" loading="lazy"></figure>
+  </div>
+</section>
+</main>
+
+<footer class="close" id="contact">
+  <div class="wrap">
+    <h2>Let’s make a difference together</h2>
+    <div class="ask">
+      <ul>
+        <li><a href="mailto:gyasinereusmensah@gmail.com?subject=Speaking%20and%20training">Speaking &amp; training</a></li>
+        <li><a href="mailto:gyasinereusmensah@gmail.com?subject=Coaching%20and%20mentorship">Coaching &amp; mentorship</a></li>
+        <li><a href="mailto:gyasinereusmensah@gmail.com?subject=Research%20collaboration">Research collaboration</a></li>
+        <li><a href="mailto:gyasinereusmensah@gmail.com?subject=Partnership%20or%20media">Partnerships &amp; media</a></li>
+      </ul>
+      <div>
+        <p>Tell me what you’re planning. I review every enquiry before confirming an appointment or booking.</p>
+        <p class="care">This website is not a clinical or emergency support service.</p>
+      </div>
+    </div>
+    <div class="end"><span>© Nereus Mensah Gyasi</span><a href="https://www.linkedin.com/in/nereus-mensah-gyasi">LinkedIn</a></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+/* logos */
+const marks=[['TEDxKNUST'],['Mastercard Foundation','mastercard-foundation.png'],['University of Geneva','unige.svg'],['Commonwealth Youth Council'],['John A. Kufuor Foundation','kufuor-foundation.png'],['KNUST','knust.png'],['SentraMind'],['Global Mental Health Action Network','gmhan.png'],['Komfo Anokye Teaching Hospital','kath.png'],['Youth Parliament Ghana']];
+const row=marks.map(([n,f])=>`<span>${f?`<img src="assets/logos/${f}" alt="${n}">`:n}</span>`).join('');
+$('.with').innerHTML=`<div>${row}</div><div aria-hidden="true">${row}</div>`;
+
+/* hero: fit the name, lay a white copy over him, and set one Braille cell under each letter */
+const DOTS={a:'1',e:'15',g:'1245',i:'24',n:'1345',r:'1235',s:'234',u:'136',y:'13456'};
+const cell=l=>{let c='';for(let d=1;d<=6;d++){const x=d<4?0:10,y=((d-1)%3)*10;c+=`<circle cx="${x+4}" cy="${y+4}" r="3.5" class="${DOTS[l].includes(d)?'':'off'}"/>`}return `<svg viewBox="0 0 18 28">${c}</svg>`};
+const name=$('.name span'), photo=$('.hero img'), over=$('.over'), stand=$('.stand'), br=$('.braille');
+function fit(){
+  const box=name.parentElement;
+  name.style.fontSize='100px';
+  let s=100*box.clientWidth/name.getBoundingClientRect().width; name.style.fontSize=s+'px';
+  s*=box.clientWidth/name.getBoundingClientRect().width; name.style.fontSize=s+'px';
+  const o=stand.getBoundingClientRect(), p=photo.getBoundingClientRect(), b=box.getBoundingClientRect(), cs=getComputedStyle(name), c=over.firstElementChild;
+  const url=`url("${photo.dataset.mask}")`;
+  Object.assign(over.style,{left:p.left-o.left+'px',top:p.top-o.top+'px',width:p.width+'px',height:p.height+'px',maskImage:url,webkitMaskImage:url});
+  Object.assign(c.style,{left:b.left+name.offsetLeft-p.left+'px',top:b.top+name.offsetTop-p.top+'px',fontSize:cs.fontSize,fontWeight:cs.fontWeight,letterSpacing:cs.letterSpacing,lineHeight:cs.lineHeight});
+  const t=name.firstChild, r=document.createRange(); br.innerHTML='';
+  const bl=br.getBoundingClientRect().left;
+  [...t.data].forEach((ch,i)=>{ if(ch===' ')return; r.setStart(t,i); r.setEnd(t,i+1); const q=r.getBoundingClientRect(), x=(q.left+q.right)/2;
+    br.insertAdjacentHTML('beforeend',cell(ch.toLowerCase())); const g=br.lastElementChild; g.style.left=x-bl+'px';
+    /* his body is solid between these fractions of the photo at this height */
+    if(x>p.left+p.width*.06&&x<p.left+p.width*.84) g.classList.add('over-him'); });
+}
+fit(); document.fonts.ready.then(fit); addEventListener('load',fit); photo.addEventListener('load',fit); new ResizeObserver(fit).observe(stand);
+
+/* what I do: the picture follows the row */
+const rows=$$('.rows li'), pics=$$('.stage img');
+rows.forEach((li,i)=>['mouseenter','focusin'].forEach(e=>li.addEventListener(e,()=>{rows.forEach((x,n)=>x.classList.toggle('on',n===i));pics.forEach((x,n)=>x.classList.toggle('on',n===i))})));
+$$('.nav details a').forEach(a=>a.addEventListener('click',()=>$('.nav details').open=false));
+
+if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.documentElement.classList.add('js'); gsap.registerPlugin(ScrollTrigger);
+  if(window.Lenis){const l=new Lenis({anchors:true}); l.on('scroll',ScrollTrigger.update); gsap.ticker.add(t=>l.raf(t*1000)); gsap.ticker.lagSmoothing(0)}
+  /* his words light up as they are read */
+  const q=$('.words blockquote'); q.setAttribute('aria-label',q.textContent); q.innerHTML=q.textContent.split(' ').map(w=>`<span class="w" aria-hidden="true">${w}</span>`).join(' ');
+  gsap.fromTo('.words .w',{opacity:.2},{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:q,start:'top 78%',end:'bottom 62%',scrub:true}});
+  gsap.matchMedia().add('(min-width:861px)',()=>{gsap.timeline({scrollTrigger:{trigger:'.split',start:'top top',end:'bottom bottom',scrub:true}}).fromTo('.window',{width:'0em'},{width:'3em',ease:'none'}).to({}, {duration:.25})});
+}
+</script>
+</body>
+</html>
