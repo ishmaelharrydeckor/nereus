@@ -19,11 +19,11 @@ export default {
     if (d.get('website')) return reply(200, true); // a robot filled the hidden box: say thanks, send nothing
 
     const name = line(d.get('name'), 120), email = line(d.get('email'), 200), type = line(d.get('type'), 80);
-    const organisation = line(d.get('organisation'), 160), event = line(d.get('event'), 300);
+    const organisation = line(d.get('organisation'), 160), event = line(d.get('event'), 300), format = line(d.get('format'), 40);
     const message = String(d.get('message') ?? '').replace(/\r\n?/g, '\n').trim().slice(0, 8000);
     if (!name || !message || !SUBJECTS.includes(type) || !/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(email)) return reply(400, false);
 
-    const text = [`Name: ${name}`, `Email: ${email}`, organisation ? `Organisation: ${organisation}` : null, `About: ${type}`, event ? `Event: ${event}` : null,
+    const text = [`Name: ${name}`, `Email: ${email}`, organisation ? `Organisation: ${organisation}` : null, `About: ${type}`, format ? `In person or virtual: ${format}` : null, event ? `Event: ${event}` : null,
       '', message, '', '--', 'Sent from the contact form on nereusmensahgyasi.com. Press Reply to answer them.'].filter((x) => x !== null).join('\n');
     try {
       await env.EMAIL.send({ to: env.INBOX, from: { email: FROM, name: 'Nereus website' }, replyTo: { email, name }, subject: `${type}: ${name}`, text });

@@ -55,7 +55,7 @@ addEventListener('keydown',e=>{ if(e.key==='Escape'&&menu.open){ menu.open=false
 const form=$('#enquiry');
 if(form){
   const type=form.elements.type, only=$$('[data-only]',form), status=$('.status',form), send=$('button',form);
-  const show=()=>only.forEach(x=>x.hidden=x.dataset.only!==type.value);
+  const show=()=>only.forEach(x=>{ x.hidden=!x.dataset.only.split(' ').includes(type.value); $$('input,select',x).forEach(i=>i.disabled=x.hidden); });
   const want=new URLSearchParams(location.search).get('type'); if([...type.options].some(o=>o.value===want)) type.value=want;
   show(); type.addEventListener('change',show);
   form.addEventListener('submit',async e=>{
@@ -71,7 +71,7 @@ if(form){
       }catch{ status.classList.add('bad'); status.textContent=`Your enquiry could not be sent. Please try again, or write to ${form.dataset.email}.`; }
       send.disabled=false; send.textContent='Send enquiry';
     }else{
-      const body=`${d.get('message')}\n\n${d.get('event')?`Event: ${d.get('event')}\n`:''}From: ${d.get('name')}${d.get('organisation')?`, ${d.get('organisation')}`:''}\nEmail: ${d.get('email')}`;
+      const body=`${d.get('message')}\n\n${d.get('format')?`In person or virtual: ${d.get('format')}\n`:''}${d.get('event')?`Event: ${d.get('event')}\n`:''}From: ${d.get('name')}${d.get('organisation')?`, ${d.get('organisation')}`:''}\nEmail: ${d.get('email')}`;
       location.href=`mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       status.textContent=`Your email app should open with your message ready to send. If it doesn’t, write to ${form.dataset.email}.`;
     }

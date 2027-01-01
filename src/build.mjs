@@ -367,6 +367,7 @@ function contact(base) {
     <label>Organisation (optional)<input name="organisation" autocomplete="organization"></label>
     <label class="full">Email address<input name="email" type="email" autocomplete="email" required></label>
     <label class="full">How can I help?<select name="type" required><option value="">Choose one</option>${TYPES.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select></label>
+    <label class="full" data-only="speaking coaching" hidden>In person or virtual?<select name="format" required disabled><option value="">Choose one</option><option>In person</option><option>Virtual</option><option>Not sure yet</option></select></label>
     <label class="full" data-only="speaking" hidden>Event, date and audience (optional)<input name="event"></label>
     <label class="full">Message<textarea name="message" rows="6" required aria-describedby="care"></textarea></label>
     <p class="full hint" id="care">Please leave out sensitive personal or medical details.</p>
@@ -386,7 +387,7 @@ function privacy() {
 <h2>What I collect</h2><p>Your name, email address, organisation if you give one, and your message. ${how}</p>
 <h2>How I use it</h2><p>Only to read and answer your enquiry. I do not sell it or add you to a mailing list.</p>
 <h2>What to leave out</h2><p>Please do not send medical details or other sensitive information. ${esc(site.care)}</p>
-<h2>Other services this site uses</h2><p>This website runs on Cloudflare, which also delivers the enquiry form to my inbox on Gmail. The lettering comes from Google Fonts, and the code for the scrolling effects comes from a public library. Like any website you visit, these services can see your internet (IP) address when the page loads. This site sets no advertising or tracking cookies.</p>
+<h2>Other services this site uses</h2><p>A few outside services help to show this website and deliver your enquiry. Like any website you visit, they can see your internet (IP) address when the page loads. This site sets no advertising or tracking cookies.</p>
 <h2>Your choices</h2><p>To see, correct or delete what you sent me, email <a href="mailto:${esc(site.email)}">${esc(site.email)}</a>.</p>
 </div></section>`;
 }
