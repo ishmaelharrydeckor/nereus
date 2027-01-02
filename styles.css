@@ -148,7 +148,10 @@ h2{font-size:clamp(2.3rem,5vw,4.6rem)}
 .end .sig{grid-row:span 2;font-weight:700;letter-spacing:-.02em}
 .end nav{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:flex-end;color:#dbe5df}
 .end nav a{padding-block:6px}.end nav a:hover{color:var(--gold)}
-.close .care{padding-block:30px 34px;font-size:.9rem;color:#b9c8c1}
+.close .care{padding-block:30px 0;font-size:.9rem;color:#b9c8c1}
+.close .credit{padding-bottom:20px;font-size:.9rem;color:#b9c8c1}
+.close .credit a{display:inline-flex;align-items:center;min-height:44px;color:#fff}
+.close .credit a:hover{text-decoration:underline;text-underline-offset:4px}
 
 @media (min-width:861px){
   .js .split{height:210vh}

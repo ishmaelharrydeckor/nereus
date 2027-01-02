@@ -115,6 +115,7 @@ function foot(base, { heading, text, label, type, big } = {}) {
       <nav aria-label="Social">${socialLinks()}</nav>
     </div>
     <p class="care">${esc(site.care)} © ${new Date().getFullYear()} ${esc(site.name)}. All rights reserved.</p>
+    <p class="credit">Website by <a href="https://ishmaelharrydeckor.work" target="_blank" rel="noopener">Ishmael Harry-Deckor</a></p>
   </div>
 </footer>`;
 }
